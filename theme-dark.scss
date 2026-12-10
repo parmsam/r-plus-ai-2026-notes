@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+$primary: #6ea8ff;
+$secondary: #9aa8b8;
+$danger: #ff5c55;
+$light: #2a3442;
+$body-bg: #11161d;
+$body-color: #dde3ea;
+$link-color: $primary;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+$navbar-bg: #0b1622;
+$navbar-fg: #c9d6e5;
+$navbar-hl: #ffffff;
+$footer-bg: #0b1622;
+$footer-fg: #9fb0c3;
+$callout-border-width: 4px;
+
+/*-- scss:rules --*/

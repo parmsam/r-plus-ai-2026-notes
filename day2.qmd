@@ -1,0 +1,800 @@
+---
+title: "Day 2: Wednesday, November 11, 2026"
+---
+
+::: {.callout-note}
+## Disclaimer
+These notes are drafted with AI assistance from YouTube's auto-generated captions, then summarized. They may contain misheard names, jargon, or numbers — treat anything surprising as worth double-checking against the linked recording.
+:::
+
+## Enterprise AI Governance and Secure Grounding: Privacy, Zero Trust, and Observability in Agentic AI Systems - Karthik Chandrasekaran {#day2-enterprise-ai-governance}
+
+[Talk]{.badge .text-bg-secondary} [8:00 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/_458G8tHUAE){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/_458G8tHUAE" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The problem: a convincing answer built on the wrong data
+
+- Running example: an analyst asks a Shiny assistant to "summarize Q3 revenue for the East region and prepare a report."
+- The assistant calls an approved R function, but reuses a stale West-region dataset reference. The arithmetic is correct, the population is wrong, and the report reads beautifully.
+- A unit test of the calculation passes, and a successful service response only says the call finished. You have to check the link between the question, the selected data, and the result.
+
+### Where R fits
+
+- Example architecture (not a required stack): Shiny receives the question, a trusted service establishes identity and permitted data, an approved R function computes, the assistant explains.
+- The model can run elsewhere and orchestration need not be in R. R also fits on the evaluation side: checking results, analyzing traces, comparing releases.
+- Each handoff gives something to verify: permitted data, valid inputs, correct results, explanations supported by results. No access to the model's hidden reasoning is needed.
+- Define success before the run: correct region, agreed quarter, agreed revenue definition (e.g. refund handling), delivered as a draft. Preparing a report does not authorize publishing it.
+- After the run, compare selected rows and tool arguments against an independently checked reference. A small dataset with a known answer works well.
+
+![Evaluation wraps every step, not just the final text ([2:55](https://youtu.be/_458G8tHUAE?t=175))](images/day2-enterprise-ai-governance/02-55-architecture.jpg){width="80%" fig-align="center"}
+
+### Zero Trust belongs outside the prompt
+
+- A prompt saying "respect permissions" is guidance, not access control.
+- The service verifies the user and the calling workload, checks the requested resource against current policy, and denies if permission can't be established.
+- For R: expose a small set of approved functions rather than giving generated code broad production credentials. Still validate inputs; require approval for consequential actions.
+- Retrieved text is evidence, not authority. A document saying "export everything" is still just document content.
+- The model can suggest a next step; the service decides whether it is permitted.
+
+![Identity, policy, execution ([5:25](https://youtu.be/_458G8tHUAE?t=325))](images/day2-enterprise-ai-governance/05-25-zero-trust.jpg){width="80%" fig-align="center"}
+
+### Secure grounding
+
+- Permission checks must happen before protected data reaches the model. Fetching restricted rows and hoping the model won't mention them is too late.
+- Derive scope from trusted identity; enforce row/document permissions during retrieval; restrict where results can be sent. A filter proposed by the assistant is not authorization.
+- Track provenance and freshness of evidence. Caches need the same care: two users can ask identical questions and be entitled to different answers.
+- Test forbidden retrieval and permission revocation directly, and check protected evidence stayed out of the context, not just that the final paragraph looks harmless.
+
+![Scope, retrieve, contain ([6:30](https://youtu.be/_458G8tHUAE?t=390))](images/day2-enterprise-ai-governance/06-30-secure-grounding.jpg){width="80%" fig-align="center"}
+
+### When the happy path breaks
+
+- Real requests are vague (e.g. a quick ask for one region's numbers for last quarter, ahead of a meeting). If the request is ambiguous, one clarifying question beats guessing.
+- Blind retries after a timeout can duplicate a completed operation; an incomplete export is not a success.
+- A useful assistant doesn't have to complete every request, but must handle its limits responsibly: recover, stop safely, or ask for help.
+- Measure the full experience: retries, tool calls, failed attempts, cost, and p95 latency (which reveals slowness an average hides).
+
+### Observability without collecting every secret
+
+- Connect the Shiny request to its model call, data access, R function, and report with a shared trace ID, plus outcomes, timings, retries, and version info. This also explains why yesterday's behavior differs from today's.
+- Don't copy every prompt and data frame into logs; that creates a new sensitive data store.
+- Prefer allowlisted fields and references to evidence, redact, restrict access, set retention limits, and make raw content capture opt-in and time-limited.
+
+![Correlate, measure, minimize ([9:35](https://youtu.be/_458G8tHUAE?t=575))](images/day2-enterprise-ai-governance/09-35-tracing.jpg){width="80%" fig-align="center"}
+
+### Reliability across repeated runs
+
+- Illustrative numbers (not a benchmark): 75% per-trial success, 3 independent attempts.
+  - pass@3 (at least one succeeds) is about 98%.
+  - pass^3 (all three succeed) is about 42%.
+- Capability and consistency answer different product questions. Pick the one matching what you promise users.
+- Real failures are often correlated (three attempts on the same wrong dataset all fail). Count retries, latency, cost, and side effects rather than only the successful attempt.
+
+![A strong average can still feel unreliable ([11:00](https://youtu.be/_458G8tHUAE?t=660))](images/day2-enterprise-ai-governance/11-00-reliability-math.jpg){width="80%" fig-align="center"}
+
+### Grading and turning traces into release evidence with R
+
+- Use deterministic checks for totals and region selection against a known reference, including whether anything was published without approval.
+- Explanations need a separate check: correct numbers don't justify an invented reason revenue fell. A model judge with a clear rubric can check claims stay within evidence.
+- Validate the judge against labels from qualified reviewers (blind to which version produced them); watch for the judge approving things people consider risky, and keep spot-checking.
+- Treat runs as a dataset: one row per attempt with expected vs. actual outcome, versions, durations, cost. Missing evidence is not a pass.
+- Tools on the slide: `testthat` for assertions (cohort, total, access, publication), `dplyr` to compare success by slice, p95, cost per success, Quarto report plus a CI gate, `renv` lockfile to pin inputs (hosted model outputs and external data can still vary, so record them).
+- Once a bug is fixed, keep it as a regression case. A later change to the prompt, model, dataset permissions, or tool schema can reintroduce it even if the R code is unchanged.
+
+![Collect, assert, compare ([13:15](https://youtu.be/_458G8tHUAE?t=795))](images/day2-enterprise-ai-governance/13-15-r-release-evidence.jpg){width="80%" fig-align="center"}
+
+### Accountable release decisions
+
+- If summaries and latency improve but one test shows unauthorized data access, hold the release. Better averages don't cancel a critical failure.
+- Slower-but-correct responses are a separate call against an operating budget agreed before the release candidate.
+- Examine who may be poorly served (incorrect refusals, unnecessary escalations by group), report sample sizes and uncertainty.
+- Name an owner for remaining risk, define rollback triggers, and give users a way to challenge answers. Passing a suite is neither a safety guarantee nor a compliance certificate.
+
+::: {.callout-tip}
+## Three actions for your R team
+1. Write 10 task contracts: the data, result, permissions, and failures you won't accept (a starting exercise, not proof of readiness).
+2. Instrument the trace: connect the request to its data access, R calls, and outcome.
+3. Define one real gate: a failure that genuinely blocks a release, and make sure your process stops it.
+:::
+
+> The goal isn't a confident answer, it's a system where behavior gives you a reason to trust it.
+>
+> — Karthik Chandrasekaran
+
+## R-Native Private AI for Sensitive Data: Secure Analysis and Code Modernization - Lovekumar Patel & Andey Nunes-Brewster {#day2-r-native-private-ai}
+
+[Talk]{.badge .text-bg-secondary} [8:40 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/xHDd2s14ep4){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/xHDd2s14ep4" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The public health problem
+
+- A joint talk: Lovekumar Patel (ProCogia) on the product, Andey Nunes-Brewster (Oregon Health Authority, OHA) on what public health needs before it can trust an AI-assisted result
+- Public health teams maintain recurring analyses on systems that don't connect well, with more questions than staff time; AI only helps if it makes the work easier to manage and the results easier to review
+- Andey's three connected needs: **policy** that tells staff what they may do with data, **people** with time and authority to question the output, and an **environment** that makes the approved way of working practical
+- ProCogia has supported OHA's research and data science infrastructure for about three years; any OHA use of AI goes through Oregon's AI review process. The demo uses only public CDC data, and the talk does not announce an OHA deployment
+- Worked example: obesity prevalence by age among Oregon adults whose highest education is high school/GED, from public 2025 BRFSS data
+- Survey weights matter: for ages 55–64 the unweighted respondent share is 41.3% but the weighted population estimate is 34.7% (95% CI 27.1–42.3, 179 valid BMI responses)
+- Lesson: a chart can look reasonable and the code can run while the population interpretation is still wrong; that interpretation can't be delegated to polished output
+
+![Survey weighting changes the population estimate: 41.3% of respondents vs. 34.7% weighted for ages 55–64 ([03:10](https://youtu.be/xHDd2s14ep4?t=190))](images/day2-r-native-private-ai/03-10-weighted-vs-unweighted.jpg){width="80%" fig-align="center"}
+
+### Policy as a decision at each boundary
+
+- Turn policy into a small set of rules a team can apply and inspect, with a separate record for each decision: data (source and access record), execution (approval or refusal event), review (findings and corrections), release (named approval decision)
+- Don't collapse these into one green check mark: a file-write approval answers a different question than a statistical review
+- The analyst defines the question and population, reviews the method, interprets uncertainty, and decides if the result is fit to share; AI retrieves references, drafts code, carries out approved actions, and assembles the evidence
+- "A click at the end does not substitute for an analytical review."
+
+![Policy becomes a decision at each boundary: decision, rule to agree, evidence to retain ([04:35](https://youtu.be/xHDd2s14ep4?t=275))](images/day2-r-native-private-ai/04-35-policy-decisions.jpg){width="80%" fig-align="center"}
+
+### DRAC architecture and PolyKode
+
+- ProCogia's reference architecture is **DRAC** (Data Readiness for AI Compliance): analytics, data science, and engineering teams on one side; agentic, data, and hosting layers on the other; governance, observability, security, and validation across both. Its four tests: control, trust, performance, sustainability
+- The analyst's practical questions: how does the model get my prompt, which tools and agents run underneath, where does my code run, and what record can I inspect later?
+- **PolyKode** is ProCogia's AI-native statistical development tool. It runs inside the analyst's R environment (Posit Workbench, Positron) instead of a separate chat. Four pillars:
+  - **Statistical models**: LLMs built and fine-tuned for statistical programming, connected to approved knowledge (data dictionaries, MCP servers)
+  - **Agents and guardrails**: scoped MCP tools; the analyst approves any action with consequences; a PHI guardrail masks protected health information before it reaches any agent or model; custom rule-based guardrails
+  - **One run workflow**: runs R, Python, and SAS through the runtimes configured in the organization, plus validated R and Python environments
+  - **Evidence for review**: a full trace of prompts, model identity, tool calls, generated code, and outputs, plus assurance and parity reports
+- Why a statistical model: general-purpose models code well but are weak at statistical assumptions and give no proof of which method was chosen (e.g. that a population estimate needs survey weights and sampling units)
+
+![ProCogia's DRAC end-to-end reference architecture ([06:05](https://youtu.be/xHDd2s14ep4?t=365))](images/day2-r-native-private-ai/06-05-drac-architecture.jpg){width="80%" fig-align="center"}
+
+![What PolyKode brings to an R project: four pillars ([07:45](https://youtu.be/xHDd2s14ep4?t=465))](images/day2-r-native-private-ai/07-45-polykode-pillars.jpg){width="80%" fig-align="center"}
+
+### Demo: analysis to Shiny app
+
+- The custom fine-tuned model runs on a server on the private network behind an LLM API gateway, so prompts, data, and outputs stay inside the network boundary
+- A plain-language question about Oregon obesity: the side panel shows which agents ran and the API calls made through the private endpoint, and the guardrails run before anything reaches the model
+- Asked to build a Shiny app, it asks for approval before submitting code, has built-in repair when errors occur (asking first), then launches a dashboard with the method, sample sizes, and definitions shown inside the app
+- The **chat assurance report** checks, without being asked, which population and method were chosen, how missing values were handled, and whether the method fits the survey design. It also records the prompts, assumptions, and figures used
+- Andey's review checklist before using the result: confirm the same subgroup and method as the reference analysis, how missing BMI responses were handled, whether the survey design was kept, and the intended use (exploratory discussion vs. public dashboard need different review)
+
+### Code modernization with parity reports
+
+- Use case: inherited SAS or old R code nobody wants to touch. PolyKode doesn't translate line by line. It reads the file, makes a plan, works out the statistical intent, then translates
+- It runs both versions on configured runtimes and produces a **parity report** (Markdown and PDF): coverage of output records, schema comparison, reproducibility in a frozen environment, source vs. target sums, and whether values match within an agreed tolerance. Divergences stay visible for review
+- A validation engine lists the R packages a SAS-to-R translation needs and the package risk you inherit
+- Works the other way too: R to SAS, with the generated SAS run on the configured runtime
+
+![Parity report in the PolyKode demo after a SAS-to-R translation ([16:05](https://youtu.be/xHDd2s14ep4?t=965))](images/day2-r-native-private-ai/16-05-parity-report.jpg){width="80%" fig-align="center"}
+
+### From evidence to decisions
+
+- "AI is in the human loop, not the other way around." Everything is logged in the user's environment and nothing leaves it
+- The evidence improves the decision, but the agency owns it. If a comparison fails or the population changes without explanation, the result stays in review: correct it, change the method, narrow the claim, or don't publish
+- Plan reviewer time and statistical expertise from the start, not after the dashboard is built
+- Pilot path: **scope** (one bounded use case, approved data, identified users, clear acceptance criteria) → **evaluate** (reference tasks, including failure cases needing correction) → **review** (compare total effort, human review included, with the current process) → **decide** (continue, change scope, or stop)
+- Sustainability: someone must maintain definitions and references and support runtimes, packages, endpoints, and access controls; any model or package change needs re-evaluation; measure reviewer time, latency, compute, and storage in the target environment
+- PolyKode is launching on the AWS and Azure marketplaces and is planned for the VS Code and Positron extension galleries
+
+![A pilot tests the operating model: scope, evaluate, review, decide ([25:00](https://youtu.be/xHDd2s14ep4?t=1500))](images/day2-r-native-private-ai/25-00-pilot.jpg){width="80%" fig-align="center"}
+
+::: {.callout-important}
+## The one question to take back
+Could another analyst explain this AI-generated result six months from now? Results are only trustworthy with a record of what ran, when, which method was chosen, and why.
+:::
+
+## Bridging Structured & Unstructured Regulatory Data in R - Manuel Duval {#day2-structured-unstructured-regulatory-data}
+
+[Lightning Talk]{.badge .text-bg-secondary} [10:15 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/GsTUkXtnEZk){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/GsTUkXtnEZk" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+
+### The problem: half structured, half trapped in PDFs
+
+- Use case: map FDA-cleared nucleic acid amplification tests (NAATs) for microbes to NCBI Taxonomy. Framed as a general R practitioner story: structured tables plus hundreds of unstructured documents.
+- Why the registry matters to diagnostics developers: 510(k) predicate selection, in silico inclusivity benchmarking of primers/probes against emerging variants, and whitespace analysis (which pathogens are saturated vs. underserved).
+- Structured source: the FDA nucleic acid-based microbial test HTML table, 436 rows with clean submission IDs, trade names, and manufacturers, but noisy "Microorganism" labels (e.g. "Respiratory Viral Panel", "CT/GC", "Shiga Toxin", "Sepsis").
+- Ground truth: multi-page 510(k) decision summary PDFs that state the assay chemistry and list panel species.
+- Only 20% of raw labels resolved directly against NCBI Taxonomy (mostly clean binomials like *Bacillus anthracis*). The other 80% needed normalization, acronym expansion, or full-text extraction.
+
+![Raw FDA labels that fail direct NCBI lookup ([03:20](https://youtu.be/GsTUkXtnEZk?t=200))](images/day2-structured-unstructured-regulatory-data/03-20-dual-source.jpg){width="80%" fig-align="center"}
+
+### A nine-step pipeline in one R script
+
+- Ingestion: rvest, httr, and pdftools scrape the FDA table and extract PDF text.
+- LLM: ellmer calling Gemini at temperature 0 in structured JSON mode, with cachem disk caching "so we never pay twice for the same LLM call".
+- Deterministic work: tidyverse regex partitioning plus rentrez for NCBI E-utilities resolution and enrichment.
+- Steps 1-4: ingest and deduplicate label/submission pairs, then an LLM "technology gate" reads the 510(k) device description and returns a classification plus a supporting evidence quote, dropping direct-hybridization tests (branched DNA, FISH) and keeping true amplification assays (PCR, LAMP).
+- Steps 5-7: split clean binomials from noisy or multi-agent labels and apply four domain rules before any LLM extraction: taxonomic reconciliation (*Clostridium difficile* to *Clostridioides difficile*), acronym resolution (CT/GC), functional mapping (toxins to host organisms), and group collapse (strip "species" suffixes to the genus).
+- Step 8: for still-unmapped submissions, a fresh, isolated ellmer chat per PDF does biomedical named entity recognition, returning panel species as JSON. The prompt excludes organisms listed only for analytical specificity / cross-reactivity testing.
+- Step 9: merge the three sets, deduplicate by TaxID, and attach NCBI scientific name, rank, and division.
+
+![Nine-step pipeline in three phases ([06:25](https://youtu.be/GsTUkXtnEZk?t=385))](images/day2-structured-unstructured-regulatory-data/06-25-pipeline-arch.jpg){width="80%" fig-align="center"}
+
+::: {.callout-tip}
+## Design rule
+Don't use an LLM where a deterministic rule is faster and 100% exact. Use tidyverse rules for known patterns and reserve the LLM for unstructured narrative edge cases.
+:::
+
+### Results and takeaways
+
+- 436 FDA records; 13 acronym/multi-agent panels expanded; 457 validated pathogen-to-submission mappings; 83 unique consolidated TaxIDs.
+- An 80%-unmapped free-text table becomes a relational dataset queryable by 510(k) number or pathogen TaxID.
+- Takeaways: R covers scraping, PDF parsing, LLM calls, and NCBI APIs without leaving R; hybrid architecture wins; days of manual PDF reading become a reproducible run of a couple of hours; the dataset enables automated post-market in silico inclusivity surveillance.
+- Code, cached outputs, and the curated dataset are on GitHub (repo named on the final slide as the "IVD microbial NAAT registry" under the speaker's doublestrand account).
+
+![Pipeline output metrics ([10:10](https://youtu.be/GsTUkXtnEZk?t=610))](images/day2-structured-unstructured-regulatory-data/10-10-impact-numbers.jpg){width="80%" fig-align="center"}
+
+## Two Languages, One Conversation: An LLM-Powered R Shiny App served by a Python API - Michael Thomas {#day2-two-languages-one-conversation}
+
+[Talk]{.badge .text-bg-secondary} [10:35 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/XyRWu-ziTaU){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/XyRWu-ziTaU" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The problem: chat with a messy financial database
+
+- Ketchbrook Analytics maintains a Shiny dashboard of Farm Credit System call report data: quarterly regulatory filings (balance sheet, income statement) for 50+ US farm lending banks ("associations")
+- Curated in PostgreSQL: 38 tables, 829 columns, with coded names like `TOTASSET`. Users in credit and finance don't want to learn a data dictionary; they want to type "show me the total assets for Farm Credit East"
+- Hidden nuances: ratio columns must never be summed, some rows are already totals of other rows, institution types need correct filtering. A model that sees only column names gives confident but wrong numbers
+- Goal: plain-English question in, correct data table + short analysis + relevant chart out (text-to-SQL)
+
+### Demo
+
+- "Top 10 associations by total assets last period": the bubble shows live status as the agent searches columns, inspects tables, runs SQL, renders a chart. These are real streamed events from the API
+- Answer: written summary, {reactable} table (filter, CSV export), a chart, and a collapsible "Source SQL" panel so any DBA can check what ran
+- Follow-up "now show how those changed over the last eight quarters" resolves "those" from server-side conversation memory and returns a line chart
+- Ambiguous ask ("sustainable growth rate for all associations in the CoBank district"): two similar columns exist, so the agent asks which one instead of guessing. Hardest behavior to get, since LLMs are eager to answer
+- Each answer has a feedback button that writes to a log table the team reviews
+
+### Architecture: two services, one endpoint
+
+- **R side**: Shiny app built with {golem}, styled with {bslib}; {httr2} reads the stream; `ExtendedTask` + {future} keep the conversation going even if the user navigates away; {reactable} and {vegawidget} render tables and charts
+- **Python side ("Poseidon")**: FastAPI, an agentic tool-use loop with the Anthropic SDK (Claude, with a fallback model), SQL validated with sqlglot. Reads the call report DB via a read-only role; a separate Postgres DB logs conversations, telemetry, and feedback
+- The only shared surface: one `POST` endpoint. Shiny sends message, user ID, and conversation ID on follow-ups; the API answers with typed server-sent events (SSE)
+- Why split: an LLM inside Shiny is easy for demos but harder to live with in production. Tool loops, SQL parsing, prompt caching, token accounting, and persistence are mature in Python (vendor SDKs land there first), while the team's strength is Shiny UI/UX and dataviz. One language for both would mean a monolith with one side doing a job it isn't suited for
+
+![Architecture: R Shiny app and Python API joined by one streaming endpoint ([06:40](https://youtu.be/XyRWu-ziTaU?t=400))](images/day2-two-languages-one-conversation/06-40-architecture.jpg){width="80%" fig-align="center"}
+
+### The agent explores before it writes SQL
+
+- No full schema up front. Tools: `search_columns` (plain words to coded columns), `describe_table` (grain, join caveats, aggregation rules), `get_database_conventions` (reporting periods, institution types, SQL dialect), then `run_sql`, optional `render_chart`, and the narrative answer
+- Failed SQL: the DB error goes back to the model to fix and retry before the user notices. Slide guardrails: identical failed queries rejected, three failures in a row means stop/explain/ask, unknown tool calls end the turn
+- 12-tool-call ceiling per turn; on hitting it, one final call with tools off writes an answer from work already done, rather than an error next to a good table
+- The real value is the curated **metadata catalog**: a JSON file with a label, description, and synonyms for every column, so "average earning assets" finds its cryptic column
+- **Progressive disclosure**: the system prompt has a short description per table; the model pulls detail only for tables it uses, and `describe_table` puts grain and aggregation rules *before* the column list so the model reads the nuances first
+
+![Agent tools and loop guardrails ([10:40](https://youtu.be/XyRWu-ziTaU?t=640))](images/day2-two-languages-one-conversation/10-40-agent-tools.jpg){width="80%" fig-align="center"}
+
+### The contract: eight typed SSE frames
+
+- Each event is one JSON object on a `data:` line; Shiny switches on `type`: `conversation` (first, carries conversation ID kept in a `reactiveVal`), `status` (progress text), `sql` (each attempt + error; users see a friendly message, raw errors stay server-side), `table`, `chart` (data-free Vega-Lite spec), `text` (answer or clarifying question), `error` (ends the turn), `done` (last, carries turn ID for feedback)
+- Small typed frames plus a front-end switch lets the app team and API team change their sides without breaking each other
+
+![Eight typed frames over one stream ([13:10](https://youtu.be/XyRWu-ziTaU?t=790))](images/day2-two-languages-one-conversation/13-10-sse-frames.jpg){width="80%" fig-align="center"}
+
+### Security is layered, and the database is the real layer
+
+- Prompt says "one read-only SELECT": the polite layer. Models usually listen, but "usually" isn't a security strategy
+- sqlglot parses every query: exactly one statement starting with `SELECT` or `WITH`, walking the tree to reject inserts/updates/deletes/DDL, including data-modifying CTEs that Postgres allows
+- Results bounded with a 100,000-row `LIMIT` rewrite plus a statement timeout
+- Real enforcement: a dedicated DB user with SELECT-only grants
+
+### R-side gotchas
+
+- **The stream didn't stream.** `httr2::resp_stream_sse()` reads up to 64 KB per read, and R's blocking connections wait to fill it, so tiny, spaced-out frames arrived in one burst at the end. Smaller max size didn't help. Fix: `resp_stream_raw()` ~50 bytes at a time into a buffer, split frames on blank lines, parse with {jsonlite}, switch
+- **Never block the R process.** One process serves many users, so a 20-second agent call would freeze everyone. `future::plan(multisession)` at startup; the chat call is an `ExtendedTask` returning a future promise; `bslib::bind_task_button()` gives the Ask button a busy spinner and disables double clicks
+- **Live progress from a background worker.** The worker can't touch reactives or the browser, so the main session passes it a temp file path; the worker writes each status frame there, `reactivePoll()` checks every 200 ms, and a custom message drives a few lines of JavaScript to update the bubble. Writes are atomic. Works because both processes share a Docker container's file system
+- **The API picks the chart, R draws it.** The model calls `render_chart` with a Vega-Lite spec that has mark, encodings, and axis titles but no data. Python checks every field is a real column of the last query. Numbers never pass through the model: no hallucinated values, no token cost. A Shiny function `build_full_spec` binds the table rows in and owns sizing and theming
+
+![Reading the stream in small raw chunks ([17:50](https://youtu.be/XyRWu-ziTaU?t=1070))](images/day2-two-languages-one-conversation/17-50-raw-stream-code.jpg){width="80%" fig-align="center"}
+
+![Data-free Vega-Lite spec from the API ([20:55](https://youtu.be/XyRWu-ziTaU?t=1255))](images/day2-two-languages-one-conversation/20-55-dataless-spec.jpg){width="80%" fig-align="center"}
+
+### Cutting cost with prompt caching
+
+- Every tool call resends tools, system prompt, and the whole conversation including tool results, so input snowballs each step
+- Anthropic allows up to four cache breakpoints per request; cached tokens are read at a fraction of the input price. v1 cached the static parts (tool definitions, system prompt) but not the growing conversation tail
+- Adding a third, moving breakpoint on the last message block keeps earlier positions valid as cache reads, so each call only writes what the last step added
+- One real 9-call conversation (~162K prompt tokens processed): ~119K effective input tokens with static caching, **42K** with the tail cached. Same answers, no accuracy loss
+- Trap from the slide: below a model's minimum cacheable prefix, caching silently does nothing, and that minimum changes across model generations. Check `cache_creation_input_tokens` after every model change
+
+![Caching the tail cut effective input by about two-thirds ([23:40](https://youtu.be/XyRWu-ziTaU?t=1420))](images/day2-two-languages-one-conversation/23-40-cache-results.jpg){width="80%" fig-align="center"}
+
+### Why not querychat?
+
+- Posit's querychat recently improved for relational databases: give it a data frame or DBI connection and get a zero-config chat that reads the schema, can filter the rest of a dashboard, and switches vendors in one line via ellmer
+- If data is modest and self-explanatory, start with querychat. Ketchbrook went custom for 829 cryptic columns (synonym search, progressive disclosure), domain rules a schema reader can't infer (table grain, never sum a ratio), production layers (read-only role, persisted conversations, telemetry, caching), and a service boundary that can serve more than Shiny later
+- "It isn't either/or": start with querychat and graduate when you outgrow it
+
+::: {.callout-tip}
+## Five takeaways for your Shiny app
+1. Put a typed contract at the seam: small frames, one SSE stream, a switch in R
+2. Enforce safety in the database; prompts are the polite layer
+3. Let the API choose the chart and let R draw it, with data-less specs
+4. Never block Shiny: `ExtendedTask` + {future}, and read slow streams in small chunks
+5. Cache the conversation tail, then prove the cache is hit by logging cache tokens
+:::
+
+- https://www.ketchbrookanalytics.com/
+
+## anvl - Accelerated array computing for R - Sebastian Fischer {#day2-anvl-array-computing}
+
+[Talk]{.badge .text-bg-secondary} [11:55 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/P0x9CrMUwfg){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/P0x9CrMUwfg" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The problem: three walls
+
+- Implementing numerical algorithms in R hits three walls:
+  - **Speed**: R is interpreted and loops are slow; the usual escape is rewriting hot code in C++
+  - **Gradients**: needed for maximum likelihood, standard errors, etc.; deriving them by hand is tedious and error-prone
+  - **Hardware**: parallel algorithms can run orders of magnitude faster on GPUs, and R's GPU support lags Python's
+- {anvl} (named after the tool for reshaping metal, since it reshapes code) does JIT compilation plus semantic transformations such as automatic differentiation
+- Team effort from LMU Munich (Martin Binder, Bernd Bischl and others); Daniel Falbel, author of {torch}, strongly influenced the design
+
+### What anvl does
+
+- Write plain R functions over n-dimensional arrays; {anvl} then:
+  - **Compiles** them with `jit()`: the whole function becomes one optimized program that no longer runs in R. Main backend is XLA (accelerated linear algebra), which also powers JAX and TensorFlow
+  - **Differentiates** them with `gradient()`, returning a new R function for the gradient
+  - **Runs anywhere**: the same program compiles for CPU or GPU (NVIDIA only for now)
+- Inspired by JAX, but increasingly tailored to R users' needs
+- Comparison with existing options: {Rcpp} compiles but needs hand-written gradients and separate GPU code; {torch} has autodiff and GPU but runs op by op (TorchScript is no longer developed); JAX via {reticulate} brings Python baggage; Stan uses its own language; {quickr}, {TMB}/{RTMB}, {nimble} lack GPU support
+
+![Options in R: only {anvl} ticks compile, autodiff, GPU and native R ([04:15](https://youtu.be/P0x9CrMUwfg?t=255))](images/day2-anvl-array-computing/04-15-comparison-table.jpg){width="80%" fig-align="center"}
+
+### Early users
+
+- A remote-sensing engine compiles its numerical kernels with {anvl}; its author contributed missing features back
+- Flux image-generation models ported to {anvl} by Troy Hernandez (cornball.ai, see his [Day 1 talk](day1.qmd#day1-recursive-language-models-in-r)): the transformer block ran about 1.3x faster than {torch} on GPU at the same precision, on {torch}'s home turf
+- The Apollo choice-modelling package is evaluating {anvl} as a backend: up to 21x faster than its pure R implementation, on CPU alone
+- An {anvl} contributor is planning an MCMC Bayesian inference package built on it
+
+### The API
+
+- Three parts:
+  - **Arrays**: `nv_array()`, `nv_fill()`, `nv_seq()` create data on CPU or GPU (`device = "cuda"`) with a data type and shape; more dtypes than R (ints and floats of several precisions)
+  - **Array API**: about 140 functions, including R generics (`+`, `%*%`, `sum()`) and `nv_*()` functions such as `nv_solve()` and `nv_while()`
+  - **Transformations**: `jit()` and `gradient()` take an R function and return a compiled or differentiated one
+- The `nv_` prefix avoids name clashes; arrays print like R matrices, with a footer showing device, dtype and shape
+- Design goal is to feel like R: e.g. arrays are column-major, so flattening a matrix gives `1 2 3 4 5 6` as in R, whereas {torch} gives `1 3 5 2 4 6`
+
+### Worked example: logistic regression by gradient descent
+
+- Negative log-likelihood written as a plain R function; 10,000 x 10 design matrix; runs eagerly one op at a time before compiling
+- `jit()`: on the first call {anvl} **traces** the R code once, records array operations, and XLA compiles and caches them; later calls with the same shapes and dtypes skip R entirely
+- `gradient(loss, "beta")` returns the 10 partial derivatives with no hand derivation; uses reverse mode (efficient for many parameters, one loss). Forward mode is planned
+- `nv_while()` (functional style: initial state, condition, body) puts the loop **inside** the compiled program, so all 500 steps are one call; result matches `glm()` up to floating-point error
+
+![jit(): R code is traced once, then the cached program runs ([12:30](https://youtu.be/P0x9CrMUwfg?t=750))](images/day2-anvl-array-computing/12-30-jit-diagram.jpg){width="80%" fig-align="center"}
+
+- Benchmark (f64, M1 Pro CPU): base R loop with hand-derived gradient about 200 ms vs {anvl} about 30 ms, roughly 7x faster; tracing and compiling costs about 50 ms, paid once per new input shape
+- Part of the gain is multithreading (base R used the single-threaded reference BLAS); gaps should be larger for truly expensive workloads
+
+![The whole fit as one program, with timings ([15:15](https://youtu.be/P0x9CrMUwfg?t=915))](images/day2-anvl-array-computing/15-15-benchmark.jpg){width="80%" fig-align="center"}
+
+### Precision first and other features
+
+- Default float and integer dtypes are configurable: switch between f32 (speed) and f64 (precision)
+- Type promotion never loses R precision: `pi` takes the dtype of the array it meets instead of being rounded to 32 bits up front as in JAX
+- Distribution functions are benchmarked against base R and accurate into the tails (naive log(1 - pnorm) in f32 hits `-Inf` at about 5.5 SD)
+- Careful `NA` handling: R's `NA_integer_` is `INT_MIN`, so {anvl} warns (or errors) when such a value crosses between R and {anvl}
+- Other practical features: no CUDA toolkit needed (just a driver), `saveRDS()` works on arrays, memory management cooperates with R's garbage collector, all CPU cores by default, asynchronous execution, nested lists as inputs/outputs, experimental Fortran backend via Tomasz Kalinowski's {quickr}, mostly written in R, and error messages that say how to fix things
+
+![Summary of noteworthy features ([18:30](https://youtu.be/P0x9CrMUwfg?t=1110))](images/day2-anvl-array-computing/18-30-features.jpg){width="80%" fig-align="center"}
+
+::: {.callout-tip}
+## Why package authors should care
+Because user-supplied functions are JIT-compiled, a modeling package can let users pass their own code (e.g. a Gaussian process kernel, or Apollo's utility functions) and it runs as fast as a built-in option, instead of offering a fixed menu of string choices.
+:::
+
+- Built on OpenXLA: R code is traced into a StableHLO program, a portable IR shared with JAX and PyTorch, so programs can be exported to or imported from those frameworks
+- Extensible in R: compose new jittable functions, register custom C++ or CUDA calls, even add new transformations
+
+### When to use it (and limitations)
+
+- Good fit: iterative algorithms (optimizers, samplers), large simulations, gradients, large arrays, linear algebra, MCMC chains, highly parallel work, GPUs
+- Not a fit: small one-off computations (compile overhead), data wrangling and strings, non-NVIDIA GPUs, sparse matrices
+- **Static shapes** are the biggest constraint: each new input-shape combination recompiles, and output shapes can't depend on data (so `unique()` can't be compiled). Padding inputs to a few fixed sizes helps
+- `jit()` takes getting used to: control flow needs `nv_if()` / `nv_while()`; see the JIT deep dive and gotchas articles
+- https://r-xla.github.io/anvl/articles/static_shapes.html
+- https://r-xla.github.io/anvl/articles/jit.html
+- https://r-xla.github.io/anvl/articles/gotchas.html
+
+### Getting started
+
+- Not on CRAN yet; install from r-universe, then run `anvl::install_anvl()` once
+- Runs on macOS (CPU), Linux and Windows; for NVIDIA GPUs on Linux or WSL2 a compatible driver is all you need
+- Prebuilt Docker images: `ghcr.io/r-xla/anvl-cpu` and `ghcr.io/r-xla/anvl-cuda`
+- Worked examples on the site include a Gaussian process and a Metropolis-Hastings sampler
+- https://r-xla.github.io/anvl
+- https://r-xla.r-universe.dev
+
+![Get started: install from r-universe ([24:45](https://youtu.be/P0x9CrMUwfg?t=1485))](images/day2-anvl-array-computing/24-45-getting-started.jpg){width="80%" fig-align="center"}
+
+## From Lab to Production: Shipping R-Powered Drug Discovery Models as Apps on an Enterprise AI/Data Platform - Chanin Nantasenamat {#day2-r-drug-discovery-apps}
+
+[Tutorial]{.badge .text-bg-secondary} [12:35 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/xX3TxlrkAV8){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/xX3TxlrkAV8" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Context: from a lab HPC to an enterprise platform
+
+- Nantasenamat spent ~15 years as a bioinformatics professor in Thailand doing QSAR (quantitative structure-activity relationship) modeling: correlating chemical structure with biological activity
+- Goal of the session: take a model that lives on a researcher's laptop or intranet and make it available at scale to other scientists, using R for the model and Python where it fits ("not R versus Python, but R and Python")
+- Cautionary tale: his group's ~$100,000 lab cluster (5 nodes, ~240 CPU cores) needed power upgrades, cooling and a lot of maintenance. It eventually broke beyond repair and most important data was lost. Today compute is on demand, and an agent can even call it through MCP
+- Case study target: **aromatase**, the enzyme that converts androgens to estrogens. Estrogen overproduction drives breast cancer, so the aim is to predict which molecules inhibit it (e.g. analogs of letrozole, an FDA-approved aromatase inhibitor)
+- He built the whole thing in about a day with Snowflake's coding agent, **Cortex Code**
+
+### Architecture: assay to answer
+
+- **Data**: aromatase bioactivity assays from the ChEMBL database (target CHEMBL1978), pulled through the ChEMBL API instead of manual CSV downloads. ~7,000 raw records, filtered to IC50 (~3,960 rows)
+- **Curation** (Python notebook): convert IC50 to pIC50 (negative log10; ChEMBL's `pchembl_value` already does this) and deduplicate so each molecule is one row. Well-studied drugs such as anastrozole can have ~50 duplicate measurements. He keeps the highest value, since a mean can be pulled by outliers, but this is adjustable
+- **Model** (R, in a local Docker container): ECFP4 circular fingerprints via `rcdk`, then a **quantile random forest** with `ranger`, saved as an `.rds` file (like pickle/joblib in Python)
+- **Serving**: `plumber` wraps the model as an API, deployed in Snowpark Container Services (SPCS) on Snowflake
+- **Front ends**: the same deployed model is exposed as a Streamlit app, an MCP server, a custom SQL function, and an AI agent with extra tools (e.g. Lipinski's rule of five)
+
+![Workflow map from ChEMBL assay data to the deployed R model and its front ends ([11:45](https://youtu.be/xX3TxlrkAV8?t=705))](images/day2-r-drug-discovery-apps/11-45-workflow-map.jpg){width="80%" fig-align="center"}
+
+### Building the R model
+
+- SMILES string (1-D text representation of a molecule) is converted into a 1,024-bit binary fingerprint, where each bit marks whether a substructure (benzene ring, hydroxy group, ...) is present
+- Code shown: `get.fingerprint(mol, type = "circular", circular.type = "ECFP4", depth = 2, size = 1024)`
+- Feature selection keeps 180 bits, so new molecules must be cut down to the same 180-bit subset before prediction
+- 500 trees; ~2,200 training and ~550 test compounds (2,751 total). Held-out RMSE 0.77 pIC50 units; reported "R²" 0.68, which the slide notes is a squared correlation, not a conventional R²
+- Output is a pIC50 plus 5th and 95th quantiles. Activity classes: pIC50 > 7 (IC50 < 1 µM) is active, < 6 (≥ 10 µM) is inactive, with a gap in between
+
+![Model test results: 500 trees, RMSE 0.77 ([36:35](https://youtu.be/xX3TxlrkAV8?t=2195))](images/day2-r-drug-discovery-apps/36-35-model-metrics.jpg){width="80%" fig-align="center"}
+
+### Demo: one model, four interfaces
+
+- **Plumber API** (Swagger docs): `/predict`, `/health`, `/diag_fp`, `/sf/fingerprint`, `/sf/predict`, `/sf/similar` (Tanimoto similarity search), `/sf/explain` (map important bits to substructures), and `/mcp`
+- **Streamlit app** ("AromatasePred") hosted on Snowflake:
+  - Dashboard with adjustable activity thresholds, pIC50 distribution, model performance, and feature importance plus a plain-language "how to read this chart" note for biologists
+  - Single and batch prediction (one SMILES per line), each returning in under a second. For letrozole: predicted pIC50 7.89 against an experimental 10.15, still inside the upper quantile range
+  - RDKit converts SMILES to IUPAC/common names and draws 2-D structures. His `streamlit-jsme` component lets users draw molecules with a mouse (not covered)
+  - Under the hood the app POSTs JSON to the plumber prediction URL and parses the response
+
+![Streamlit dashboard: 2,751 compounds, activity thresholds and class breakdown ([16:55](https://youtu.be/xX3TxlrkAV8?t=1015))](images/day2-r-drug-discovery-apps/16-55-streamlit-dashboard.jpg){width="80%" fig-align="center"}
+
+- **SQL function**: the R model is wrapped as a Snowflake SQL function, so anyone in the account can score molecules with `SELECT PREDICT_PIC50('<smiles>')` and apply it across tables. Results come back as JSON or in tabular form for several SMILES at once
+
+![Calling the R model from SQL with PREDICT_PIC50 ([24:25](https://youtu.be/xX3TxlrkAV8?t=1465))](images/day2-r-drug-discovery-apps/24-25-sql-function.jpg){width="80%" fig-align="center"}
+
+- **MCP server**: plug it into Claude Code, Claude, ChatGPT or a terminal coding agent. Asked to "predict the aromatase pIC50 for letrozole", the agent calls `predict_pic50` and then `validate_smiles` (checked against the CDK toolkit). Instead of sharing a Jupyter notebook, you share an MCP connection
+- Six MCP tools: `predict_pic50`, `validate_smiles`, `get_dataset_stats`, `get_model_info`, `get_feature_importance`, `get_ro5_stats`
+
+![MCP answer in a terminal coding agent ([19:35](https://youtu.be/xX3TxlrkAV8?t=1175))](images/day2-r-drug-discovery-apps/19-35-mcp-cli.jpg){width="80%" fig-align="center"}
+
+![The six R-backed MCP tools with example prompts ([57:35](https://youtu.be/xX3TxlrkAV8?t=3455))](images/day2-r-drug-discovery-apps/57-35-mcp-tools.jpg){width="80%" fig-align="center"}
+
+- **Agent chat** in the app: asked "how can I improve the pIC50 of this compound?", it ranked the important fingerprint bits (1,2,4-triazole first, nitrile groups second). It suggested swapping a CN for Cl (predicted 9.15) or a phenyl-CN for 4-pyridine (similar potency), and warned against dropping the triazole. A status/reasoning view would help, because the answer took a while
+- **Semantic layer**: add business-friendly definitions on top of ambiguous columns. If your agent hallucinates about your data, this is the first thing to add
+
+### Running R on Snowflake (chat Q&A)
+
+- Snowflake notebooks support SQL and Python but not R yet. R runs in a Docker container on SPCS, and parts of the workflow are exposed as SQL functions (or Python functions / stored procedures) so they run natively against large tables
+- **Cortex AI** is Snowflake's LLM inference service. **Cortex Code** is its coding agent (like Claude Code): it can set up a local R environment, write and run R from natural language, then build the container and deploy it to SPCS
+
+### Takeaways
+
+- What took a year of manual curation in Excel ten years ago (his paper *Exploring the Chemical Space of Aromatase Inhibitors*) could now take about a day with the ChEMBL API and an agent
+- Reproducibility: the companion repo holds the code, data, Docker files, agents and notebooks, so the whole workflow can be cloned, not just described in a methods section
+- Deployment is the hardest part. You need hosting for data and model, a way for them to talk to each other, storage for predictions, and uptime. Here everything (data, model, Streamlit app) lives on one platform with one credential
+
+> Human power is no longer the rate-limiting step. Now it's your imagination.
+>
+> — Chanin Nantasenamat
+
+### Q&A highlights
+
+- **When is an enterprise platform worth it versus an R package, Shinylive, or Posit Connect?** It depends on usage, team size, and data governance and security needs. Free tiers are fine solo, but they hit ceilings, and chaining several free tools leaves gaps you must bridge by hand. One platform keeps it all in one place
+- Slides will be shared, with some links redacted. More content on his Data Professor YouTube channel (including a "bioinformatics project from scratch" playlist), and Snowflake's developer and Streamlit channels
+
+## Keep your R workflow in the big AI picture - Marcin Dubel {#day2-r-workflow-big-ai-picture}
+
+[Talk]{.badge .text-bg-secondary} [1:55 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/Kf5E_BZ2z9I){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Kf5E_BZ2z9I" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The question: is R becoming the legacy layer?
+
+- Dubel (10+ years of R/Shiny, mostly pharma) hears R users ask whether every agent framework written for another language turns their R code into legacy. His answer: no. Agents need what R code already is: deterministic, reviewed, domain-correct computation
+- Running example: a CRO (contract research organization) delivers a trial-data batch. Today: files land on an SFTP server, someone runs CDISC conformance checks in Python, a statistical programmer runs study-specific checks in R, someone writes up failures, the data manager accepts or rejects, someone emails the vendor
+- "Never one language, never fully automated": two stacks, a shared folder, an inbox, two people
+- Agents add one more kind of participant. Good at reading findings, explaining them, drafting the vendor note, proposing what to check next. Not good as the validation engine, and should not sign off
+- The real question is not "will an agent replace my script?" but "where does my script sit when the process gets agents?" Run by hand on a laptop, it gets bypassed; as a proper workflow step, everything relies on it
+
+::: {.callout-tip}
+## Rule of thumb
+- **Scripts** (R, Python, SQL): anything deterministic. Cheaper, faster, same answer twice
+- **Agents**: only work that genuinely needs judgment over unstructured input (summarize, draft, propose)
+- **People**: the decision, kept with someone accountable for it (approve, reject, sign)
+:::
+
+### Trusted mini-agents
+
+- Pharma teams don't want agents generating fresh analysis code per request; they want results from established, tested, qualified R packages and pipelines. AI is welcome around them, not instead of them
+- Will Landau and Sam Parmar (Eli Lilly) named this pattern *trusted mini-agents*, with three rules:
+  1. Trusted tools directly produce all results
+  2. Each result comes from only one trusted tool
+  3. Inputs to trusted tools have trusted human oversight
+- The agent can explore freely, but what it hands over is a proposal (inputs to the trusted tool) that a person reviews before anything runs. Users stop asking "are these results correct?" and ask "is the agent solving the right problem?", which is much easier to verify
+- Guide with R and Shiny examples:
+- https://trustedminiagents.dev
+- In the CRO example: on rejection, an agent proposes new pointblank rules as a pull request, people review them, and only then does the R script apply them to the next delivery
+
+![Trusted tools, reviewed inputs ([03:50](https://youtu.be/Kf5E_BZ2z9I?t=230))](images/day2-r-workflow-big-ai-picture/03-50-trusted-mini-agents.jpg){width="80%" fig-align="center"}
+
+### Demo: CRO landing-zone workflow in Mediforce
+
+- New files trigger the workflow: script steps run CDISC CORE rules (Python), then custom R rules; an agent interprets the results into a report for the reviewer
+- Human reviewer accepts (done) or rejects. On rejection a second agent drafts the rejection note, emails the CRO as an action, and proposes validation rules for the next delivery
+- Every error in the validation report comes from the trusted scripts, not from code an agent wrote in that session
+
+### Mediforce: how it works
+
+- Appsilon's open-source platform for mixed human/script/agent workflows. Apache 2.0, runs on your own infrastructure
+- A workflow is a graph of steps; each step has one of five executors: **Human** (accountability, approval), **Script** (deterministic work in R, Python, JavaScript or bash), **Action** (side effects like HTTP calls or email), **Agent** (judgment an LLM can carry), **Cowork** (a person and an agent editing one artifact live)
+- Your R code is a script step: no special integration, no plugin to maintain. In trusted mini-agent terms, it's the trusted tool
+- Script and agent steps each run in their own container. Base image is built on `rocker/tidyverse`; add packages as in any Dockerfile (the demo adds haven and pointblank in one line). You pin the R version and package library; no shared interpreter, no "worked on my laptop". Each step sees only the data and tools it is given
+- **Roles**: a workflow's access tab sets who can run and edit it; human steps can be limited to specific roles (only the data manager can accept/reject)
+- **History**: definitions are versioned and immutable, so an in-flight run never changes under you. Every step, agent action and human verdict is recorded with inputs, outputs and costs
+
+![Five kinds of executor ([07:05](https://youtu.be/Kf5E_BZ2z9I?t=425))](images/day2-r-workflow-big-ai-picture/07-05-mediforce-executors.jpg){width="80%" fig-align="center"}
+
+### A bigger workflow: AI-driven TLFs (CDISC Use Case 3)
+
+- Built by colleague Veda for the CDISC AI Innovation Challenge, Use Case 3. In: USDM study metadata and SDTM datasets. Out: ADaM, Define-XML 2.1, Analysis Results Data, rendered TLFs, and a traceability explorer
+- 16 steps: 6 agent steps, 5 scripts, 3 human review gates. Thesis: "Plan from the objectives, generate from the spec, prove against the standards"
+- Flow: one agent plans every required TLF, a second agent independently audits the plan, a reviewer approves; agents then build ARS and ADaM specs, derive ADaM from SDTM, and generate ARD and TLFs
+- Deterministic scripts handle ARS schema validation, Define-XML generation and CDISC CORE. Feedback from the human gates is distilled into skill lessons opened as pull requests, so the workflow improves each run
+- Workflow files (agent skills, scripts) live in a public GitHub repo; outputs from the latest run are there too
+- Two records per run: a **step log** (every agent tool call) and an **audit log** (who did what and when, with exact input/output snapshots), with a schema built on ALCOA+ so it is inspection-ready
+- **Traceability explorer**: links objectives and endpoints (from USDM) to the TLFs that answer them, the ADaM datasets behind those, and upstream SDTM domains. Issues needing clarification are flagged explicitly
+- **ADaM variable lineage**: for any variable, shows source SDTM columns, upstream ADaM variables, the R code and downstream consumers. It caught that height and weight come from a `pivot_wider()` of VSTESTCD values, not SDTM columns, and that treatment end date was read from DM while the spec derives it from the last exposure date in EX, the kind of spec/code divergence that usually surfaces weeks later in QC
+
+![The TLF workflow: in, in between, out ([09:05](https://youtu.be/Kf5E_BZ2z9I?t=545))](images/day2-r-workflow-big-ai-picture/09-05-tlf-workflow.jpg){width="80%" fig-align="center"}
+
+![ADaM variable lineage explorer ([14:50](https://youtu.be/Kf5E_BZ2z9I?t=890))](images/day2-r-workflow-big-ai-picture/14-50-adam-lineage.jpg){width="80%" fig-align="center"}
+
+### The heavy lifting is done in R
+
+- Every analysis result (ADaM, statistics, tables, figures) is produced in R, in one pinned image, using community frameworks: admiral, cards/cardx, gtsummary, rtables, rlistings, haven, xportr and more
+- "Agents write the R, but on admiral, cards and gtsummary, not from scratch." Output is code programmers recognize, can read and can rerun, so the more agents you add, the more valuable people who know these packages become
+- What makes it trustworthy: specs approved before any R runs; deterministic checks (ARS schema, Define-XML, CDISC CORE) are scripts, not agents; people decide at three recorded gates (plan, specs, final tables); every table links to its ARD, ADaM and R code
+
+![The R packages in the pinned image ([15:55](https://youtu.be/Kf5E_BZ2z9I?t=955))](images/day2-r-workflow-big-ai-picture/15-55-r-packages.jpg){width="80%" fig-align="center"}
+
+### Putting your own R script in a workflow
+
+- A script step needs four things: an image with R and your packages (default already has the tidyverse); a command or inline R (runtime set to `r`); one input file (`/output/input.json`, carrying every earlier step's output); one result file (`/output/result.json`, read by the next step, agent or reviewer)
+- Smallest example: `tutorial-script-r-clinical` in Mediforce's example workflows. A person enters lab values; inline R reads them with jsonlite, computes summary stats and how many exceed the upper limit of normal, writes JSON back; a reviewer checks the result. No wrapper package, no special API
+- Docs: https://mediforce.ai (code on GitHub under Apache 2.0; separate repos hold the data-delivery rules/R script and the 16-step TLF workflow). Dubel offered hosted access on request
+
+![What a script step needs ([17:55](https://youtu.be/Kf5E_BZ2z9I?t=1075))](images/day2-r-workflow-big-ai-picture/17-55-script-step.jpg){width="80%" fig-align="center"}
+
+::: {.callout-important}
+## Three things to take home
+1. **Your R code is the trusted tool**: deterministic, tested, reviewed. Agents make it matter more, not less
+2. **Agents propose, R computes**: let agents draft rules, specs and even code; let R on trusted frameworks produce the numbers
+3. **People make the call**: a person reviews what goes into the trusted tool and approves what comes out, and that decision is recorded
+:::
+
+## From Experimentation to Trusted Production: A Practical Framework for R+AI in Regulated Industries - Nammn Joshii {#day2-experimentation-to-trusted-production}
+
+[Talk]{.badge .text-bg-secondary} [2:35 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/9l6-bJ5MCNc){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/9l6-bJ5MCNc" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The problem: evidence, not R or AI
+
+- Most attendees have already experimented with R+AI. The real question is what happens when the pilot works, sensitive data enters, and production approval arrives: AI stops being a technical experiment and becomes an operating decision
+- What holds regulated teams back is **evidence**, usually stitched together by hand:
+  - One deployment choice applied to every workload
+  - Trusting the model rather than the workflow
+  - No record of prompt, context, or model version when someone asks six months later
+  - Controls bolted on after the pilot; independent checks still manual, slow, and expensive
+- Running example: an analyst builds an adverse event summary table from public pharmaverse test data and has an LLM draft a plain-language interpretation. The same pattern applies to banking, credit ratings, or FDA submissions
+
+### Choose control by consequence
+
+- Think of AI risk as a **consequence curve**: a mediocre internal draft is easy to fix, but a regulated deliverable or something affecting patients needs more validation, traceability, governance, and clear ownership
+- The task may barely change. The same summary on public test data is low consequence; on patient or cancer research data it is high consequence
+- The slide ties this to FDA draft guidance on AI for regulatory decision-making (Jan 2025), model risk tiering under SR 11-7 and OSFI E-23, and the NIST AI RMF
+
+![Required confidence rises with consequence of error ([06:50](https://youtu.be/9l6-bJ5MCNc?t=410))](images/day2-experimentation-to-trusted-production/06-50-consequence-curve.jpg){width="80%" fig-align="center"}
+
+- Before asking which model or whether to go on-prem, ask four questions:
+  - **Control**: where does the data go, who controls the model and infrastructure, what happens when the model changes?
+  - **Trust**: can I validate, trace, govern, and reproduce the result, and put my signature on it?
+  - **Performance**: does it work for this workload and data, not just on a benchmark?
+  - **Economics**: can we keep operating it with our people, budget, and infrastructure after the pilot?
+- Organizations often get one or two right (good control but bad economics, good performance but no reproducibility). Production needs all four
+
+### Sovereignty is a spectrum
+
+- Deployment options run from public AI service, enterprise API, dedicated environment, private cloud, on-premises, to air-gapped
+- "Sovereign AI" does not automatically mean on-prem. Moving right buys control and customization but costs infrastructure, monitoring, lifecycle management, skills, and money
+- Don't optimize for maximum sovereignty. Choose the level of control justified by risk, value, and scale. The public pharmaverse demo sits far left; the same workflow on genome or patient data moves right
+
+![Deployment spectrum from public AI service to air-gapped ([09:50](https://youtu.be/9l6-bJ5MCNc?t=590))](images/day2-experimentation-to-trusted-production/09-50-deployment-spectrum.jpg){width="80%" fig-align="center"}
+
+- Private does not mean trustworthy. A self-hosted model with no egress can still hallucinate, misread analytical context, retrieve data the user shouldn't see, or make bad tool calls. "A private model without adequate validation is simply a private model without adequate validation"
+
+::: {.callout-important}
+## Trust the workflow, not the model
+R remains where the analysis happens. Once AI enters, governance should not sit off to the side as a separate box. Evaluation, observability, traceability, governance, and human oversight must wrap around the whole R+AI workflow.
+:::
+
+![Controls wrapped around the R+AI workflow ([13:30](https://youtu.be/9l6-bJ5MCNc?t=810))](images/day2-experimentation-to-trusted-production/13-30-trust-workflow.jpg){width="80%" fig-align="center"}
+
+### From reproducibility to provenance
+
+- R already records data, code, packages, environment, parameters, and seed. R+AI adds prompt/instruction, retrieved context, model ID and version, sampling settings, tools used, policies applied, raw response, validation result, requester and timestamp, and human approval, forming an audit trail
+- Building blocks: ellmer (model interaction), vitals (evaluation), logrx (execution logging), renv (package environment). Useful, but none alone gives a production workflow that ties validation, provenance, approvals, and decisions together
+- LLM outputs differ run to run, so reproducibility must expand into **provenance**, designed in from the start rather than bolted on
+
+### Controls before, during, and after
+
+- **Before**: identity, authorization, data classification, data-use authority, input controls. Right person, right data, right purpose
+- **During**: tool permissions, policy enforcement, retrieval boundaries, model routing. Limit what the model can see, retrieve, and call
+- **After**: disclosure control, output validation, audit logging, human approval, intervention and escalation (a kill switch)
+- The model can change; these controls and responsibilities still matter. But controls only reduce exposure. They don't show the workflow is good
+
+![Guardrails before, during, and after the model acts ([16:45](https://youtu.be/9l6-bJ5MCNc?t=1005))](images/day2-experimentation-to-trusted-production/16-45-before-during-after.jpg){width="80%" fig-align="center"}
+
+### Six layers of production validation
+
+- "We evaluated a model" invites the question: on what? Validate across **data, model, output, workflow, operations, and human** layers
+- A model swap or material prompt change is not a small technical update. Treat it as a new change and revalidate
+- Human review only works if the reviewer understands the result and has authority to reject it
+- He presents this as a synthesis consistent with the R Validation Hub and R Submissions Working Group, not an industry standard
+- Principle: don't scale because the pilot worked. Scale because the system has been validated *enough*
+
+![Six layers of production validation ([19:05](https://youtu.be/9l6-bJ5MCNc?t=1145))](images/day2-experimentation-to-trusted-production/19-05-six-layers.jpg){width="80%" fig-align="center"}
+
+### Lessons from building PolyKode
+
+- PolyKode is ProCogia's statistical AI for regulated analytics. Four lessons he says apply regardless of tooling:
+  1. **Parity is a contract, not a string match.** AI sounds confident when wrong; compare rows, columns, values, and formats on real runtimes within a documented tolerance
+  2. **Correct-but-different is evidence, not failure.** Rounding or percentile rules may differ; record and judge those differences rather than hiding them
+  3. **A repair needs evidence too.** A blind "fix it" without before/after evidence just moves the risk into the AI
+  4. **Produce evidence during the run**, not reconstructed afterwards for the audit
+- The limit: a tool can make evidence cheaper, but if AI writes the answer and checks its own work, that is a second check, not a second opinion. Where independent verification is required, AI cannot be both producer and checker
+
+![Four lessons from building one implementation ([21:25](https://youtu.be/9l6-bJ5MCNc?t=1285))](images/day2-experimentation-to-trusted-production/21-25-four-lessons.jpg){width="80%" fig-align="center"}
+
+### Takeaways
+
+::: {.callout-tip}
+## Before scaling your next R+AI workflow
+- Running everything locally is not the answer. Start from the workflow's consequence and give it the control it needs
+- Check control, trust, performance, and economics together
+- Record provenance by default and build guardrails in from the beginning
+- Validate the system across all six layers, then scale
+:::
+
+- "AI is not a replacement for discipline." It extends what R already does for reproducible, traceable, trustworthy work
+- ProCogia offers a free readiness kit (four questions, six validation layers, a template, and an explicit release gate) via a QR code on the final slide
+
+## Beyond the Prompt - Mine Çetinkaya-Rundel {#day2-beyond-the-prompt}
+
+[Closing Keynote]{.badge .text-bg-secondary} [3:15 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/UuhXXIa7Ddg){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/UuhXXIa7Ddg" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Opening: AI does the homework
+
+- Çetinkaya-Rundel has taught intro data science at Duke for 15+ years. Constant goal: carefully scaffolded assignments that leave room for *productive struggle*
+- Sample assignment uses Open Secrets data on foreign-connected PACs: combine election cycles into one data frame, tidy it, compute annual contributions, and plot trends to Republicans vs. Democrats
+- Live demo: in Positron with Posit Assistant, "do my homework for me" plus clicking "allow" every time produced a full Quarto report with narrative and party colors. One lazy "fix it" prompt repaired a parsing bug. Her grade: "solid B+/A−"
+- Why so close to her answer key? The assignment was written pre-AI with specific keywords so students could find help on Google and Stack Overflow. Read as prompts, "they make darn good ones"
+
+![Posit Assistant's finished homework: Quarto report with plot and narrative ([05:45](https://youtu.be/UuhXXIa7Ddg?t=345))](images/day2-beyond-the-prompt/05-45-ai-homework-result.jpg){width="80%" fig-align="center"}
+
+- **Sol LeWitt's *Wall Drawing 681C***: the artist wrote instructions and others execute them. Her question for assignment design: what do the instructions determine, and what does the person carrying them out contribute?
+
+![Wall Drawing 681C, re-rendered by an AI model from LeWitt's instructions ([08:10](https://youtu.be/UuhXXIa7Ddg?t=490))](images/day2-beyond-the-prompt/08-10-sol-lewitt.jpg){width="80%" fig-align="center"}
+
+::: {.callout-important}
+## Core thesis
+Students should still learn to program, not for syntax but because it teaches how to formulate and solve problems. That skill matters whether you write "artisanal code" or prompt an LLM to write it.
+:::
+
+### Three prompts, three quiet problems
+
+Examples are based on real student errors, recast with familiar or toy data.
+
+- **"Join these data frames"** (102-student roster + scores): AI used a `nest_join()` and returned 101 rows with no warning. A plain `left_join()` warns that row 21 of the roster matches multiple scores and row 54 of scores matches multiple roster rows (ID 51 belongs to two students)
+  - The warning is a "cause for pause"; the AI's code silenced it. The famous "80% of time cleaning data" was always about these deep dives and decisions, not looking up join syntax
+  - Credit due: GPT-6 now suggests these checks, and Opus 5.5 via Posit Assistant flags the issues and asks how to proceed. But help quality now depends on what a student or institution can pay, which she finds "very concerning"
+- **"Plot a regression line"** (`mtcars`, mpg vs. displacement): "limit to cars with displacement below 200" is ambiguous. AI silently filtered the data, refitting the regression, instead of zooming the view. A careful analyst would ask which was meant
+  - Evaluating generated code needs a kind of reading comprehension that's "impossible to achieve without doing some writing yourself"
+  - The instructor's challenge: reward genuine understanding and mastery over fluent generation, and more controversially, over effort
+
+![Subset vs. zoom: filtering changes the fitted line ([17:00](https://youtu.be/UuhXXIa7Ddg?t=1020))](images/day2-beyond-the-prompt/17-00-subset-vs-zoom.jpg){width="80%" fig-align="center"}
+
+- **"Fit a model"** (Poisson regression on `poisson.csv`): ChatGPT's code worked, interpretations were generic, and it flagged overdispersion and suggested negative binomial, the stock answer
+  - Plotting the data first (y vs. x1, colored by x2) shows an obvious interaction. Adding it absorbs most of the residual deviance and the overdispersion goes away
+  - New learners struggle to be skeptical of authoritative technical language. "The point isn't that AI can't make the exploratory plot, it's that the students need to know to ask for it"
+
+![Plotting first reveals the interaction ([21:10](https://youtu.be/UuhXXIa7Ddg?t=1270))](images/day2-beyond-the-prompt/21-10-interaction-plot.jpg){width="80%" fig-align="center"}
+
+- What educators still add: **instilling curiosity, teaching to mastery, cultivating skepticism**
+
+### Approach 1: shift AI from shortcuts to supporting learning
+
+- **Bring AI to the IDE**: Duke gave all students and faculty OpenAI access (announced three days into the semester), so she uses Codex inside Positron. Students get equal, free access, and the agent can see their files, session, and highlighted code
+- **Govern it with `AGENTS.md`**: each assignment is a GitHub repo that students clone as a Positron project, with an `AGENTS.md` file. Students *could* edit it or use AI elsewhere; the goal is to support students who want to learn and newcomers to AI
+  - Roles and priorities mirror her TA instructions: protect academic integrity and learning, help via explanation and guided debugging, follow the feedback protocol, apply course workflow and style
+  - Hard boundaries: don't write code into the student's Quarto document; don't hand out answers if the student hasn't tried
+  - Teaching style: suggest one or two next steps, be supportive, specific, and concise, prefer questions, don't silently fix mistakes, recommend office hours when the student is stuck
+  - Not guaranteed (models are stochastic), but it governs behavior most of the time
+- **Just-in-time feedback** (the 2 a.m. before the deadline): the agent checks work against the same itemized rubric used for human grading
+  - If many items are missed, it gives hints and asks the student to try more. If over half are met, it gives an itemized list (✓ / ! with bolded gaps) formatted like Gradescope feedback
+  - Demo: "help me with the homework" gets refused until there's work; then feedback arrives one part at a time
+  - Used to nudge, not to grade. Benefits: students pause and try first, see rubrics early, and TA time shifts to office hours. Gradescope stats show most graded feedback goes unread a week later anyway
+
+![The AGENTS.md feedback protocol ([30:25](https://youtu.be/UuhXXIa7Ddg?t=1825))](images/day2-beyond-the-prompt/30-25-rubric-feedback.jpg){width="80%" fig-align="center"}
+
+### Approaches 2 and 3: explicit instruction and version control
+
+- **Level the playing field with explicit how-to-AI instruction**: small periodic demos of good AI practice work better than one AI lecture
+  - If the policy requires citing AI, show what a sufficient citation looks like. Shared thread links often die after submission, so decide what to cite and in what format
+  - Expect to revise every semester ("the wild, wild west"). Teach the ethics of AI too, and enable use without requiring it, since not every student is comfortable
+- **Emphasize workflow and version control**: when Posit Assistant fixed the Open Secrets parsing bug (parenthesized dollar amounts are negatives), it wrote a new `parse_dollar()` function and swapped it in for `parse_number()`
+  - Only a Git diff makes multi-location changes visible. Agent diffs in the chat window are ephemeral. Version control lets students connect each prompt to the changes it caused
+
+![The agent's fix as a Git diff ([39:50](https://youtu.be/UuhXXIa7Ddg?t=2390))](images/day2-beyond-the-prompt/39-50-diff.jpg){width="80%" fig-align="center"}
+
+> There is no substitute for simply looking at data properly.
+>
+> — David Spiegelhalter, *The Art of Statistics* (closing quote)
+
+### Q&A highlights
+
+- **An `AGENTS.md` for practitioners?** Drop the "never write code into the file" rule if you're comfortable with version control. Keep style rules (she points to the tidyverse style guide) and preferred ecosystems (e.g. tidyverse, tidymodels). Set autonomy and pause cadence in the tool's preferences. For a new skill area, add limits like "show me 10 lines at a time" while letting it write the routine data prep
+- Her current file is version six. Some tweaks are her learning to phrase the line between helpful and frustrating: like a TA, an agent that's too unhelpful pushes students to get help elsewhere
+- **AI uses methods you haven't taught?** Hard to prevent, and a giveaway that students didn't write it. Her `AGENTS.md` says students have learned up to chapter N of *R for Data Science* and to prefer those methods (feeding the whole book is token-hungry). She also teaches students to ask "this looks nothing like class, show me another way"
+- **Sharing the `AGENTS.md`**: she said she'd add a GitHub repo link with the file and examples to the last slide of her deck shortly after the talk

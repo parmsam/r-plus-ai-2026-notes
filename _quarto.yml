@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - schedule.qmd
+    - day1.qmd
+    - day2.qmd
+    - knowledge.qmd
+    - study.qmd
+    - study-flashcards.qmd
+    - study-quiz.qmd
+    - study-teachback.qmd
+
+website:
+  title: "R+AI 2026 Notes"
+  description: "Personal notes from R+AI 2026, the R Consortium's online conference on R and AI (Nov 10–11, 2026)"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: schedule.qmd
+        text: Schedule
+      - href: day1.qmd
+        text: Day 1
+      - href: day2.qmd
+        text: Day 2
+      - href: knowledge.qmd
+        text: Knowledge
+      - href: study.qmd
+        text: Study Materials
+    right:
+      - icon: youtube
+        href: https://www.youtube.com/playlist?list=PLKR6DLgnaL18
+      - icon: github
+        href: https://github.com/parmsam/r-plus-ai-2026-notes
+  page-footer:
+    center: "Personal notes from [R+AI 2026](https://rconsortium.github.io/RplusAI_website/) · not affiliated with the R Consortium"
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme-light.scss, styles.scss]
+      dark: [cosmo, theme-dark.scss, styles.scss]
+    toc: true
+    toc-location: right
+    toc-depth: 2
+    from: markdown+autolink_bare_uris

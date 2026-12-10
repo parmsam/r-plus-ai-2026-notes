@@ -1,0 +1,268 @@
+---
+title: "R+AI 2026 Teach-Back Prompts"
+---
+
+One open-ended prompt per talk. Explain it out loud or in writing, as if to a colleague who wasn't there. Each prompt has a collapsed **Key points to hit** callout; open it only after you've tried to answer.
+
+## Day 1
+
+Prompts below are based on the [Day 1 notes](day1.qmd).
+
+### Friction Worth Keeping: Andrew Heiss
+
+**Your manager wants the team to "use AI for everything to move faster." Using Heiss's framework, explain which work you'd hand to an LLM and which you wouldn't, and why it matters beyond speed.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Incidental friction (boilerplate, wrangling, formatting) → automate it. Formative friction (learning, creating, knowing, trusting) → keep it
+- Gym / warehouse / recertification: whether the friction builds skill, whether the output is human-facing, whether it's routine for you, whether your skills are atrophying
+- Trust: polished output no longer signals effort (Hadley's genzplyr video), and communities like rOpenSci now require evidence of human authorship
+- LLMs can't tell the two kinds of friction apart, so deciding is a human job
+:::
+
+### To prompt or not to prompt?: Diana Pholo
+
+**A stakeholder asks for "an AI agent" to pull invoice numbers out of standardized PDFs and flag compliance issues. Walk them through whether they need one.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Fixed-format extraction → regex or rules (the shiny hammer trap is wrapping that in an LLM)
+- Compliance needs determinism (same input, same output), which favors rules
+- Use an agent only if the path is ambiguous and the next step depends on the last result
+- If you do use one, pick an autonomy level by risk (Suggest → Escalate), and budget for ongoing evaluation and maintenance
+:::
+
+### Statistical thinking in the AI era: Sahana Prasad & Sharanya Prasad
+
+**Your team wants to replace a rules-based ticket classifier with an LLM because "it scored 90% on our test questions." Using the Prasads' framework, explain what you'd need to see before signing off.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Start with a baseline: what does the existing rules-based process score on the same data?
+- Repeat the question and vary wording to measure instability; a consistent answer can still be consistently wrong
+- Use a held-out test set never touched during prompt tuning, and put an interval on the comparison (paired differences, not overlapping point estimates)
+- Check subgroups (Simpson's paradox) and data provenance; record model ID, prompts, settings, and date, and re-test after updates
+- Human review only counts if reviewers have criteria, time, and authority to reject
+:::
+
+### Rebuilding Claude Code in R: Joseph Barbier
+
+**A colleague says coding agents are "magic black boxes" too complicated to understand. Explain how one works, using Barbier's R version as the example.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- LLM (text in/out) → chatbot (resends history) → agent (can use tools)
+- ellmer handles the chat loop and tool calling; each tool is an R function plus a name, description, and typed arguments
+- Four tools (list, read, write, run shell) are enough; destructive ones ask permission first
+- The description is how the model decides which tool to call; the system prompt shapes behavior
+- It's not a replacement for Claude Code, but it shows how easy custom tools are to build in R
+:::
+
+### From prompts to pipelines: Maciej Cabanski
+
+**A research group plans to screen 2,000 abstracts by pasting them into ChatGPT and asking "include or exclude?" Explain how Cabanski would redesign this so the review is auditable.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Stable source IDs and a versioned YAML contract per task (instructions + expected output together); keep raw responses as data
+- Per-criterion judgments (1 / 0 / 0.5) with evidence quotes checked against the source, aggregated by a deterministic R rule
+- Validate every boundary: parseable JSON, fields, types, coverage; failures block downstream steps
+- Independent human screening joined by ID, disagreements as explicit adjudication cases
+- Use `targets` so changing a prompt or criterion reruns only what's affected
+:::
+
+### Recursive language models in R: Troy Hernandez
+
+**Someone argues that agent performance depends only on which model you use. Using Hernandez's ARC-AGI-3 results, argue that the harness matters, and explain what's different about an agent living in R.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Same models scored 68 / 40 in ARC's standard harness vs. 100 / 98.6% in corteza
+- R session as memory: objects stay in RAM after context compaction; handles keep big objects out of the context window
+- The model built reusable helpers (894 across 25 games, most calls reused one), something a stateless Bash shell can't keep
+- CRAN gives a trusted supply chain and ready-made tool schemas
+- Harnesses need tuning at scale (timeouts, budgets); "R analysis is free" shows a model will take prompts literally
+:::
+
+### Self-documenting Shiny apps: Ashley Geldmeier
+
+**Your team ships a multi-page Shiny app whose user guide is always out of date. Propose an AI-assisted docs workflow based on Geldmeier's, and explain how you'd keep it safe.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- On each PR: detect what changed, decide which artifacts need updating, generate them, validate, and put them up for human review
+- Orchestrator (GitHub Actions) controls when steps run; the model only proposes changes from the diff and repo context
+- Allow-list of editable paths; validate with roxygen2, NAMESPACE checks, `R CMD check`, consistency checks, smoke test
+- Playwright-recorded tutorials double as workflow tests; re-record only what changed, using synthetic data
+- Start small (README first); AI is a contributor, not the final authority
+:::
+
+### Ten agents on a budget: Kerrigan Baron
+
+**A small nonprofit wants several AI agents to help with admin but has almost no budget. Using Baron's lessons, sketch how you'd set it up.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Constraint is the point: cheap hardware, one SQLite file, plain text, a process manager, Slack
+- Pay for judgment, not labor: plain code for fetching, scheduling, numbers; models only read, weigh, write
+- Shared, legible memory (bulletin board, SQLite, per-agent notebooks), tidied nightly without deleting
+- Don't micromanage: escalate only publishing, money/legal, and client matters
+- Make inputs deterministic so quality drops point to the model's judgment
+:::
+
+### Agentic compactness: Imad El Badisy
+
+**Your team is choosing between a compact ML package and a large framework like tidymodels, knowing agents will write most of the code. Use El Badisy's study to frame the decision, including what it can't tell you.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Compactness = fewer framework calls/functions/objects/packages for the *same validated* result; each piece is something an agent must get right
+- funcml needed 2–4 calls vs. 13–24; package load time matters because agents restart R sessions often
+- Lines of code and runtime are different things; at scale fitting dominates and frameworks converge
+- Check parity (same answer) and log every failure; E1/E2 show errors that point away from the cause
+- Limits: no agent was tested, one author who develops funcml, counts aren't validated effort measures
+:::
+
+### Reproducible agents in RStudio: Nykko Vitali
+
+**Your PI is worried that letting an AI agent touch the lab's analysis will make results impossible to audit. Explain how Vitali's ClaudeR addresses that, and where risks remain.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Agent works in the live session with your data, and every execution is timestamped and tagged by agent (or you) in a log
+- Prefer small targeted edits over global rewrites; async tool for long jobs
+- Ground agents with `r_best_practices_prompt()`, since unguided agents skip EDA and robustness checks
+- Reviewer Zero checks manuscript numbers against code output; Referee Mode challenges analysis choices
+- Remaining risks: unsaved plots live only in memory, token costs, and harness-based annotation isn't as clean as the API
+:::
+
+### AI in R package risk assessment: Ileana Saenz & Doug Kelkhoff
+
+**Your pharma company wants to use an AI agent to speed up R package validation. Propose a minimal pilot, using the R Validation Hub session, that regulators could take seriously.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Start with one workstream, e.g. flagging version changes or judging test quality, within the four-category framework
+- AI as assistant, with a clear human-in-the-loop sign-off point
+- Benchmark the agent against human reviewers or a gold standard using agreement statistics (e.g. rerun the Hub's package-ranking survey with agents)
+- Write down references and unspoken team norms first; control for model version and system prompt
+- Watch for new risks: reviewer bias in both directions, fatigue, AI-written metadata, PR floods
+:::
+
+## Day 2
+
+Prompts below are based on the [Day 2 notes](day2.qmd).
+
+### Enterprise AI Governance and Secure Grounding: Karthik Chandrasekaran
+
+**Your team is about to launch a Shiny assistant that answers revenue questions with approved R functions. Leadership asks, "How do we know it's safe to release?" Lay out what you would put in place before, during, and after each run.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Define success before the run (task contracts: right data, result, permissions, unacceptable failures) and compare against a reference with a known answer
+- Enforce Zero Trust and permissions in the service, before data reaches the model; a prompt is guidance, not access control
+- Trace each request end to end with a shared trace ID, without logging every secret (allowlist, redact, retention limits)
+- Measure consistency (pass^k) as well as capability (pass@k), and count retries, cost, and p95 latency
+- Treat runs as a dataset in R (testthat, dplyr, Quarto, CI gate); one critical failure, such as unauthorized access, blocks the release
+:::
+
+### R-Native Private AI for Sensitive Data: Lovekumar Patel & Andey Nunes-Brewster
+
+**A state health agency wants to use AI to speed up recurring survey analyses and to migrate old SAS code to R. As the analyst lead, explain what has to be true before anyone publishes an AI-assisted result.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Policy, people, and environment: rules staff can apply, reviewers with time and authority, and a practical approved workflow
+- Separate decision records for data, execution, review, and release, not one green check mark
+- The analyst owns the population and method; working code can still give the wrong population estimate (e.g. ignoring survey weights)
+- For migration, use parity reports (coverage, schema, sums, tolerance) with divergences kept visible
+- Pilot path: scope, evaluate, review, decide; and ask whether another analyst could explain the result six months from now
+:::
+
+### Bridging Structured & Unstructured Regulatory Data: Manuel Duval
+
+**You need to link a messy registry table to a reference database, but most labels don't match and the real details are buried in hundreds of PDFs. Describe how you would design the pipeline in R.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Resolve the clean cases directly; apply deterministic domain rules (renaming, acronyms, functional mapping, group collapse) before any LLM
+- Use the LLM only for unstructured narrative: temperature 0, structured JSON, one isolated chat per document, cached so you never pay twice
+- Keep an evidence quote for LLM classifications, and exclude irrelevant mentions in the prompt
+- Merge and deduplicate into a relational, reproducible dataset, all within one R script
+:::
+
+### Two Languages, One Conversation: Michael Thomas
+
+**A finance team wants to "chat with" a database of hundreds of cryptically named columns through your Shiny app. Explain how you would build it so it gives correct numbers, stays safe, and stays affordable.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Start with querychat if the data is modest; go custom when you need synonym search, domain rules, and production layers
+- A curated metadata catalog plus progressive disclosure; the agent explores tables before writing SQL and asks when a request is ambiguous
+- Layered safety, with a SELECT-only database user as the real enforcement
+- A typed SSE contract between the Python API and Shiny; never block R (ExtendedTask + future); data-free Vega-Lite specs so numbers never pass through the model
+- Cache the conversation tail and verify cache hits after every model change
+:::
+
+### anvl: Accelerated Array Computing for R: Sebastian Fischer
+
+**A colleague's maximum-likelihood fitting code in R is slow, needs hand-derived gradients, and can't use the lab's GPU. Explain whether {anvl} is a good fit and what they should watch out for.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- `jit()` traces R once and compiles via XLA; `gradient()` gives reverse-mode autodiff; the same code runs on CPU or NVIDIA GPU
+- Put iteration inside the compiled program with `nv_while()`
+- Good fit for iterative, gradient-heavy, large-array work; poor fit for small one-off jobs, strings, sparse matrices, non-NVIDIA GPUs
+- Static shapes: new input shapes recompile and data-dependent output shapes can't compile; pad inputs to a few sizes
+- Precision-first design (configurable f32/f64, careful NA handling)
+:::
+
+### From Lab to Production: Chanin Nantasenamat
+
+**A researcher has a predictive model in R on their laptop that colleagues keep emailing them to run. Describe how you would get it to scientists across the organization.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Reproducible data pull and curation (API rather than manual downloads; documented deduplication choices)
+- Save the model (`.rds`), wrap it with `plumber`, and deploy it in a container on a shared platform
+- Expose one model through several interfaces: an app, an MCP server, a SQL function, an agent
+- Deployment is the hard part: hosting, connections, storage, uptime; one platform with one credential helps
+- Add a semantic layer so agents don't hallucinate about ambiguous columns
+:::
+
+### Keep Your R Workflow in the Big AI Picture: Marcin Dubel
+
+**Your manager suggests replacing your validated R data-check scripts with an AI agent that "just handles" incoming vendor data. Make the case for where R, agents, and people each belong.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Scripts handle anything deterministic; agents handle judgment over unstructured input; people make accountable decisions
+- Trusted mini-agents: trusted tools produce all results, one tool per result, human oversight on inputs
+- Agents propose (rules, specs, notes) and R computes; the user's question becomes "is the agent solving the right problem?"
+- Make the R script a proper workflow step (e.g. a Mediforce script step in a pinned container) with roles and recorded history
+:::
+
+### From Experimentation to Trusted Production: Nammn Joshii
+
+**Your R+AI pilot that summarizes public test data worked well, and now the business wants to run it on patient data. Explain what has to change before you scale it.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Choose control by consequence: same task, higher stakes, so more validation, traceability, and ownership
+- Check control, trust, performance, and economics together; pick a point on the sovereignty spectrum justified by risk (private is not the same as trustworthy)
+- Expand reproducibility into provenance: prompt, context, model version, settings, approvals
+- Controls before, during, and after the model acts; validate across six layers (data, model, output, workflow, operations, human)
+- AI can't be both producer and independent checker
+:::
+
+### Beyond the Prompt: Mine Çetinkaya-Rundel
+
+**A fellow instructor says, "AI can do the homework now, so why teach programming at all?" Respond, and describe how you'd redesign your course's use of AI.**
+
+::: {.callout-tip collapse="true"}
+## Key points to hit
+- Programming teaches problem formulation; evaluating AI code requires the reading comprehension that comes from writing
+- AI hides quiet problems (a silenced join warning, filtering instead of zooming, skipping the exploratory plot), so teach curiosity, mastery, and skepticism
+- Bring AI into the IDE with equal access and govern it with an `AGENTS.md` (hints, not answers; rubric-based just-in-time feedback)
+- Give explicit, repeated how-to-AI instruction (including citation and ethics), and use version control so students see what each prompt changed
+:::

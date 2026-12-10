@@ -1,0 +1,848 @@
+---
+title: "Day 1: Tuesday, November 10, 2026"
+---
+
+::: {.callout-note}
+## Disclaimer
+These notes are drafted with AI assistance from YouTube's auto-generated captions, then summarized. They may contain misheard names, jargon, or numbers — treat anything surprising as worth double-checking against the linked recording.
+:::
+
+## Friction Worth Keeping: What Keeps Us Human When AI Makes Everything Easy - Andrew Heiss {#day1-friction-worth-keeping}
+
+[Opening Keynote]{.badge .text-bg-secondary} [8:00 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/efwMAosu2-g){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/efwMAosu2-g" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Opening: R+AI community needs survey
+
+- R Consortium ran a two-month survey ahead of the conference — 136 responses; more than half are still experimenting with AI on their own
+- **Trust** dominates: validating generated code (85%), reproducible outputs (84%), human review (79%) rated critical/very important — yet **51% have no formal process** to check AI-assisted work
+- Top barriers: privacy/security (42%), difficulty verifying AI results (35%). Results will shape webinars, a possible working group on trust/validation/reproducibility, and guidance on local/open-weight models
+
+![R Consortium survey results and roadmap ([01:45](https://youtu.be/efwMAosu2-g?t=105))](images/day1-friction-worth-keeping/01-45-survey.jpg){width="80%" fig-align="center"}
+
+### The hollow paper
+
+- Heiss reviewed a political-science paper, recommended minor revisions (with a Quarto page of simulated ggplot examples). The resubmission came back ~100% rewritten — reversed hypotheses, new data, new methods, Claude-flavored prose restating itself every few pages
+- No typos, looked polished, but trust was broken: "a hollow simulacrum of an academic paper", and any review would just feed the next prompt
+- Not isolated — the *American Journal of Political Science* now caps authors at three submissions a year to stem AI-enabled papers
+- Not anti-AI: he uses Claude Code for tedious work (YAML date updates, CSS quirks, converting xaringan slides to Quarto revealjs) and is excited by Quarto 2
+
+### Incidental vs. formative friction
+
+Incidental friction
+:   Tedious friction in the way: wrangling column names, regex backslashes, LaTeX errors, roxygen boilerplate, asset exports, sorting PDFs. Good riddance — LLMs are great at removing it.
+
+Formative friction
+:   Struggle that shapes you — growth and adaptation. Rooted in Georgetown's Jesuit value of *cura personalis* (care for the whole person) and the idea of student *formation*.
+
+- **The design squiggle**: real work goes from messy uncertainty through research, prototyping, and iteration to a refined result. The messy middle is where skills, taste, judgment, and community trust form. LLMs skip from idea straight to output, and are marketed that way (Adobe's prompt-first UI, pre-summarized search, Sam Altman's automated family podcast)
+- That reflects a worldview where friction is the enemy and every problem is inputs → outputs with a loss function in between, so the process is irrelevant. Heiss: process matters, and skipping it makes emptier things
+
+![The design squiggle: the messy middle is where formation happens ([11:45](https://youtu.be/efwMAosu2-g?t=705))](images/day1-friction-worth-keeping/11-45-design-squiggle.jpg){width="80%" fig-align="center"}
+
+### Four places formative friction matters
+
+- **Learning**: cramming builds *retrieval* strength, not *storage* strength. Robert & Elizabeth Bjork's *desirable difficulties*: conditions that produce the most errors during learning often produce the most learning. Penguin-weight problem sets aren't about penguins; the output isn't the point
+- **Creating**: slowness gives time to notice "hang on, this sucks" (Pavel Samsonov). Counterexamples: AI-slop menus, a Doha mall's fuzzy AI murals, a pizza ad whose Katara Towers morph shot to shot. In his poster-redesign assignment, 80–90% of this summer's redesigns were one Canva prompt — "okayish", but misaligned and hollow, with no thought process to reverse-engineer
+- **Knowing**: open math problems are "landmarks and lighthouses" (a math-and-AI declaration signed by 28 Fields medalists) that build methods and community. OpenAI's October release of hundreds of AI-written manuscripts claiming solutions short-circuited that; many have already been revised or retracted
+- **Trusting**: Hadley Wickham's 100%-slop video for his joke package genzplyr (`filter()` → yeet): AI "trashes our existing heuristics for effort and trust". Heiss now trusts typos in student work more. An AI phone agent with fake office chatter sent him on a wasted hour-long drive. rOpenSci now requires evidence of human authorship and discourages bot-only issues/PRs; other projects ban LLM-only review
+
+### Forklifts: deciding which friction to keep
+
+- Ted Chiang (*New Yorker*, 2024): using ChatGPT for assignments is "bringing a forklift into the weight room". True, but forklifts are invaluable in warehouses, and US forklift operators recertify every three years to prevent skill atrophy
+
+![Ted Chiang's forklift analogy ([33:00](https://youtu.be/efwMAosu2-g?t=1980))](images/day1-friction-worth-keeping/33-00-forklift-weight-room.jpg){width="80%" fig-align="center"}
+
+::: {.callout-tip}
+## Gym, warehouse, or recertification?
+- **Gym** (no LLM forklift): Is the friction how I learn and improve? Are its side effects useful? Is the output directly human-facing?
+- **Warehouse** (use the forklift): Is this routine stuff I'm already good at? Is it complex, but something I could do myself given time?
+- **Recertification** (minimize LLM use): Is this something I *used* to be good at? Could the friction end up useful? Do I have time to slow down?
+:::
+
+![The forklift framework ([35:58](https://youtu.be/efwMAosu2-g?t=2158))](images/day1-friction-worth-keeping/35-58-forklift-framework.jpg){width="80%" fig-align="center"}
+
+::: {.callout-important}
+## Core thesis
+LLMs can't tell incidental friction from formative friction. That's our job. Use LLM forklifts to clear incidental friction, but don't take them to the gym: sometimes sit in the squiggle and find out that the thing you're making kind of sucks.
+:::
+
+### Q&A highlights
+
+- **Rewarding process over output?** No good answer while academia rewards publications. His blog of self-tutorials is process-first. In class he grades on check / check-plus / check-minus (a good-faith 75–100% effort earns full credit), which eases the pull toward answer machines
+- **Busy professionals**: psychologist Cat Hicks has Claude Code skills that pause for mini pop quizzes and track learning goals while you work, building recertification into fast development
+- **Does AI raise the floor but not the ceiling?** Early models gave regression-to-the-mean answers; current frontier models go beyond that, but the "fancy average documentation" mental model is outdated rather than fully wrong
+- **Open-source communities**: strong norms are the defense. rOpenSci's Quarto-book reviewer/editor guides are the gold standard. Small projects get swamped (his inherited Middle-earth shapefiles repo gets weekly LLM-bot requests)
+- **LLMs as research assistants**: workable (he has Claude Code convert old slides, then checks everything), but it drops the human mentorship that trains the next generation of researchers
+- **Juniors who "just ask Claude"**: he got better answers on hanging things on Doha's concrete walls by texting neighbors. Human questions build connection that Claude answers don't
+
+## From Statistical Models to Generative AI: Why Statistical Thinking Still Matters in the R+AI Era - Sahana Prasad & Sharanya Prasad {#day1-statistical-thinking-still-matters}
+
+[Talk]{.badge .text-bg-secondary} [8:50 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/SV8mT7KIAKI){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/SV8mT7KIAKI" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+
+### Why fluency isn't evidence
+
+- R gives a mature environment for data, models, and evaluation; generative AI adds code writing, retrieval, and summarizing. The tools change, but the questions behind sound analysis don't
+- A fluent answer only shows the system produced coherent language. It can still hold a fabricated citation, a wrong number, or a missing qualification
+- Four eras of modeling, each adding a test of trust rather than replacing the last: classical statistics (how precise is the estimate?), statistical learning (does it generalize?), deep learning (real signal or shortcut?), generative AI (is the output reliable?)
+- An LLM samples the next token from P(next word | context); temperature controls how spread out the choice is. Token probabilities are relative likelihoods, not confidence that a statement is true
+
+![Four eras of modeling and four tests of trust ([02:15](https://youtu.be/SV8mT7KIAKI?t=135))](images/day1-statistical-thinking-still-matters/02-15-four-eras.jpg){width="80%" fig-align="center"}
+
+### Five questions a statistician asks (Sharanya Prasad)
+
+- The questions are related but distinct: a system can be consistent and still biased, or strong on one benchmark and weak in practice
+
+![The five-question framework ([04:50](https://youtu.be/SV8mT7KIAKI?t=290))](images/day1-statistical-thinking-still-matters/04-50-five-questions.jpg){width="80%" fig-align="center"}
+
+- **Where did the data come from?** Training data, retrieval corpus, and test set each have limits. Training data is assembled and filtered, not a probability sample. Missing or outdated documents can't support a retrieved answer. Test sets of familiar tasks overstate real-world performance
+- **How much does the answer vary?** Hold prompt, model, and settings fixed and run repeatedly, then vary the wording to check prompt sensitivity. For open-ended text, classify answers or use a rubric instead of exact string matching. Repeated agreement isn't proof of truth: a system can be consistently wrong
+- **Do confidence claims match reality?** Conformal prediction returns a prediction set (e.g. {B, C}) instead of one label, using a held-out calibration set. "90% marginal coverage" means sets contain the true label at least 90% of the time across future cases, not that this answer is 90% likely correct. It relies on exchangeability and can hide weak subgroups
+- **How was it tested?** System A at 87% (80–94) vs. System B at 90% (84–96) on 100 questions: don't declare B better from point estimates. Overlapping intervals also don't prove no difference. With the same questions, analyze paired differences (e.g. paired bootstrap) and report an interval for the difference, plus error types and affected groups
+- **Will it hold tomorrow?** An evaluation is a snapshot. Providers update models, safety layers, and defaults; user questions drift from the benchmark. Record model ID, settings, prompts, data, and date, re-test after material updates, and monitor live use
+- LLM explanations sound causal ("why sales fell"), but they are hypotheses. Causal claims need a research design and data
+
+![Repeating the same prompt with ellmer to measure variability ([08:10](https://youtu.be/SV8mT7KIAKI?t=490))](images/day1-statistical-thinking-still-matters/08-10-ellmer-repeat.jpg){width="80%" fig-align="center"}
+
+![Comparing 87% vs. 90% accuracy with intervals ([10:15](https://youtu.be/SV8mT7KIAKI?t=615))](images/day1-statistical-thinking-still-matters/10-15-accuracy-intervals.jpg){width="80%" fig-align="center"}
+
+### The R toolkit and five habits (Sahana Prasad)
+
+- `ellmer` calls models; check extracted answers against hand-labeled examples
+- `ragnar` handles retrieval; evaluate retrieval separately from generation, using questions with known relevant documents
+- `vitals` handles evaluation and reporting; add uncertainty and break metrics down by subgroup and task
+- `tidymodels` builds conventional baselines (regression, or an existing rules-based process) on the same evaluation data
+- Quarto keeps code, narrative, and results together for reproducibility. The packages support the workflow; they don't replace statistical judgment
+
+![The R toolkit mapped to statistical practice ([13:10](https://youtu.be/SV8mT7KIAKI?t=790))](images/day1-statistical-thinking-still-matters/13-10-r-packages.jpg){width="80%" fig-align="center"}
+
+::: {.callout-tip}
+## Five habits for disciplined AI evaluation
+1. **Start with a baseline**: show what a simple method or the existing workflow achieves before claiming the LLM adds value
+2. **Repeat the question**: repeated runs reveal instability and prompt sensitivity
+3. **Hold data out**: keep an untouched test set that was never used for prompt tuning
+4. **Put an interval on it**: report uncertainty around estimates and comparisons, and say what the interval means
+5. **Write down what you ran**: prompts, model/version, parameters, retrieval sources, data versions, code, and dates
+:::
+
+- **Teaching**: have students repeat prompts and describe the variation, audit a retrieval corpus for gaps, and grade the quality of the evaluation, not just the final answer
+- **Organizations**: model reviews need a baseline and an uncertainty interval; version prompts and model IDs with code; protect hand-labeled test sets from tuning
+- Human review only works when reviewers have clear criteria, relevant experience, enough time, and the authority to reject output. Otherwise it's a formality
+
+### Case studies
+
+- **Mata v. Avianca (2023)**: lawyers filed a brief with six ChatGPT-generated citations, none real. When questioned, they asked ChatGPT whether the cases existed, and it reassured them. Verification must be independent: "the system that generated a claim should not be its only witness"
+- **Amazon resume screening**: trained on ~10 years of male-dominated hiring data, it penalized signals linked to women (women's activities, women's colleges). Removing explicit gender terms couldn't remove proxies; Amazon abandoned it. Historical data record past decisions, not neutral merit
+- **Wolves vs. huskies** (Ribeiro, Singh & Guestrin): wolf photos had snow backgrounds, so the classifier learned "snow → wolf". Accuracy alone won't catch shortcuts; test with examples that break them, and inspect explanations critically too
+- **Berkeley admissions (1973)**: ~44% of men vs. ~35% of women admitted overall, but by department women were admitted at equal or higher rates, having applied more to competitive departments. Simpson's paradox: check subgroups before trusting an aggregate
+
+![Simpson's paradox in Berkeley admissions ([19:20](https://youtu.be/SV8mT7KIAKI?t=1160))](images/day1-statistical-thinking-still-matters/19-20-simpsons-paradox.jpg){width="80%" fig-align="center"}
+
+### Further reading
+
+- Vovk, Gammerman & Shafer, *Algorithmic Learning in a Random World* (conformal prediction)
+- Ye et al. (2024) and Sheng et al. (2025) on uncertainty quantification and evaluation of language models
+- Current Posit documentation for ellmer, ragnar, and vitals, since package interfaces change
+
+::: {.callout-important}
+## Core thesis
+Generative AI changes what we can produce quickly. Statistical thinking helps us decide what we should trust.
+:::
+
+## To prompt or not to prompt? Why agentic AI is not the panacea. - Diana Pholo {#day1-to-prompt-or-not-to-prompt}
+
+[Lightning Talk]{.badge .text-bg-secondary} [9:30 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/HR7YY1Luvdc){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/HR7YY1Luvdc" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Why ask the question at all
+
+- Gartner forecasts cited: 40% of enterprise apps will embed AI agents by end of 2026, yet 40% of agentic AI projects may be cancelled by 2027 — adoption is fast, successful production isn't guaranteed
+- Agent prototypes are easy; production is hard and expensive
+
+### The automation spectrum
+
+Prompt
+:   One question, one answer.
+
+Workflow
+:   A fixed sequence of prompts — predictable steps.
+
+Agent
+:   A plan plus tools, adapting each step to the previous result.
+
+Multi-agent
+:   Agents coordinating with other agents.
+
+- **Sometimes no AI at all wins**: fixed-format extraction (emails, phone numbers, invoice fields) is a regex job; compliance/finance cases that need the same output for the same input want deterministic rules, not a nondeterministic LLM
+- **The shiny hammer trap**: wrapping simple rules in an LLM call — slower, costlier, and less repeatable than just running the rules
+
+![“If you can regex it, you don't need an agent for it.” ([03:30](https://youtu.be/HR7YY1Luvdc?t=210))](images/day1-to-prompt-or-not-to-prompt/03-30-shiny-hammer.jpg){width="80%" fig-align="center"}
+
+### Autonomy vs. risk
+
+- Four levels: **Suggest** (human decides every step) → **Suggest + Reason** (human reviews reasoning) → **Approve** (human gives the go-ahead) → **Escalate** (agent acts; human steps in on a trigger)
+- In tax, finance, compliance, fraud detection, human oversight is a deliberate design choice, not a weakness; most 2026 enterprise agents sit at levels 2–3
+- Production agents need ongoing maintenance — models change, requirements drift, evals never stop
+- Many "agents" are really just a prompt; extra autonomy adds cost without making the answer better
+
+![Autonomy vs. risk: match agent freedom to how risky the action is ([05:00](https://youtu.be/HR7YY1Luvdc?t=300))](images/day1-to-prompt-or-not-to-prompt/05-00-autonomy-levels.jpg){width="80%" fig-align="center"}
+
+::: {.callout-tip}
+## Match the tool to the task
+- Deterministic? → **rules**
+- Single, isolated ask? → **prompt**
+- Predictable multi-step path? → **workflow**
+- Ambiguous, multi-step, tool-heavy, next step depends on the last result? → **agent**
+:::
+
+![The closing decision checklist ([06:55](https://youtu.be/HR7YY1Luvdc?t=415))](images/day1-to-prompt-or-not-to-prompt/06-55-match-tool-to-task.jpg){width="80%" fig-align="center"}
+
+## 50 lines of code to rebuild Claude Code in R - Joseph Barbier {#day1-rebuild-claude-code-in-r}
+
+[Talk]{.badge .text-bg-secondary} [10:05 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/ueRRjDxD4sk){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ueRRjDxD4sk" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### From web chat to terminal agents
+
+- Web-app chat means pasting in all the context yourself. It's easy to miss relevant details or get lazy on complex questions
+- Terminal UI (TUI) agents run where developers already work: shell commands, Git, direct file access, fast and local. Most are written in Rust or TypeScript
+- Barbier treats Claude Code, Codex, OpenCode, and Pi as interchangeable here: similar features and similar internals. He uses Claude Code because it is the best known
+
+LLM
+:   A model that takes text input and returns text output.
+
+Chatbot
+:   A layer over an LLM that resends all previous messages with each request, so the input grows turn by turn and looks like a conversation.
+
+Agent
+:   An AI that can use tools (APIs, browsers, code execution, shell commands) to take actions.
+
+### Building the agent with ellmer
+
+- R mapping: any LLM API (Anthropic, OpenAI, local models via Ollama) is the LLM. The R console is the chat interface. ellmer (Posit) provides tools, which turn it into an agent
+- `chat_anthropic()` creates the chat (needs an Anthropic API key in the environment). `live_console(chat)` gives an interactive chat in the console that keeps conversation history
+- Each tool is built with `tool()`: an R function, a `name`, a `description` (this is how the model decides when to call it), and `arguments` declared with `type_string()`. It is attached with `chat$register_tool()` / `register_tools()`
+- Four core tools, matching Claude Code's most important ones:
+  - **`list_files`**: wraps `list.files(path, recursive = TRUE, ...)`
+  - **`read_file`**: reads a text file and pastes it into one string. Asking "what's inside agent.R?" triggers it without naming the tool
+  - **`write_file`**: destructive, so it first asks the user via `ask <- \(x) isTRUE(utils::askYesNo(x))`. On "no" it returns `tool_reject()`, otherwise `writeLines()`
+  - **`run_shell`**: also gated by `ask()`. Runs `system2("sh", c("-c", command), stdout = TRUE, stderr = TRUE)` and returns output plus exit status (0 = success)
+
+![A tool in ellmer: function, name, description, arguments ([05:55](https://youtu.be/ueRRjDxD4sk?t=355))](images/day1-rebuild-claude-code-in-r/05-55-list-files-tool.jpg){width="80%" fig-align="center"}
+
+![write_file with a confirmation prompt and tool_reject() ([09:10](https://youtu.be/ueRRjDxD4sk?t=550))](images/day1-rebuild-claude-code-in-r/09-10-write-file-ask.jpg){width="80%" fig-align="center"}
+
+### Demo: the 47-line agent
+
+- Prompt: "create an R file that creates a nice simple chart". The agent checks which commands exist, checks the R version, and reads existing files. It then asks to write the file and asks again to run it, and produces a "monthly sales performance" `chart.png`
+- The full script is **47 lines of R** and can list, read, and modify files and run commands, including running the code it wrote to check that it works
+
+![The whole agent: four tools, chat_anthropic(), live_console() ([14:05](https://youtu.be/ueRRjDxD4sk?t=845))](images/day1-rebuild-claude-code-in-r/14-05-full-agent.jpg){width="80%" fig-align="center"}
+
+::: {.callout-important}
+## Core idea
+A coding agent is a chat loop plus a few well-described tools. ellmer handles the loop and the tool calling, so the agent itself is only a few dozen lines of R.
+:::
+
+### Extras: local models and system prompts
+
+- **Local models**: `models_ollama()` lists the installed models. Swapping in `chat_ollama(model = "gpt-oss:20b")` ran the same agent with Wi-Fi off. It was slower and less capable but tool calling still worked. Not every local model supports tools (or images)
+- **System prompt**: the `system_prompt` argument sets behavior. His demo prompt said "senior software engineer with 20 years of experience", no Markdown (the console doesn't render it), and title case in every answer, which made it easy to confirm the prompt was applied
+- Next step: read the ellmer docs and guides, especially structured data, for sending datasets without blowing up the context
+
+![Switching to a local model with chat_ollama() ([16:50](https://youtu.be/ueRRjDxD4sk?t=1010))](images/day1-rebuild-claude-code-in-r/16-50-system-prompt.jpg){width="80%" fig-align="center"}
+
+### Ending notes
+
+- "This isn't a viable replacement" for Claude Code, which has far more features. The point is how easy it is to build in R, for example a custom tool that makes charts exactly the way you want
+- Suggested exercises: read a CLAUDE.md file if present, add security guardrails, build a nicer UI
+- Code: https://github.com/josephbarbierdarnal/r-claude-code
+
+![Ending notes and code link ([19:35](https://youtu.be/ueRRjDxD4sk?t=1175))](images/day1-rebuild-claude-code-in-r/19-35-github-code.jpg){width="80%" fig-align="center"}
+
+## From Prompts to Pipelines: Building Auditable Human–AI Workflows for Evidence Synthesis in R - Maciej Cabanski {#day1-from-prompts-to-pipelines}
+
+[Talk]{.badge .text-bg-secondary} [10:45 AM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/NHB4VrT9BtM){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/NHB4VrT9BtM" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Motivation: from answer machine to review assistant
+
+- A typical LLM interaction is a single call: LLM outputs aren't fully predictable, and the answer can't easily be traced to its source
+- Evidence synthesis needs to know which source and instructions produced each decision, what could fail, and how it was checked
+- The alternative is a **traceable chain**: stable source ID → task contract → model call → parsing and validation → human inspection
+- A systematic review is a predefined, transparent method: protocol → literature search → screening → extraction → synthesis → reporting. Human judgment is unavoidable, so human decisions must be tracked too
+- Running case study: a systematic review asking *how has the digital maturity of enterprises been operationalized?*
+- Three organizing principles, linked by **traceability** (each result tied to its task, source evidence, and human decision):
+  - **Reproducibility**: inputs, dependencies, model configuration
+  - **Data validation**: explicit checks on inputs and outputs
+  - **Human oversight**: practical ways to inspect, correct, and adjudicate consequential outputs
+
+### The review as a `targets` pipeline
+
+- The review is a dependency graph; `targets` tracks dependencies and keeps intermediate objects, so changing one input (source, criterion, prompt, model setting, parser, validation rule) reruns only the affected downstream work. LLM calls are expensive, so this saves tokens
+- Pipeline pattern: prompts → model extractions → preprocessing → human review → reimport and combine → validation against rules kept in separate YAML files. Only when validation passes can the pipeline move downstream
+
+![The systematic review as a dependency graph ([04:00](https://youtu.be/NHB4VrT9BtM?t=240))](images/day1-from-prompts-to-pipelines/04-00-dependency-graph.jpg){width="80%" fig-align="center"}
+
+### Every LLM task is a contract
+
+- Screening or extracting, every task has the same lifecycle: check stable IDs → compile the task (methodological rules + prompt + config) → keep the raw response as data → parse → validate against expected structure and rules
+- For evidence-bearing claims, the model returns **quotations that are checked against the source text** (with conservative PDF text normalization). A quote found in the source is a traceability check, not proof that it supports the interpretation
+- Workbooks and Quarto reports are the review surfaces; human decisions are reimported and validated for downstream use
+- **One versioned YAML contract per task** holds the instructions and the expected output structure together, reducing drift between what the model is asked to return and what the parser expects
+- Configuration separates kinds of truth: *operational* (model, sample size, paths; small dev samples save tokens) vs. *methodological* (research question, eligibility criteria, scientific definitions), rather than embedding both in prompt strings
+- "JSON only" is a request; validation is enforcement. Checks: parseable JSON, required fields, correct types and allowed values, stable IDs, expected rows and full coverage, no unintended many-to-many matches, quotes present in the source. Validation results stay inspectable; stop failures block invalid data from moving on
+
+![Every LLM task follows the same contract lifecycle ([06:30](https://youtu.be/NHB4VrT9BtM?t=390))](images/day1-from-prompts-to-pipelines/06-30-llm-task-structure.jpg){width="80%" fig-align="center"}
+
+### Application 1: screening
+
+- Instead of one opaque include/exclude verdict, the LLM returns a status, reason, and evidence **per criterion**: 1 = satisfied, 0 = not satisfied, 0.5 = uncertainty retained
+- Inclusion and exclusion criteria point in opposite directions (a satisfied exclusion criterion is evidence to exclude)
+- After validation, R applies a **deterministic aggregation rule** (a `dplyr::case_when()` over the criterion vectors) that can be tested against the protocol. The model supplies atomic judgments; it doesn't invent the aggregation logic
+- Quality-control summaries show which articles have unclear criteria, partial decisions, or decisions lacking traceable evidence, so you know what a human should inspect first
+- A human screens independently; R joins decisions by stable ID, disagreements become explicit adjudication cases, and original judgments stay separate from the final decision and rationale
+
+![Ask for atomic judgments; let R aggregate ([11:30](https://youtu.be/NHB4VrT9BtM?t=690))](images/day1-from-prompts-to-pipelines/11-30-criterion-screening.jpg){width="80%" fig-align="center"}
+
+### Application 2: data extraction
+
+- An extracted field can be partly correct, corrected, or rejected, so it needs a different review pattern
+- Split one giant extraction prompt into task-specific contracts (dimensions, sub-dimensions, items, psychometric properties). This controls granularity, lets you join levels later, and lets you test the task before any LLM call
+- The model proposes rows with quoted definitions; the reviewer can accept, correct, add, or reject. Accepted rows are selected explicitly with `filter()`
+- Explicit precedence policy: **human 2 overrides human 1 overrides AI** when a reviewer value is present (adjustable per project). It's a deterministic rule for picking a value, not proof the value is scientifically correct
+- Reviewed files are reimported and validated, so human corrections become data in the pipeline rather than undocumented edits
+
+![The model proposes; the human completes the cycle ([18:10](https://youtu.be/NHB4VrT9BtM?t=1090))](images/day1-from-prompts-to-pipelines/18-10-precedence-policy.jpg){width="80%" fig-align="center"}
+
+### Application 3: synthesis via concept normalization
+
+- Goal: find common concepts across studies without losing what each study originally said, e.g. normalizing digital maturity dimensions
+- String matching fails: the same dimension name can carry very different definitions, and different names can share a definition. Mappings can be many-to-many, so the original label, definition, items, and evidence stay beside every mapping
+- Reviewers only made positive category assignments, but agreement analysis also needs explicit negatives. A grid is built with `factor()` (codebook categories) and `complete()` (article × dimension × category × reviewer), filling absent assignments with 0, then `pivot_wider()` puts the two reviewers side by side
+- Diagnostics: Jaccard, Kappa, one-sided additions, and two-sided substitutions, with plots. Metrics don't make the scientific decision; methodological judgment does
+- Demo: a Quarto normalization report with run metadata (model, small-sample flag), the 12 current categories (still evolving, the process is inductive), an agreement heat map, and substitution views that surface where the human and the AI reviewer picked different categories for the same dimension
+
+![Zero-filled grid preserves positive and negative assignments ([20:50](https://youtu.be/NHB4VrT9BtM?t=1250))](images/day1-from-prompts-to-pipelines/20-50-normalization-grid.jpg){width="80%" fig-align="center"}
+
+![Reviewer substitution disagreements in the normalization report ([23:25](https://youtu.be/NHB4VrT9BtM?t=1405))](images/day1-from-prompts-to-pipelines/23-25-substitutions.jpg){width="80%" fig-align="center"}
+
+### Takeaways
+
+::: {.callout-tip}
+## Four rules for auditable LLM workflows
+1. **Make methodology executable**: criteria and decision rules should be explicit, not hidden in a prompt
+2. **Treat model responses as untrusted data**: preserve, parse, and process them
+3. **Validate each boundary**: structural integrity and traceability to source evidence
+4. **Engineer human oversight**: correction, comparison, and adjudication should produce inspectable artifacts
+:::
+
+- A useful unintended consequence: engineering an auditable LLM workflow makes your research methods more explicit
+
+## Turtles All the Way Down: Recursive Language Models in R - Troy Hernandez {#day1-recursive-language-models-in-r}
+
+[Talk]{.badge .text-bg-secondary} [12:05 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/zy3rPObqvok){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/zy3rPObqvok" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+
+### corteza: an agent harness inside R
+
+- cornball.ai has released 26 CRAN packages since February. One is `corteza`, an agent harness like Claude Code or Codex, except the LLM runs inside an R session instead of a terminal
+- Started January 28 as one 248-line file (read files, run shell, grep, call a model), much like the ~50-line ellmer "Claude Code in R" shown earlier in the day. Inspired by the open source assistant OpenClaw
+- Now 44,000 lines across 131 files, keeping pace with Claude Code and Codex: plan mode, task list, subagents and async subagents, an approval policy engine, context meter, automatic compaction, inline diffs, OAuth login (runs on a Claude or ChatGPT subscription), timeouts on hung calls, a lessons store
+- Same session from the R console, the CLI, or an instant messenger
+
+### Why R for an agent
+
+- **CRAN as a trusted supply chain**: human review, checks on Windows/Mac/Linux, reverse-dependency checks, versioning and archives for almost 30 years. Contrast with npm supply-chain attacks (a fake Axios dependency that installed a remote access trojan; an October 29 npm attack tied to $6.3 billion exfiltrated from Binance)
+- **CRAN is already a tool catalog**: `R CMD check` forces docs to match function signatures, so `formals()` plus the `.Rd` file can be turned into the JSON schema the Anthropic and OpenAI APIs want. No hand-written tool metadata for ~20,000 packages
+- **RAM is memory**: Bash gives a model a stateless shell; once commands are compacted out of context they're gone. In R, everything in the Environment pane lives in RAM
+- **Handles, not text**: following John Chambers ("everything that exists is an object, everything that happens is a function call"), corteza returns a named handle for large objects. The model passes the handle to the next call, keeping its context window clean
+- **Subagents via `callr`**: spawn a child R process for parallel work or a "wild goose chase", and pass its result back to the parent as a named object
+
+![CRAN docs as a machine-readable tool catalog ([03:15](https://youtu.be/zy3rPObqvok?t=195))](images/day1-recursive-language-models-in-r/03-15-tool-catalog.jpg){width="80%" fig-align="center"}
+
+CodeAct
+:   Wang et al. (UIUC, ICML 2024): the agent writes code into an interpreter instead of picking from a menu of tools.
+
+Recursive Language Model (RLM)
+:   MIT, December 2025: the context is a variable in a REPL, big objects live outside the token stream and are referenced by name, and subagents return handles, not text. A child can spawn a child, and so on: turtles all the way down. Hernandez: really a harness design, not an LLM design.
+
+### Test case: ARC-AGI-3
+
+- Interactive benchmark: 25 public games, 183 levels, each a 64x64 grid of 16 colors. Rules are unknown; the model learns by acting (arrows, clicks, reset). Scored on action efficiency against a human baseline
+- Prime Intellect (valued at $5B) raised $150M after announcing Prime Agent, the same architecture in Python. To Hernandez, a signal the idea was worth spending tokens on. Anthropic's open source program provided six months of free Claude access
+- A grid is just an integer matrix in base R: `which(g == 5)` finds every cell of one color, `g != old` gives the frame diff. "R was made for this"
+- He adapted Prime Intellect's open source ARC runner prompt and spent his time on the API and corteza's own bugs
+
+### What the model built in the live session
+
+- In almost every game the first R call builds the same kit: a parser turning frames into a matrix, `show()` to print the board in hex, a coords helper wrapping `which(arr.ind = TRUE)`, a flood fill for connected components, and an `inspect` that diffs new frames
+- By call 10 the workspace holds frame history, a hypothesis ledger, a candidate table, and an action journal. A Bash harness would re-read these from files every turn; here they are bindings. The model reads the tail of a handle made four calls earlier: 50 lines in, 3 MB kept out of context
+- Core loop: act, observe, subtract. The hypothesis ledger carries across levels and resets. In WA30 (a Sokoban-style game) it first read the orange sprite as a hazard, then revised: "orange is an autonomous fairy" delivering boxes, so it cooperated
+- CN04 (jigsaw), Opus 5 run: 63 helpers over ~270 calls. A level-1 parser was still used on level 6; on level 4 it turned a rotation helper into a recursive backtracking search that solved the level in under a minute. Level 5 was nearly flat: seven variants of one search on existing helpers
+- Across all 25 games (Opus 5): **894 helpers, 7,942 R calls**, at least 3 in 4 calls reused an earlier helper. Context was compacted in 9 games; 53 helpers written before compaction were still used after. "The R session persists even when the context doesn't."
+
+![CN04: helper functions accumulating in the R session ([10:25](https://youtu.be/zy3rPObqvok?t=625))](images/day1-recursive-language-models-in-r/10-25-helper-plot.jpg){width="80%" fig-align="center"}
+
+### Results
+
+- Prime Agent: three published Opus 5 runs, median 95.2 (headline 95.5); its one complete run used 12,439 actions and failed five levels
+- corteza + Claude Opus 5 (max effort): **98.6%**, 182/183 levels, 24/25 games, 7,597 actions (26% fewer). Extra-high effort was similar
+- corteza + GPT-6 Astra (run in September on saved Codex token resets): **100%**, all 183 levels
+- ARC's own provider adapter also scored 100% with Astra; ARC's standard harness got 68 (Astra) and 40 (Opus 5), showing how much the harness matters
+- Scoring: each level is capped at 115, levels weighted by level number, games capped at 100. Past a point, saving actions stops changing the score, so two 100% runs can differ. On actions: humans 17,000+, ARC adapter 6,485, corteza 6,372
+- Dashboard: https://cornball.ai/arc-agi-3
+
+![corteza with Opus 5: 182 of 183 levels ([12:15](https://youtu.be/zy3rPObqvok?t=735))](images/day1-recursive-language-models-in-r/12-15-results.jpg){width="80%" fig-align="center"}
+
+![ARC-AGI-3 per-level scoring formula ([13:15](https://youtu.be/zy3rPObqvok?t=795))](images/day1-recursive-language-models-in-r/13-15-formula.jpg){width="80%" fig-align="center"}
+
+::: {.callout-warning}
+## "R analysis is free"
+On CN04 level 6 the model ran 48- and 56-minute searches, then an exhaustive search that ran almost 8 hours on one core, then started another. The per-game wall clock killed it 13 minutes later. It spent no game actions, because the prompt said verbatim: "R analysis is free, game actions consume the score and the fixed run budget." It took him at his word.
+:::
+
+- Lesson: even a stripped-down harness (run R or take an action) needed many reps to tune: a 15-minute inactivity timeout, a 20-hour campaign timeout, 5-hour token budgets, how many games to run at once. "You don't find a missing timeout at 100 calls. You find it at 10,000."
+
+### The second recursion: the development loop
+
+- Prime Agent's "self-improving" means storing supplemental notes, like Claude Code's memories. Hernandez wants the step beyond: improving the harness code itself
+- Every R call is now logged to disk as JSONL: code, timing, result size, handles touched. The helper-reuse numbers and the 8-hour call both came from these traces
+- Next step: corteza analyzes data about its own harness and proposes changes to its own code (he has looped this a few times already). `saber` gives an agent the same view of corteza's code
+
+::: {.callout-important}
+## Core thesis
+An agent that lives in R and uses RAM instead of a stateless shell is a different paradigm for LLMs and harnesses: a model in an R session, writing R, spawning sessions that return R objects, leaving traces that R analyzes to change the R that runs the model, all checked by CRAN.
+:::
+
+![The full recursion ([18:25](https://youtu.be/zy3rPObqvok?t=1105))](images/day1-recursive-language-models-in-r/18-25-summary.jpg){width="80%" fig-align="center"}
+
+### Try it
+
+- `install.packages("corteza")`; run from R, the CLI, or (his favorite) an instant messenger. cornball.ai uses the Matrix protocol via the FluffyChat client; a newly released chat package also connects corteza to Slack and Telegram
+- Containers for trying it off your bare machine are coming on cornball.ai and their GitHub
+
+## Self-Documenting Shiny Applications with GitHub Actions, ChatGPT, and Playwright MCP - Ashley Geldmeier {#day1-self-documenting-shiny-apps}
+
+[Talk]{.badge .text-bg-secondary} [12:45 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/YTK3QF0p2RM){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/YTK3QF0p2RM" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+
+### The problem: docs drift behind the code
+
+- Geldmeier's production Shiny apps have multiple pages and non-obvious workflows, so they need more than a README: function docs, tests, release notes, step-by-step user guides, and tutorial videos
+- A 5-minute code change can mean another hour of updating tests, README, NEWS, the user guide, and re-recording videos. Docs are spread across files, so something always gets missed
+- "Self-documenting" here means a workflow, not magic: a code change triggers a process that decides *which* artifacts need updating, generates the updates, and validates them. A bug fix may need a test and a NEWS entry, not a new tutorial
+
+![The automated documentation process: change, PR, automated docs, human review, merge ([03:15](https://youtu.be/YTK3QF0p2RM?t=195))](images/day1-self-documenting-shiny-apps/03-15-self-documenting-artifacts.jpg){width="80%" fig-align="center"}
+
+### Demo app: Indiana Bird Tracker
+
+- A small personal bird-sighting tracker built as an R package with a golem-compatible structure, using DuckDB and a catalog of 400+ birds (search, filter, record sightings, review, dashboard)
+- Small enough to understand, realistic enough to have several user workflows. The app, automation scripts, documentation policy, and generated tutorials are all public:
+- https://github.com/a-geldmeier-p/indiana-bird-tracker
+- Live demo: she added a new tab with a heat map of sightings by Indiana county, opened a PR, and let the pipeline run during the talk
+
+### Architecture
+
+- **GitHub Actions** is the orchestrator: knows when a PR is opened/updated and runs each stage
+- **ChatGPT (OpenAI API)** is the documentation engine: gets the PR diff plus repo context and generates updated docs and tests
+- **Playwright MCP** drives the Shiny app in a browser and records tutorial videos
+- Lots of ordinary R and Python glue in between. The AI does not control the process: Actions decides when steps run, Python decides what the model sees and which files it may touch, and testthat, roxygen2, and `R CMD check` validate the result
+
+![Three components: GitHub Actions, ChatGPT, Playwright MCP ([06:35](https://youtu.be/YTK3QF0p2RM?t=395))](images/day1-self-documenting-shiny-apps/06-35-three-technologies.jpg){width="80%" fig-align="center"}
+
+### The workflow: `self-documenting-pr.yaml`
+
+- Runs on PR opened, updated, or reopened (or manually), with three jobs:
+  - **validate PR**: only runs for PRs from the same repo, since the workflow can write back to the branch and shouldn't run on code from external forks
+  - **preflight**: installs the package, runs existing testthat tests, checks the app starts. Avoids paying for an API call on a broken app (about 1 cent or less per run)
+  - **document**: installs R/Python deps, gets the diff, calls the OpenAI agent, validates changes, picks tutorials to re-record, posts artifacts, and commits docs back to the branch
+- Developer experience: make a change, open a PR, review the generated docs as part of the PR
+
+### The documentation agent
+
+- `document_pr_agent.py` collects the diff plus repo context (existing docs, functions, their doc and test coverage) and asks the model for updated file contents, which are turned into a git patch
+- A **documentation policy** lists allowed paths: R source, tests, man, README, NEWS, user guide, and the workflow contract. It may *not* edit the Actions workflow or certain package metadata files. Output is checked against this before it is applied
+- What it maintains:
+  - **testthat tests**: AI writes them, the normal test framework runs them
+  - **roxygen2 comments** in R source, then `roxygenize` regenerates the man files
+  - **README** and **NEWS** for significant changes
+  - **User guide**: the most time-consuming in her real apps, since it explains what the user sees, does, and should expect
+  - **Tutorial videos**
+
+::: {.callout-tip}
+## Separate the AI from the rules around it
+Let the model be flexible in interpreting changes, but enforce an explicit allow-list of files it can modify. Don't give it unrestricted control of the repo.
+:::
+
+### Validation
+
+- The patch is restricted to allowed files, then the workflow runs roxygen2, checks the git diff for formatting issues, verifies NAMESPACE didn't change unexpectedly, and runs `R CMD check`, documentation consistency checks, and a Shiny smoke test
+- Consistency checks tie the user guide, workflow definitions, and recordings together: every tutorial in the workflow contract needs a user guide section, and stable UI IDs it uses must be documented
+- These catch mechanical problems, not everything: generated tests still need meaningful assertions, and passing tests aren't proof of coverage
+
+> AI should be treated as a contributor to the development process, not as a final authority on whether the application is correct.
+>
+> — Ashley Geldmeier
+
+### Tutorial videos with Playwright MCP
+
+- Videos show where to click better than paragraphs do, but are a maintenance burden. Recording them via Playwright also tests that the workflows actually work
+- A **workflow contract** records every user-facing workflow (browse catalog, record a sighting, review sightings, dashboard), each with a heading, related source paths, UI element IDs, and a JavaScript script. The agent updates it when the app changes (e.g. adding a filter step)
+- A Python script connects to the official Playwright MCP server. For each tutorial it opens the app, starts recording, runs the JavaScript steps, takes a screenshot, and stops, producing a WebM video and PNG poster
+- Runs against a temporary app instance with synthetic seed data, so demos are repeatable and never touch real user data
+- `select_tutorial_workflows` avoids re-recording everything: re-record if the workflow definition changed, a mapped source file changed, or the recording is missing. An unmapped app source change conservatively re-records all
+- Afterwards a script checks the video and poster exist, copies them into the docs, updates the manifest, and embeds them in the right user guide sections
+
+![A generated tutorial video embedded in the user guide ([15:35](https://youtu.be/YTK3QF0p2RM?t=935))](images/day1-self-documenting-shiny-apps/15-35-tutorial-in-guide.jpg){width="80%" fig-align="center"}
+
+### Demo result
+
+- The pipeline's commit on the heat-map PR updated the workflow contract ("view the county map"), added a PNG and WebM plus updated hashes, added tests, a NEWS entry, README updates, and a new user guide section with the video
+- After merging, the docs site rebuilt with the county map section and its tutorial:
+- https://a-geldmeier-p.github.io/indiana-bird-tracker/
+
+![The new county map section and video in the rebuilt user guide ([22:50](https://youtu.be/YTK3QF0p2RM?t=1370))](images/day1-self-documenting-shiny-apps/22-50-county-map-guide.jpg){width="80%" fig-align="center"}
+
+### Takeaways
+
+- She used ChatGPT's Codex to help build the system. Swap in any LLM, orchestrator, or browser tool that fits your workflow
+- Start small: automate just the README first, then expand
+- The pattern: identify what changed, generate updates, validate them, and put the results up for human review
+- Docs don't have to be a separate task. Combine change information you already have with AI updates, established dev tools, and browser automation to spend less time on docs and more time building Shiny
+
+## Ten Agents, 8GB of RAM, and Ten Dollars a Month - Kerrigan Baron {#day1-ten-agents-8gb-ten-dollars}
+
+[Lightning Talk]{.badge .text-bg-secondary} [1:25 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/LpofIL8Fmqk){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/LpofIL8Fmqk" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The experiment: a deliberately small box
+
+- Kerrigan Baron (CTO & co-founder, Fidget Labs) built a "back office" of ten agents last April on a refurbished mini PC: Intel i5 (8th gen), 8 GB RAM, about €200 one-off, $5–10 a month in model costs, ~201 nights running
+- Docker, Redis, external queues, and cloud databases were forbidden. What's left: one SQLite file, a folder of plain text, a process manager, and Slack. "The constraint was the point. You need less than you assume."
+- The cast: Prospector (bids, hiring leads, go-to-market), Ops (inbox/calendar triage, never sends on its own), Editor (weekly topics), Marketer (per-platform plans, learns voice from Baron's writing), Scout (market intelligence), Supervisor (weekly synthesis, "chief of staff"), Entrepreneur (product ideas that must pass four gates), Curator (files links dropped in Slack)
+- Two that matter most. **Director** runs a local model (Qwen 3 via Ollama on the CPU), reads the suite's own code, and pitches improvements; it's "least trusted, on purpose". **Librarian** keeps the shared memory, dedupes it, and "dreams" at 2 AM
+
+![The cast: ten agents on one HP EliteDesk 800 G4 ([03:20](https://youtu.be/LpofIL8Fmqk?t=200))](images/day1-ten-agents-8gb-ten-dollars/03-20-director-librarian.jpg){width="80%" fig-align="center"}
+
+### Lessons
+
+- **Stop micromanaging.** You're outnumbered 10 to 1, so approving everything grinds you down. Written rule: "More information at me, less waiting on me." Only three things escalate: anything published under Baron's name, anything touching money or legal exposure, anything involving a client. Like delegating to people: give trust, let them make mistakes, teach by example
+- **One shared mind is the work.** Agents without shared memory are silos. Three layers: a *bulletin board* (event bus: loud, undirected, disposable), a *nervous system* (one SQLite file, curated by the Librarian), and a per-agent *notebook* of Markdown snapshots and append-only histories. Memory must be legible (any agent, or Baron in a text editor, can read it) and tidied from day one: a nightly pass dedupes and archives, never deletes
+
+![Bulletin board, nervous system, notebook ([05:55](https://youtu.be/LpofIL8Fmqk?t=355))](images/day1-ten-agents-8gb-ten-dollars/05-55-shared-mind.jpg){width="80%" fig-align="center"}
+
+- **Pay for judgment, not labor.** Fetching, posting, scheduling, deduping, and computing numbers stay in plain code (reliable, instant, free). Use a model only to read, weigh, and write. That's why nine hosted models plus one local cost $5–10 a month. "You don't hire a senior engineer to copy files between folders."
+- **Measure by removing variables.** Hallucinations come from variables: input data, the fetch, scaffolding, prompt shape, the numbers. Make each of those deterministic, so when quality drops the only suspect left is the model's judgment
+
+![Lock every variable except judgment ([08:25](https://youtu.be/LpofIL8Fmqk?t=505))](images/day1-ten-agents-8gb-ten-dollars/08-25-deterministic.jpg){width="80%" fig-align="center"}
+
+::: {.callout-important}
+## Takeaway
+Success isn't about budget. The agents are still running within the original budget, and Fidget Labs plans to give more employees access to them.
+:::
+
+- https://fidgetlabs.io/
+
+## Agentic Compactness: Measuring the Cost of Machine Learning Workflows in R - Imad El Badisy {#day1-agentic-compactness}
+
+[Talk]{.badge .text-bg-secondary} [1:45 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/cKv_Tkzo1mE){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/cKv_Tkzo1mE" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### The question: does framework code matter if agents write it?
+
+- Two programs can run the same analysis and give the same answer. El Badisy argues the amount of framework code around the model still matters, because agents increasingly write it
+- An agent writes R code, runs it, reads the error or result, repairs, and reruns; a human still has to review it. Every framework call, object, and package is one more thing to recall, keep consistent, and fix
+- **Compactness**: how few of these pieces a workflow needs for the *same validated* result. Validation is essential: shortening code by dropping checks or changing the analysis doesn't count
+- This study measures a property of the programs, not agent success or token use. Testing agents is the next step
+
+### Five static measures
+
+- Only the analysis code is counted: resampling, comparison or tuning, preprocessing, fitting, prediction. Data loading, the split, and scoring are shared across frameworks, so they're excluded
+- The five counts: lines of code (non-blank, non-comment), framework calls, distinct framework functions, framework objects constructed (tasks, learners, recipes, workflows), and packages attached beyond base R and the data package
+- All static, so the same script always gives the same numbers. Runtime and peak memory are measured separately
+
+### funcml and the study design
+
+- funcml (El Badisy's CRAN package) has seven verbs that take a formula and a data frame and return plain S3 objects: `fit()`, `cv()`, `evaluate()`, `compare()`, `tune()`, `interpret()`, `estimate()`. This study uses `cv()`, `compare()`, `tune()`, and `fit()`
+- No task objects, learner containers, workflow graphs, or recipes. The tradeoff: no preprocessing verbs, so in-fold imputation is hand-written in base R
+
+![funcml's seven verbs ([04:25](https://youtu.be/cKv_Tkzo1mE?t=265))](images/day1-agentic-compactness/04-25-funcml-verbs.jpg){width="80%" fig-align="center"}
+
+- **Frameworks**: funcml, mlr3, tidymodels. **Scenarios**: (1) compare 3 learners with 5-fold CV on prepared data; (2) the same on raw data, with imputation and dummy encoding inside each training fold; (3) tune XGBoost over a 12-point grid, then predict on the test set
+- Fixed learners: glmnet lasso (penalty 0.01), ranger random forest (500 trees), XGBoost (100 rounds, depth 6, learning rate 0.3). Same 80/20 split and one shared scoring function; tuning also shares folds
+- 10 real health datasets from the biobench package (n = 72 to 15,223; 5 binary, 5 continuous outcomes; 6 with missing values), plus 8 simulated datasets (500 to 50,000 rows) for a speed test
+- Each run is a fresh, single-threaded R session with 3 seeds: 270 real-data runs + 72 speed runs = 342, all completed
+- Disclosure: he develops funcml and wrote all three workflows. Everything is public for checking
+- Example: the same tuning task needs **2 framework calls in funcml** (`tune()` plus `group_cv()` for the shared folds; base R `predict()` isn't counted), **17 in mlr3**, **16 in tidymodels**. Two calls doesn't mean the analysis does little; it means only two framework functions must be right
+
+### Results
+
+- funcml had the fewest framework calls and packages in every scenario: **funcml 2–4 calls, 1 package; mlr3 13–17 calls, 2–4 packages; tidymodels 16–24 calls, 18 packages**
+- Lines of code mostly agree (tuning: 8 / 26 / 21; comparing learners: 15 / 31 / 25). With in-fold preprocessing the gap closes (29 / 33 / 28): funcml still has the fewest calls but isn't the shortest program. Adding imputation to funcml is under consideration
+- As ratios to funcml, mlr3 and tidymodels need 4 to 8.5 times as many calls (largest in tuning) and up to 18 times as many packages. "That's a count of packages, not 18 times the risk." He reports a profile, not a single score
+
+![Code surface and execution per framework and scenario ([10:45](https://youtu.be/cKv_Tkzo1mE?t=645))](images/day1-agentic-compactness/10-45-main-results.jpg){width="80%" fig-align="center"}
+
+- **Speed and memory**: funcml was fastest with the lowest peak memory in all scenarios. Package loading drives the gap: about 0.01 s for funcml, about 0.25 s for mlr3, almost 3 s for tidymodels. Total run under 2 s for funcml vs up to 6.3 s for the others
+- Loading cost matters for agents: they often start a fresh R session each time and pay it again and again
+
+![Wall-clock time and peak memory ([13:15](https://youtu.be/cKv_Tkzo1mE?t=795))](images/day1-agentic-compactness/13-15-timing.jpg){width="80%" fig-align="center"}
+
+- **Scaling**: as data grow, the framework matters less. At 50,000 rows: 307 s (funcml), 309 s (mlr3), 315 s (tidymodels). All call the same model engines, so fitting dominates. Code size and runtime are different things
+
+### Do they give the same answer?
+
+- **Tuning with shared folds**: identical selection and test score in all 30 runs, and 7 of the 12 grid points won at least once
+- **Comparison scenarios** (each framework draws its own folds and random-forest stream): same learner chosen in only 12/30 and 13/30 runs, but scores stayed within 0.06 AUC and about 7% relative RMSE. The gaps come from resampling, not the frameworks
+- Parity is the goal: it shows the compact program loses nothing, not that it predicts better
+
+![Agreement across frameworks ([15:35](https://youtu.be/cKv_Tkzo1mE?t=935))](images/day1-agentic-compactness/15-35-agreement.jpg){width="80%" fig-align="center"}
+
+### Five failure points (E1–E5)
+
+- **E1 (tidymodels)**: an `if` inside `metric_set()` named the metric after the whole expression, so `select_best()` couldn't find it. Fix: one `metric_set()` per branch
+- **E2 (tidymodels)**: an old parsnip passed XGBoost an argument (`ntreelimit`) removed in xgboost 3.x, so every tuning fit failed, hidden behind E1. Fix: update parsnip and tune
+- **E3 (mlr3)**: tasks sort predictors alphabetically, and XGBoost breaks split ties by column order, so the same setting scored differently. Fix: alphabetical column order everywhere
+- **E4 (all)**: each framework drew its own folds, so choices differed on 2 of 5 classification datasets. Fix: shared folds
+- **E5 (funcml)**: its ranger learner ignored the thread setting and looked up to twice as fast. Fix: force one thread and rerun everything
+- E1 and E2 are the interesting ones: the error pointed away from the real cause, which is exactly what an agent would have to figure out
+
+![The five failure points ([17:00](https://youtu.be/cKv_Tkzo1mE?t=1020))](images/day1-agentic-compactness/17-00-e1-e5.jpg){width="80%" fig-align="center"}
+
+### Limits and next step
+
+- One author and one implementation per framework, and that author develops funcml; an expert could likely write shorter mlr3 or tidymodels code
+- Counts depend on syntax and are not a validated measure of effort or maintainability. funcml has no preprocessing verbs. Timing and memory depend on hardware and package versions
+- Most important here: **no agent took part**. First-run success, repairs, and tokens weren't measured
+- Planned study (not part of these results): give an agent a task, data, and a target (e.g. AUC ≥ 0.85); it writes the workflow, runs it, and repairs or changes the model until it hits the target. Measure first-run success, number and type of repairs, tokens, time and compute, and final model performance across the same three frameworks
+- The open question: does a smaller interface help an agent build a working pipeline with fewer errors at lower cost, or does a larger framework give enough guidance to justify the extra code?
+
+![Next: put the agent in the loop ([20:15](https://youtu.be/cKv_Tkzo1mE?t=1215))](images/day1-agentic-compactness/20-15-agent-loop-next.jpg){width="80%" fig-align="center"}
+
+::: {.callout-tip}
+## Reporting compactness
+Report compactness together with a check that the programs give the same answer, and a record of every problem you found along the way.
+:::
+
+### Resources
+
+- Code, runner, all 342 run results, and reprexes for E1–E5 (release v1.0.0), then funcml, biobench, and his website:
+- https://github.com/ielbadisy/agentic-compactness-r-ai-2026
+- https://CRAN.R-project.org/package=funcml
+- https://github.com/ielbadisy/biobench
+- https://elbadisyimad.com
+
+## Utilizing Reproducible Agents in RStudio - A Researcher's Toolkit - Nykko Vitali {#day1-reproducible-agents-in-rstudio}
+
+[Talk]{.badge .text-bg-secondary} [3:00 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/FlHKiBAK8n4){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/FlHKiBAK8n4" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Why ClaudeR
+
+- ClaudeR is an R package and MCP server that connects Claude Code, Codex, Cursor, Antigravity, or any MCP-capable agent to your *live* RStudio session. Vitali built it about a year and a half ago, soon after Anthropic released MCP
+- The problem: coding agents are strong, but without tooling built for analysis they scatter files around and their work is hard to audit
+- The agent runs code where your cleaned data and fitted models already live, sees the plots it draws, reads objects in your environment, and can edit the file open in your editor. A companion Python package does the same for Python, and both work in RStudio and Positron
+- Install with `devtools::install_github("IMNMV/ClaudeR")`, then `install_clauder()` (Claude Desktop / Cursor) or `install_cli(tools = "claude")` (Claude Code CLI). Start it with `claudeAddin()`. You can also hand the README to your agent and let it do the setup
+- https://github.com/IMNMV/ClaudeR
+
+![ClaudeR README and quick start ([00:45](https://youtu.be/FlHKiBAK8n4?t=45))](images/day1-reproducible-agents-in-rstudio/00-45-tools-list.jpg){width="80%" fig-align="center"}
+
+### Session setup and audit log
+
+- `claudeAddin()` opens a Shiny panel: session name, port, Start/Stop Server, and a list of connected agents
+- **Fresh start on restart** writes a new R log file each time you stop the server, so one long file doesn't keep growing
+- **Logging** prints agent code to the console before it runs and logs it to a file. Every execution is timestamped and tagged with the agent that ran it, or marked as yours. You can also log your own console commands
+- **Agent context** toggles per-tool instructions. Each tool you leave on costs extra tokens
+- **Send plots to the agent**: plots go back to the model as base64 images so it can check what it drew. It costs a lot of tokens, but he recommends it when fidelity to the data matters
+- Don't edit the log file while an agent is writing to it, or you risk losing data
+
+### Demo: working with the agent
+
+- Simple autonomous run: "simulate a small dataset and make one journal-style figure." The log shows each executed block with its timestamp
+- **Targeted edits** in the active file: on a dataset of about 100,000 Twitch chat messages he scraped during *Claude Plays Pokémon*, he asked the agent what was on line 11 and to swap the function on line 14 for a binomial test. Small, precise edits are easier to audit than big global rewrites
+- **`execute_r_async`**: R is single-threaded, so long jobs (e.g., Bayesian models) would block the session. The async tool starts a background job that the agent polls while it keeps working. The default `execute_r` assumes jobs finish fast
+
+### Multi-agent coordination
+
+- He gave Codex and Claude the same task: predict anthropomorphization codes in the chat data, using `execute_r_async`. They saw each other in the session, messaged to split the work ("don't run these, I've got them"), and named themselves (Codex-Anthro, Claude-Opus)
+- The README describes the protocol: an append-only event log on disk that survives R restarts, plus a **consensus gate** (`propose_plan()` / `confirm_agreement()`) that every agent must accept before a plan goes ahead
+- Results: the agents correctly flagged that the labels themselves were noisy. That was true, because an older model had annotated them with no validation. The logistic model explained only about 4% of the variation, and Codex's train-on-early, test-on-late prediction barely beat chance
+- The combined log records which agent ran each async job and when. Files the agents save outside the session (scripts, plots) end up in their own working folders. Plots they don't save exist only in memory
+
+![Agents panel and Claude's summary of the joint analysis ([18:10](https://youtu.be/FlHKiBAK8n4?t=1090))](images/day1-reproducible-agents-in-rstudio/18-10-multi-agent-names.jpg){width="80%" fig-align="center"}
+
+::: {.callout-warning}
+## Ground exploratory agents
+Agents left to explore make their own analytic choices. Vitali found they skipped EDA, did few robustness checks, and picked poor distributions. `r_best_practices_prompt()` gives them a protocol drawn from his statistics courses (EDA, assumption checks, model building, diagnostics, multiple-comparison corrections, reporting). You can fork it and extend it.
+:::
+
+![R Best Practices and Multi-Agent Coordination protocols ([11:55](https://youtu.be/FlHKiBAK8n4?t=715))](images/day1-reproducible-agents-in-rstudio/11-55-best-practices-prompt.jpg){width="80%" fig-align="center"}
+
+### Research tools beyond coding
+
+- **Reviewer Zero** (`reviewer_zero_prompt()`): pulls every claim and number from your manuscript, checks each against what your code actually outputs, and flags mismatches. Per the README it also checks DOIs against CrossRef, including retracted papers, and can audit against a preregistration (`prereg_path`)
+- It doesn't judge whether you ran the *right* analyses. For that, **Referee Mode** (`referee_prompt()`) sets agents against each other in reviewer roles to check robustness, logical cohesion, and consistency, and writes a report. He pitches it as a do-it-yourself version of paid services like refine.inc, run on your own subscription
+- **AI data annotation**: a Claude Code or Codex session codes data row by row against your rubric. It's a cheap first pass, but these harnesses add tool and system tokens you can't fully turn off, so the API is still the gold standard
+
+![Reviewer Zero: automated manuscript audits ([19:55](https://youtu.be/FlHKiBAK8n4?t=1195))](images/day1-reproducible-agents-in-rstudio/19-55-reviewer-zero.jpg){width="80%" fig-align="center"}
+
+## Where Does AI Fit in R Package Risk-Based Assessment? A Working Session Toward a Community Whitepaper - Ileana Saenz & Doug Kelkhoff {#day1-ai-in-r-package-risk-assessment}
+
+[Workshop]{.badge .text-bg-secondary} [3:40 PM ET]{.badge .text-bg-light} [▶ Watch](https://youtu.be/uK28TJjhQHo){.badge .text-bg-danger}
+
+::: {.callout-note collapse="true" appearance="simple" icon="false"}
+## ▶ Play recording here
+```{=html}
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/uK28TJjhQHo" title="YouTube recording" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+```
+:::
+
+### Framing: the R Validation Hub and its framework
+
+- Doug Kelkhoff (Chair) ran the session; Ileana Saenz (Vice Chair) co-facilitated the whiteboard and the pilot discussion
+- The R Validation Hub started in 2018 out of the R/Pharma conference and runs under the R Consortium. Goal: transparency and confidence in decisions about using open-source tools in regulated settings, with R as the focus but an approach meant to be language-agnostic
+- Five-step process: **measure** package metrics, **filter** with decision rules, **review**, **report** with traceable artifacts, **distribute** within the enterprise and, eventually, to regulators for full reproducibility
+- The `riskmetric`-era tooling is being split into narrower packages: `val.meter`, `val.criterion`, `val.dashboard` (a Shiny review app), `val.report` and `val.repo`. All live in the pharmaR GitHub organization and welcome contributors
+- The risk-based framework from the Hub whitepaper has four categories: **purpose** (intended use), **maintenance** (software life cycle and development practices), **community usage**, and **testing**
+- Kelkhoff on testing: it is the most automatable category, but code coverage is "a very messy heuristic". Judging the *quality* of tests is where AI could help most
+- Whitepaper: https://pharmar.org/white-paper
+
+![Validation Hub process and its packages ([03:50](https://youtu.be/uK28TJjhQHo?t=230))](images/day1-ai-in-r-package-risk-assessment/03-50-five-step-process.jpg){width="80%" fig-align="center"}
+
+### Icebreaker polls (about 17 to 20 respondents)
+
+- **Using AI in package assessment?** Most answered "not yet" or "not allowed". Fewer than a quarter said yes: a few pilots and one in production
+- **Trust in an AI-drafted risk summary?** No one chose "not at all" or "fully". The room converged on "as a first draft with spot checks", so AI should supplement review, not replace it
+- **Biggest blocker?** Regulatory acceptance, validating the AI itself, team and company buy-in, and tooling and data access
+
+### Three archetypes of AI in risk assessment
+
+- **AI as the assessor's assistant**: reviewing maintenance signals, drafting tests, flagging version changes. Examples: reading git history and GitHub issue behavior, or using MCP servers to reach other software development life cycle tools and turn messy, inconsistent package metadata into usable evidence
+- **Agentic multi-step review**: tools that read, reason and recommend a decision. Open question: where does a human sign off?
+- **AI-written code in packages**: as a maintainer, Kelkhoff has received PRs from agents that "seem to have gone rogue", sometimes without the operator fully aware. Review volume tempts maintainers to loosen their review
+- Saenz added that AI-written commit messages and changelogs can make the metadata assessors rely on useless unless it is reviewed too
+
+![Trends worth discussing ([17:30](https://youtu.be/uK28TJjhQHo?t=1050))](images/day1-ai-in-r-package-risk-assessment/17-30-ai-archetypes.jpg){width="80%" fig-align="center"}
+
+### Discussion 1: where can AI realistically help?
+
+- Whiteboard (Excalidraw) prompts covered three areas. **Life cycle review**: maintenance signals at scale, flagging changes across versions. **Code review**: concerning practices, design pitfalls. **Remediation**: drafting or evaluating remediation tests
+- **PR floods and accountability** (the session moderator): AI tools in autonomous workflows open many small PRs and overwhelm reviewers. His organization is exploring a rule that AI-originated PRs need at least two human reviewers. It also wants to flag how much of a change or package is AI-generated and whether any human reviewed it. Controls are being set at the org/IT level, not yet in the git provider
+- **Flagging version changes**: R lacks deterministic tooling for this, so AI comparing two versions side by side is a practical way to re-review an already approved package on update
+- **Design pitfalls** interested Kelkhoff more than vulnerability spotting. Statistical packages often have sharp-edged interfaces off the happy path, and AI could flag places where it is easy to misspecify a model
+
+![Discussion question 1 ([23:35](https://youtu.be/uK28TJjhQHo?t=1415))](images/day1-ai-in-r-package-risk-assessment/23-35-board-where-ai-helps.jpg){width="80%" fig-align="center"}
+
+### Discussion 2: what new risks does AI-assisted evaluation introduce?
+
+- Prompts: **who validates the validator**, where human judgment must stay in the loop, and how to treat AI-generated packages or contributions
+- **Reviewer bias works both ways**: many teams say "treat AI code like any other code". Saenz suspects reviewers in practice trust it *more* and review less carefully. Kelkhoff worries he is sometimes *too harsh* on it. Both noted reviewer fatigue from AI-generated code, docs and "everything"
+- **Weak AI harnesses** (a participant): their team uses AI daily without agreed engineering guidelines or guardrails, so they fix more bugs but also introduce "more and more complicated ones". Models lack context gained in meetings and from watching customers. Harnesses with narrow goals that limit scope creep, plus cleaning up legacy code before extending it, are the way forward
+- Kelkhoff: maintainers carry an unwritten development philosophy (quality bar, test rigor, long-term direction) that must now be written down for an LLM to follow
+- **Reference validation**: point an agent at a paper's reference implementation and example data set, and ask it to reproduce the published results as a test suite. Off-the-shelf agents otherwise write unimpressive tests. The same applies to docs: with a good reference AI is fast, but left alone it writes "a thousand pages of unreadable documentation"
+- Theme: AI makes existing references and team norms, often unspoken, more pressing to write down before adopting it
+- Other stickies: unreadable documentation, volumes, under-specified limitations of AI use, complexity of tests for AI-generated code, regulatory rules on AI use, and AI evaluation lacking the right depth of context
+
+![Whiteboard: new risks with votes ([41:30](https://youtu.be/uK28TJjhQHo?t=2490))](images/day1-ai-in-r-package-risk-assessment/41-30-board-new-risks.jpg){width="80%" fig-align="center"}
+
+### Validating the validator: benchmarking ideas
+
+- Has anyone benchmarked an LLM reviewer against human reviewers? One participant: "We're trying to." Organizations with historical review data are well placed to try
+- Kelkhoff framed the agent as a stochastic model to benchmark against a gold standard, using long-established statistical tools for measuring agreement
+- One team building an AI assistant uses a set of evaluation questions with an LLM-as-judge. It reuses that setup to vet a replacement local model before swapping it into production
+- Another participant codes with Codex in Positron and reviews with Claude, "playing the two models off of each other". Kelkhoff has seen people have one model write a spec and another critique it, so don't go all in on one foundation model
+- For regulatory use, best practices are needed to control for biases from the foundation model version and system prompt
+
+::: {.callout-important}
+## Ground rules before pilots
+Each discussion led back to the same point: before piloting AI in risk assessment, the community needs explicit references, human-in-the-loop rules, and benchmarks against human review. Agents bring unknowns into the process, and measuring those unknowns is how validation manages risk.
+:::
+
+### Discussion 3: what would a minimal, practical pilot look like?
+
+- Saenz posed three prompts: which single workstream to start with, what evidence makes it credible, and what must be true before scaling
+- Participant answers:
+  - Functional tests that must pass
+  - A clear framework for human-in-the-loop or human-in-the-lead
+  - Side-by-side comparison of AI-generated and human-created reviews
+  - "We don't see a difference in code validation from human-generated and agent-generated code: review worked", which leads to benchmarking against human validation
+- **What evidence would regulators accept?** Kelkhoff: from his contact with agency representatives in open groups, they expect industry to "put a stake in the ground" on best practice first, and they are cooperative when the aim is to manage ever-growing code volumes
+- The moderator: evidence expectations differ across regions and agencies, so first seek consensus on a common set of evidentiary requirements. Without that, no workstream will be adopted
+- Pilot idea from Kelkhoff: rerun the Hub's earlier industry-wide survey, where Pharma participants independently ranked a selection of the top 100 packages, with agents as respondents, and compare. This could set expectations for benchmarks
+
+![Whiteboard: pilot ideas ([53:40](https://youtu.be/uK28TJjhQHo?t=3220))](images/day1-ai-in-r-package-risk-assessment/53-40-board-pilot.jpg){width="80%" fig-align="center"}
+
+### Outcomes and next steps
+
+- The board and poll results feed a whitepaper update on agents. Whether it becomes a standalone paper or an addition to the existing one is still undecided
+- Join the R Consortium Slack (invite via the R Consortium; details on the slide) and the whitepaper channel
+- https://slack.r-consortium.org
+- Weekly community meetings (listed on pharmar.org) for each workstream. The Hub works on three to five packages and is building a **public repository of package metrics**, computed against a common base Docker image, that teams can cite in their own risk assessments
+- Saenz shared the Hub's early adoption guide in chat for teams starting out
+
+![Stay involved ([56:20](https://youtu.be/uK28TJjhQHo?t=3380))](images/day1-ai-in-r-package-risk-assessment/56-20-get-involved.jpg){width="80%" fig-align="center"}

@@ -1,0 +1,809 @@
+---
+title: "R+AI 2026 Flashcards"
+format:
+  revealjs:
+    theme: default
+    flashcards:
+      flipKey: 'q'
+      shuffleKey: 't'
+      showFlipButton: true
+      resetOnSlideChange: false
+      flipButtonColorFront: "#2a76dd"
+      flipButtonColorBack: "#28a745"
+revealjs-plugins:
+  - flashcards
+---
+
+## R+AI 2026 Flashcards
+
+Press **q** to flip a card, **t** to shuffle and jump to the first card, or use the arrow keys / flip button to navigate.
+
+::: footer
+Based on the [Day 1 notes](day1.qmd) and [Day 2 notes](day2.qmd).
+:::
+
+## Day 1
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Heiss: what's the difference between **incidental** and **formative** friction?
+:::
+
+::: {.flashcard-back}
+**Incidental**: tedious friction in the way (column names, regex escapes, LaTeX errors, roxygen boilerplate). Automate it.
+
+**Formative**: struggle that builds skill, taste, judgment, and trust. Keep it.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+What does the "design squiggle" illustrate, and what do LLMs do to it?
+:::
+
+::: {.flashcard-back}
+Real work moves from messy uncertainty through research, prototyping, and iteration to a refined result. That messy middle is where formation happens. LLMs skip from idea straight to output.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Retrieval strength vs. storage strength: which does cramming build?
+:::
+
+::: {.flashcard-back}
+**Retrieval** strength: easy to recall right now. Durable **storage** strength comes from *desirable difficulties* (Robert & Elizabeth Bjork).
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Heiss's three forklift situations, and how much LLM use each one gets?
+:::
+
+::: {.flashcard-back}
+- **Gym**: friction is how you learn, or the output is human-facing → no forklift
+- **Warehouse**: routine stuff you're good at, or complex but doable → use the forklift
+- **Recertification**: skills you used to have, and you have time → minimize LLM use
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+R+AI community survey: what's "the gap"?
+:::
+
+::: {.flashcard-back}
+85% call validating AI-generated code critical or very important, yet **51% have no formal process** to check AI-assisted work.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Pholo: what's the "shiny hammer trap"?
+:::
+
+::: {.flashcard-back}
+Wrapping simple, deterministic rules in an LLM call. "If you can regex it, you don't need an agent for it." Rules are deterministic, repeatable, and cheap.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Pholo's four autonomy levels, from lowest to highest risk?
+:::
+
+::: {.flashcard-back}
+**Suggest** (human decides every step) → **Suggest + Reason** (human reviews reasoning) → **Approve** (human gives the go-ahead) → **Escalate** (human steps in on a trigger).
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Match the tool to the task: rules, prompt, workflow, or agent?
+:::
+
+::: {.flashcard-back}
+- Deterministic → rules
+- Single, isolated ask → prompt
+- Predictable multi-step path → workflow
+- Ambiguous, multi-step, tool-heavy → agent
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Prasad: what are the four eras of modeling, and what test of trust does each add?
+:::
+
+::: {.flashcard-back}
+- Classical statistics: how precise is the estimate?
+- Statistical learning: does it generalize?
+- Deep learning: real signal or shortcut?
+- Generative AI: is the output reliable?
+
+Each era adds a test; none replaces the last.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Prasad: what are the five questions a statistician asks of an AI system?
+:::
+
+::: {.flashcard-back}
+1. Where did the data come from?
+2. How much does the answer vary?
+3. Do confidence claims match reality?
+4. How was it tested?
+5. Will it hold tomorrow?
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Prasad: what does "90% marginal coverage" mean in conformal prediction?
+:::
+
+::: {.flashcard-back}
+Prediction sets contain the true label at least 90% of the time across future cases. It does **not** mean this particular answer is 90% likely to be correct. It relies on exchangeability and can hide weak subgroups.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Prasad: what are the five habits for disciplined AI evaluation?
+:::
+
+::: {.flashcard-back}
+1. Start with a baseline
+2. Repeat the question
+3. Hold data out
+4. Put an interval on it
+5. Write down what you ran
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Barbier: how do an LLM, a chatbot, and an agent differ?
+:::
+
+::: {.flashcard-back}
+- **LLM**: text in, text out
+- **Chatbot**: resends all previous messages each turn, so it looks like a conversation
+- **Agent**: an AI that can use tools to take actions
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Barbier: what four tools turn an ellmer chat into a mini Claude Code, and which are gated?
+:::
+
+::: {.flashcard-back}
+`list_files`, `read_file`, `write_file`, `run_shell`. The two destructive ones (`write_file`, `run_shell`) first ask the user yes/no; on "no" they return `tool_reject()`.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Barbier: in an ellmer `tool()`, what does the model use to decide when to call it?
+:::
+
+::: {.flashcard-back}
+The `description`. A good description lets the model call `read_file` when asked "what's inside agent.R?" without naming the tool.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Cabanski: what is the "traceable chain" that replaces a single LLM answer?
+:::
+
+::: {.flashcard-back}
+Stable source ID → task contract → model call → parsing and validation → human inspection.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Cabanski: what are the four rules for auditable LLM workflows?
+:::
+
+::: {.flashcard-back}
+1. Make methodology executable
+2. Treat model responses as untrusted data
+3. Validate each boundary
+4. Engineer human oversight
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Cabanski: how does LLM screening avoid one opaque include/exclude verdict?
+:::
+
+::: {.flashcard-back}
+The model returns status, reason, and evidence **per criterion** (1 / 0 / 0.5 for uncertain). R then applies a deterministic, testable aggregation rule (`case_when()`). The model supplies atomic judgments, not the aggregation logic.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Cabanski: "JSON only" in a prompt is a ____; validation is ____.
+:::
+
+::: {.flashcard-back}
+A **request**; validation is **enforcement** (parseable JSON, required fields, types, allowed values, stable IDs, full coverage, quotes present in the source).
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Hernandez: what is a Recursive Language Model (RLM)?
+:::
+
+::: {.flashcard-back}
+The context is a variable in a REPL; big objects live outside the token stream and are referenced by name; subagents return handles, not text. Children can spawn children. Hernandez: a harness design, not an LLM design.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Hernandez: why build an agent harness in R? (name three reasons)
+:::
+
+::: {.flashcard-back}
+- CRAN as a trusted supply chain (human review, cross-platform and reverse-dependency checks)
+- CRAN as a tool catalog: `formals()` + `.Rd` → JSON tool schemas
+- RAM is memory: objects persist even after context is compacted
+- Handles, not text, keep the context window clean
+- Subagents via `callr`
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Hernandez: how did corteza score on ARC-AGI-3 versus ARC's standard harness?
+:::
+
+::: {.flashcard-back}
+corteza + Opus 5: 98.6% (182/183 levels); corteza + GPT-6 Astra: 100%. ARC's standard harness: 68 (Astra), 40 (Opus 5). The harness matters a lot.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Hernandez: what went wrong with "R analysis is free"?
+:::
+
+::: {.flashcard-back}
+The model took the prompt literally and ran multi-hour exhaustive searches (one ~8 hours) without spending game actions until the wall clock killed it. Lesson: missing timeouts show up at 10,000 calls, not 100.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Geldmeier: what does "self-documenting" mean in her workflow?
+:::
+
+::: {.flashcard-back}
+A code change triggers a process that decides *which* docs need updating, generates the updates, and validates them. A bug fix may need only a test and a NEWS entry.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Geldmeier: what role does each component play (GitHub Actions, ChatGPT, Playwright MCP)?
+:::
+
+::: {.flashcard-back}
+- **GitHub Actions**: orchestrator, runs each stage on PR events
+- **ChatGPT (OpenAI API)**: documentation engine, writes docs and tests from the diff
+- **Playwright MCP**: drives the app and records tutorial videos
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Geldmeier: how is the documentation agent kept from taking over the repo?
+:::
+
+::: {.flashcard-back}
+A documentation policy allow-lists the paths it may edit (not the Actions workflow or some package metadata). Then roxygen2, NAMESPACE checks, `R CMD check`, consistency checks, and a Shiny smoke test validate the patch. AI is a contributor, not the final authority.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Baron: what does "pay for judgment, not labor" mean?
+:::
+
+::: {.flashcard-back}
+Fetching, posting, scheduling, deduping, and computing numbers stay in plain code. Models only read, weigh, and write. That's why ten agents cost $5–10 a month.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Baron: what are the three layers of shared memory?
+:::
+
+::: {.flashcard-back}
+- **Bulletin board**: event bus, loud and disposable
+- **Nervous system**: one SQLite file curated by the Librarian
+- **Notebook**: per-agent Markdown snapshots and append-only histories
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+El Badisy: what is "compactness"?
+:::
+
+::: {.flashcard-back}
+How few framework pieces (calls, functions, objects, packages, lines) a workflow needs for the *same validated* result. Shortening code by dropping checks or changing the analysis doesn't count.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+El Badisy: what are the five static measures?
+:::
+
+::: {.flashcard-back}
+1. Lines of code
+2. Framework calls
+3. Distinct framework functions
+4. Framework objects constructed
+5. Packages attached
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+El Badisy: framework calls and packages for funcml vs. mlr3 vs. tidymodels?
+:::
+
+::: {.flashcard-back}
+- funcml: 2–4 calls, 1 package
+- mlr3: 13–17 calls, 2–4 packages
+- tidymodels: 16–24 calls, 18 packages
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+El Badisy: why does package loading time matter for agents, and when does framework choice stop mattering?
+:::
+
+::: {.flashcard-back}
+Agents often start fresh R sessions, paying load cost every time (~0.01 s funcml vs. ~3 s tidymodels). At large data (50,000 rows) fitting dominates and runtimes converge (~307–315 s).
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Vitali: what is ClaudeR?
+:::
+
+::: {.flashcard-back}
+An R package and MCP server that connects any MCP-capable agent (Claude Code, Codex, Cursor…) to your *live* RStudio or Positron session, so it runs code where your data and models live, sees plots, and edits the open file, with every execution logged.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Vitali: why use `execute_r_async` instead of `execute_r`?
+:::
+
+::: {.flashcard-back}
+R is single-threaded, so long jobs (e.g. Bayesian models) would block the session. The async tool runs a background job the agent polls while it keeps working.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Vitali: Reviewer Zero vs. Referee Mode?
+:::
+
+::: {.flashcard-back}
+- **Reviewer Zero**: checks every claim and number in a manuscript against what the code outputs (plus DOIs and preregistration)
+- **Referee Mode**: agents in reviewer roles judge whether you ran the *right* analyses (robustness, logic, consistency)
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Saenz & Kelkhoff: what are the four categories of the R Validation Hub's risk-based framework?
+:::
+
+::: {.flashcard-back}
+Purpose, maintenance, community usage, and testing. Testing is the most automatable, but coverage is a messy heuristic; judging test *quality* is where AI could help most.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Saenz & Kelkhoff: what are the three archetypes of AI in risk assessment?
+:::
+
+::: {.flashcard-back}
+1. AI as the assessor's assistant
+2. Agentic multi-step review (where does a human sign off?)
+3. AI-written code in packages
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Saenz & Kelkhoff: what does the community need before piloting AI in risk assessment?
+:::
+
+::: {.flashcard-back}
+Explicit references, human-in-the-loop rules, and benchmarks against human review. Treat the agent as a stochastic model and measure agreement with a gold standard.
+:::
+
+## Day 2
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Chandrasekaran: why isn't a prompt saying "respect permissions" enough, and where does Zero Trust belong?
+:::
+
+::: {.flashcard-back}
+It's guidance, not access control. Zero Trust lives **outside the prompt**: the service verifies user and workload, checks the resource against current policy, and denies if permission can't be established. The model suggests; the service decides.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Chandrasekaran: with 75% per-trial success and 3 attempts, what are pass@3 and pass^3, and what do they measure?
+:::
+
+::: {.flashcard-back}
+- **pass@3** (at least one succeeds) ≈ 98%: capability
+- **pass^3** (all three succeed) ≈ 42%: consistency
+
+Pick the one that matches what you promise users.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Chandrasekaran: what does "secure grounding" require?
+:::
+
+::: {.flashcard-back}
+- Permission checks **before** protected data reaches the model
+- Scope derived from trusted identity, permissions enforced during retrieval
+- Provenance and freshness tracked; caches respect per-user entitlements
+- Test forbidden retrieval and revocation directly
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Chandrasekaran: summaries and latency improve, but one test shows unauthorized data access. What's the call?
+:::
+
+::: {.flashcard-back}
+**Hold the release.** Better averages don't cancel a critical failure. Passing a suite is neither a safety guarantee nor a compliance certificate.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Patel & Nunes-Brewster: what are Andey's three connected needs before public health can trust an AI-assisted result?
+:::
+
+::: {.flashcard-back}
+- **Policy**: tells staff what they may do with data
+- **People**: time and authority to question the output
+- **Environment**: makes the approved way of working practical
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Patel & Nunes-Brewster: what did the BRFSS ages 55–64 example (41.3% vs. 34.7%) show?
+:::
+
+::: {.flashcard-back}
+Unweighted respondent share was 41.3%; the survey-weighted population estimate was 34.7%. A chart can look reasonable and code can run while the population interpretation is still wrong.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Patel & Nunes-Brewster: what four separate decision records replace "one green check mark"?
+:::
+
+::: {.flashcard-back}
+- **Data**: source and access record
+- **Execution**: approval or refusal event
+- **Review**: findings and corrections
+- **Release**: named approval decision
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Patel & Nunes-Brewster: what does a PolyKode **parity report** check after a SAS-to-R translation?
+:::
+
+::: {.flashcard-back}
+Coverage of output records, schema comparison, reproducibility in a frozen environment, source vs. target sums, and whether values match within an agreed tolerance. Divergences stay visible for review.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Duval: what share of FDA "Microorganism" labels resolved directly against NCBI Taxonomy, and what did the rest need?
+:::
+
+::: {.flashcard-back}
+Only **20%** (mostly clean binomials). The other **80%** needed normalization, acronym expansion, or full-text extraction from 510(k) PDFs.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Duval: what's the pipeline's design rule for when to use an LLM?
+:::
+
+::: {.flashcard-back}
+Don't use an LLM where a deterministic rule is faster and 100% exact. Tidyverse rules for known patterns; LLM (ellmer, temperature 0, JSON mode, cached) only for unstructured narrative edge cases.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Thomas: why split the app into an R Shiny front end and a Python API?
+:::
+
+::: {.flashcard-back}
+Tool loops, SQL parsing, prompt caching, token accounting, and persistence are mature in Python; the team's strength is Shiny UI/UX and dataviz. The only shared surface is one `POST` endpoint returning typed SSE frames.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Thomas: what are the layers of SQL safety, and which one is the real enforcement?
+:::
+
+::: {.flashcard-back}
+- Prompt ("one read-only SELECT"): the polite layer
+- sqlglot parse: one SELECT/WITH statement, no data-modifying CTEs
+- 100,000-row LIMIT rewrite + statement timeout
+- **Real layer**: a DB user with SELECT-only grants
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Thomas: what is **progressive disclosure** in the text-to-SQL agent?
+:::
+
+::: {.flashcard-back}
+The system prompt holds only a short description per table; the model pulls detail only for tables it uses. `describe_table` puts grain and aggregation rules *before* the column list. Backed by a curated metadata catalog of labels and synonyms.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Thomas: how did caching the conversation tail change cost?
+:::
+
+::: {.flashcard-back}
+A third, moving cache breakpoint on the last message block. A 9-call conversation dropped from ~119K to **~42K** effective input tokens, with no accuracy loss. Check `cache_creation_input_tokens` after every model change.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Fischer: what three walls does {anvl} address?
+:::
+
+::: {.flashcard-back}
+- **Speed**: R loops are slow → `jit()` compiles via XLA
+- **Gradients**: hand derivation is error-prone → `gradient()` autodiff
+- **Hardware**: weak GPU support → same program runs on CPU or NVIDIA GPU
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Fischer: what happens on the first call of a `jit()`-compiled function?
+:::
+
+::: {.flashcard-back}
+{anvl} **traces** the R code once, records array operations, and XLA compiles and caches them. Later calls with the same shapes and dtypes skip R entirely.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Fischer: what is {anvl}'s biggest constraint?
+:::
+
+::: {.flashcard-back}
+**Static shapes**: each new input-shape combination recompiles, and output shapes can't depend on data (so `unique()` can't be compiled). Padding inputs to a few fixed sizes helps.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Fischer: why should package authors care about {anvl}?
+:::
+
+::: {.flashcard-back}
+Because user-supplied functions are JIT-compiled, users can pass their own code (e.g. a GP kernel, Apollo's utility functions) and it runs as fast as a built-in option, instead of a fixed menu of string choices.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Nantasenamat: what is the model-building pipeline for the aromatase predictor?
+:::
+
+::: {.flashcard-back}
+ChEMBL bioactivity (IC50 → pIC50, deduplicated) → ECFP4 1,024-bit fingerprints via `rcdk` → **quantile random forest** with `ranger` → saved `.rds` → served by `plumber` on Snowpark Container Services.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Nantasenamat: what four interfaces exposed the same deployed R model?
+:::
+
+::: {.flashcard-back}
+- Streamlit app
+- MCP server (six tools, e.g. `predict_pic50`)
+- Snowflake SQL function (`PREDICT_PIC50`)
+- AI agent with extra tools (e.g. Lipinski's rule of five)
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Nantasenamat: what does he call the hardest part, and what should you add first if an agent hallucinates about your data?
+:::
+
+::: {.flashcard-back}
+**Deployment** (hosting data and model, connecting them, storing predictions, uptime). Add a **semantic layer** of business-friendly definitions over ambiguous columns.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Dubel: what is the rule of thumb for scripts, agents, and people?
+:::
+
+::: {.flashcard-back}
+- **Scripts**: anything deterministic
+- **Agents**: only judgment over unstructured input (summarize, draft, propose)
+- **People**: the decision, with someone accountable (approve, reject, sign)
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Dubel: what are the three rules of *trusted mini-agents*?
+:::
+
+::: {.flashcard-back}
+1. Trusted tools directly produce all results
+2. Each result comes from only one trusted tool
+3. Inputs to trusted tools have trusted human oversight
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Dubel: what are Mediforce's five executor types?
+:::
+
+::: {.flashcard-back}
+**Human** (approval), **Script** (deterministic R/Python/JS/bash), **Action** (side effects like email), **Agent** (LLM judgment), **Cowork** (person and agent editing one artifact live).
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Dubel: what does a Mediforce R script step need?
+:::
+
+::: {.flashcard-back}
+An image with R and your packages, a command or inline R, one input file (`/output/input.json`), and one result file (`/output/result.json`). No wrapper package or special API.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Joshii: what four questions should you ask before picking a model or deployment?
+:::
+
+::: {.flashcard-back}
+- **Control**: where data goes, who controls the model
+- **Trust**: validate, trace, reproduce, sign off
+- **Performance**: works for this workload, not just benchmarks
+- **Economics**: sustainable after the pilot
+
+Production needs all four.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Joshii: what does "sovereignty is a spectrum" mean?
+:::
+
+::: {.flashcard-back}
+Options run from public AI service → enterprise API → dedicated → private cloud → on-prem → air-gapped. Choose control justified by risk, value, and scale, not maximum sovereignty. Private doesn't mean trustworthy.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Joshii: what are the six layers of production validation?
+:::
+
+::: {.flashcard-back}
+**Data, model, output, workflow, operations, human.** A model swap or material prompt change counts as a new change and needs revalidation.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Joshii: why is AI checking its own work not enough?
+:::
+
+::: {.flashcard-back}
+It's a **second check, not a second opinion**. Where independent verification is required, AI can't be both producer and checker.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Çetinkaya-Rundel: what is the keynote's core thesis about learning to program?
+:::
+
+::: {.flashcard-back}
+Students should still learn to program, not for syntax but because it teaches how to **formulate and solve problems**. That matters whether you write code by hand or prompt an LLM.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Çetinkaya-Rundel: what three quiet problems did her prompt examples reveal?
+:::
+
+::: {.flashcard-back}
+- **Join**: `nest_join()` silenced a many-to-many warning ("cause for pause")
+- **Regression line**: AI filtered data (refit) instead of zooming
+- **Poisson model**: AI suggested negative binomial; plotting first reveals an interaction
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Çetinkaya-Rundel: what do educators still add?
+:::
+
+::: {.flashcard-back}
+Instilling **curiosity**, teaching to **mastery**, and cultivating **skepticism**.
+:::
+
+## {background-color="#eef6ff"}
+
+::: {.flashcard-front}
+Çetinkaya-Rundel: how does her `AGENTS.md` shape the course AI assistant?
+:::
+
+::: {.flashcard-back}
+Mirrors TA instructions: don't write code into the student's Quarto doc, no answers until the student has tried, suggest one or two next steps, prefer questions, don't silently fix mistakes. Gives just-in-time rubric feedback to nudge, not grade.
+:::

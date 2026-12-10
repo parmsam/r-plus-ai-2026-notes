@@ -1,0 +1,13 @@
+# derived / fetched locally, never published
+subtitles/
+videos/
+knowledge/day1/
+knowledge/day2/
+*.pdf
+
+# quarto
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+.DS_Store

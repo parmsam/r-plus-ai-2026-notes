@@ -1,0 +1,43 @@
+/*-- scss:rules --*/
+// Shared rules for both light and dark themes.
+
+// Readable line length and rhythm for long notes pages
+main.content { line-height: 1.65; }
+main.content p, main.content li { max-width: 72ch; }
+
+// Talk headings: a clear divider between talks
+main.content h2:not(.callout-title):not(#toc-title) {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(127, 140, 160, .35);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+main.content h3 { margin-top: 1.75rem; font-weight: 600; }
+
+// Badge row under each talk heading
+.badge { font-weight: 500; letter-spacing: .01em; padding: .4em .7em; }
+a.badge { text-decoration: none; }
+a.badge:hover { filter: brightness(1.1); }
+
+// Screenshots: subtle frame so slides don't blend into the page
+.quarto-figure img {
+  border-radius: 8px;
+  border: 1px solid rgba(127, 140, 160, .3);
+  box-shadow: 0 4px 18px rgba(15, 30, 50, .10);
+}
+.figure-caption, figcaption { font-size: .9rem; opacity: .85; }
+
+// Collapsed "Play recording here" callout: compact
+.callout.callout-style-simple { margin: .75rem 0 1.25rem; }
+
+// Schedule table
+main.content table { font-size: .93rem; }
+main.content table td:first-child { white-space: nowrap; }
+
+// Blockquotes
+blockquote {
+  border-left: 4px solid $primary;
+  padding: .25rem 1rem;
+  font-style: italic;
+}

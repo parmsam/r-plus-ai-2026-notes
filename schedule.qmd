@@ -1,0 +1,35 @@
+---
+title: "Schedule"
+---
+
+All times US Eastern. Program from the [conference website](https://rconsortium.github.io/RplusAI_website/program.html); one Day 2 talk (SurvSure) was cancelled and is omitted.
+
+## Day 1: Tuesday, November 10, 2026
+
+| Time | Type | Talk | Speaker(s) | Video |
+|---|---|---|---|---|
+| 8:00 AM | Opening Keynote | [Friction Worth Keeping: What Keeps Us Human When AI Makes Everything Easy](day1.qmd#day1-friction-worth-keeping) | Andrew Heiss | [▶](https://youtu.be/efwMAosu2-g) |
+| 8:50 AM | Talk | [From Statistical Models to Generative AI: Why Statistical Thinking Still Matters in the R+AI Era](day1.qmd#day1-statistical-thinking-still-matters) | Sahana Prasad & Sharanya Prasad | [▶](https://youtu.be/SV8mT7KIAKI) |
+| 9:30 AM | Lightning Talk | [To prompt or not to prompt? Why agentic AI is not the panacea.](day1.qmd#day1-to-prompt-or-not-to-prompt) | Diana Pholo | [▶](https://youtu.be/HR7YY1Luvdc) |
+| 10:05 AM | Talk | [50 lines of code to rebuild Claude Code in R](day1.qmd#day1-rebuild-claude-code-in-r) | Joseph Barbier | [▶](https://youtu.be/ueRRjDxD4sk) |
+| 10:45 AM | Talk | [From Prompts to Pipelines: Building Auditable Human–AI Workflows for Evidence Synthesis in R](day1.qmd#day1-from-prompts-to-pipelines) | Maciej Cabanski | [▶](https://youtu.be/NHB4VrT9BtM) |
+| 12:05 PM | Talk | [Turtles All the Way Down: Recursive Language Models in R](day1.qmd#day1-recursive-language-models-in-r) | Troy Hernandez | [▶](https://youtu.be/zy3rPObqvok) |
+| 12:45 PM | Talk | [Self-Documenting Shiny Applications with GitHub Actions, ChatGPT, and Playwright MCP](day1.qmd#day1-self-documenting-shiny-apps) | Ashley Geldmeier | [▶](https://youtu.be/YTK3QF0p2RM) |
+| 1:25 PM | Lightning Talk | [Ten Agents, 8GB of RAM, and Ten Dollars a Month](day1.qmd#day1-ten-agents-8gb-ten-dollars) | Kerrigan Baron | [▶](https://youtu.be/LpofIL8Fmqk) |
+| 1:45 PM | Talk | [Agentic Compactness: Measuring the Cost of Machine Learning Workflows in R](day1.qmd#day1-agentic-compactness) | Imad El Badisy | [▶](https://youtu.be/cKv_Tkzo1mE) |
+| 3:00 PM | Talk | [Utilizing Reproducible Agents in RStudio - A Researcher's Toolkit](day1.qmd#day1-reproducible-agents-in-rstudio) | Nykko Vitali | [▶](https://youtu.be/FlHKiBAK8n4) |
+| 3:40 PM | Workshop | [Where Does AI Fit in R Package Risk-Based Assessment? A Working Session Toward a Community Whitepaper](day1.qmd#day1-ai-in-r-package-risk-assessment) | Ileana Saenz & Doug Kelkhoff | [▶](https://youtu.be/uK28TJjhQHo) |
+
+## Day 2: Wednesday, November 11, 2026
+
+| Time | Type | Talk | Speaker(s) | Video |
+|---|---|---|---|---|
+| 8:00 AM | Talk | [Enterprise AI Governance and Secure Grounding: Privacy, Zero Trust, and Observability in Agentic AI Systems](day2.qmd#day2-enterprise-ai-governance) | Karthik Chandrasekaran | [▶](https://youtu.be/_458G8tHUAE) |
+| 8:40 AM | Talk | [R-Native Private AI for Sensitive Data: Secure Analysis and Code Modernization](day2.qmd#day2-r-native-private-ai) | Lovekumar Patel & Andey Nunes-Brewster | [▶](https://youtu.be/xHDd2s14ep4) |
+| 10:15 AM | Lightning Talk | [Bridging Structured & Unstructured Regulatory Data in R](day2.qmd#day2-structured-unstructured-regulatory-data) | Manuel Duval | [▶](https://youtu.be/GsTUkXtnEZk) |
+| 10:35 AM | Talk | [Two Languages, One Conversation: An LLM-Powered R Shiny App served by a Python API](day2.qmd#day2-two-languages-one-conversation) | Michael Thomas | [▶](https://youtu.be/XyRWu-ziTaU) |
+| 11:55 AM | Talk | [anvl - Accelerated array computing for R](day2.qmd#day2-anvl-array-computing) | Sebastian Fischer | [▶](https://youtu.be/P0x9CrMUwfg) |
+| 12:35 PM | Tutorial | [From Lab to Production: Shipping R-Powered Drug Discovery Models as Apps on an Enterprise AI/Data Platform](day2.qmd#day2-r-drug-discovery-apps) | Chanin Nantasenamat | [▶](https://youtu.be/xX3TxlrkAV8) |
+| 1:55 PM | Talk | [Keep your R workflow in the big AI picture](day2.qmd#day2-r-workflow-big-ai-picture) | Marcin Dubel | [▶](https://youtu.be/Kf5E_BZ2z9I) |
+| 2:35 PM | Talk | [From Experimentation to Trusted Production: A Practical Framework for R+AI in Regulated Industries](day2.qmd#day2-experimentation-to-trusted-production) | Nammn Joshii | [▶](https://youtu.be/9l6-bJ5MCNc) |
+| 3:15 PM | Closing Keynote | [Beyond the Prompt](day2.qmd#day2-beyond-the-prompt) | Mine Çetinkaya-Rundel | [▶](https://youtu.be/UuhXXIa7Ddg) |

@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+$primary: #2165b6;          // R-logo blue
+$secondary: #5b6b7f;
+$danger: #c4302b;           // YouTube red, used by the "▶ Watch" badge
+$light: #eef2f7;
+$body-bg: #fbfcfe;
+$body-color: #1f2933;
+$link-color: $primary;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+$navbar-bg: #13304f;
+$navbar-fg: #e8eef6;
+$navbar-hl: #ffffff;
+$footer-bg: #13304f;
+$footer-fg: #c9d6e5;
+$callout-border-width: 4px;
+
+/*-- scss:rules --*/
