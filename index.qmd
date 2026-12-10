@@ -9,7 +9,6 @@ Personal running notes from [R+AI 2026](https://rconsortium.github.io/RplusAI_we
 - [**Schedule**](schedule.qmd) — the full two-day program, with links to each talk's notes and recording
 - [**Day 1**](day1.qmd) — Tuesday, Nov 10: opening keynote by Andrew Heiss, plus ten talks and a workshop
 - [**Day 2**](day2.qmd) — Wednesday, Nov 11: eight talks, a tutorial, and the closing keynote by Mine Çetinkaya-Rundel
-- [**Knowledge**](knowledge.qmd) — clean-markdown copies of URLs referenced in the notes
 - [**Study Materials**](study.qmd) — flashcards, a quiz, and teach-back prompts built from the notes
 
 ## About these notes

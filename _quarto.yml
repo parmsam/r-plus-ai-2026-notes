@@ -6,7 +6,6 @@ project:
     - schedule.qmd
     - day1.qmd
     - day2.qmd
-    - knowledge.qmd
     - study.qmd
     - study-flashcards.qmd
     - study-quiz.qmd
@@ -25,8 +24,6 @@ website:
         text: Day 1
       - href: day2.qmd
         text: Day 2
-      - href: knowledge.qmd
-        text: Knowledge
       - href: study.qmd
         text: Study Materials
     right:

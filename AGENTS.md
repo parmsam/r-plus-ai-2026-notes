@@ -15,14 +15,14 @@ Personal notes from **R+AI 2026**, the R Consortium's online conference on R and
 - `day1.qmd`, `day2.qmd` — the notes, one `##` section per session in schedule order. Unwritten sessions hold a placeholder (`[Notes pending]{.text-muted}` + abstract link) that `conf-notetaker` replaces.
 - `schedule.qmd` — the program table; links to `dayN.qmd#<slug>`, so every talk heading must keep its explicit `{#<slug>}` id.
 - `knowledge/program.md`, `abstracts.md`, `workshops.md`, `conference-home.md` — conference pages fetched as markdown (committed). Use the abstracts as ground truth for speaker names, titles, affiliations, and package spellings when cleaning up captions.
-- `knowledge/index.md` — table of fetched reference URLs (committed; included by `knowledge.qmd`). `knowledge/day1/`, `knowledge/day2/` hold the fetched articles themselves (gitignored).
+- `knowledge/index.md` — table of fetched reference URLs (committed). `knowledge/day1/`, `knowledge/day2/` hold the fetched articles themselves (gitignored). `knowledge/` is working material for the tooling, **not** a site page: there's deliberately no Knowledge tab.
 - `subtitles/vtt/<slug>.en-orig.vtt`, `subtitles/markdown/<slug>.md` — gitignored. Raw YouTube auto-captions and the timestamped transcript (one paragraph per ~30 s, prefixed `[mm:ss]`). Never published.
 - `images/<slug>/<mm-ss>[-label].jpg` — committed. Still frames from the recordings, embedded in the day notes.
 - `scripts/vtt_to_md.py` — VTT → timestamped markdown transcript (strips YouTube's inline timing tags and rolling-caption duplicates).
 - `scripts/yt_frames.sh <video_id> <slug> <mm-ss>[:label] ...` — grabs frames by seeking a signed ≤1080p stream URL with ffmpeg (no full video download).
 - `scripts/contact_sheet.sh images/<slug> <scratch>/sheet.jpg` — tiles a talk's frames into one image so they can be reviewed in a single Read instead of one per frame.
-- `study.qmd`, `study-flashcards.qmd`, `study-quiz.qmd`, `study-teachback.qmd` — Study Materials. Flashcards/quiz are RevealJS decks via `_extensions/parmsam/flashcards` and `_extensions/parmsam/quiz` (checked in); teach-back is a plain page. Hand-written from the notes; refresh when notes change.
-- `_quarto.yml`, `index.qmd`, `knowledge.qmd` — site config and pages. Theme: `cosmo` + `theme-light.scss` / `theme-dark.scss` (colors, fonts, navbar) + `styles.scss` (shared rules: talk dividers, badges, framed screenshots), with a light/dark toggle. `_site/` and `.quarto/` are gitignored.
+- `study.qmd`, `study-flashcards.qmd`, `study-quiz.qmd`, `study-teachback.qmd` — Study Materials, hand-written from the notes (refresh when notes change). Flashcards: a RevealJS deck via `_extensions/parmsam/flashcards`. Quiz: a plain HTML page with one ` ```quizdown ` block per talk under `## Day N` / `### <Talk>: <Speaker>` headings (`toc-depth: 3`), via `_extensions/parmsam/quizdown` (quizdown-js; `- [x]` marks the correct option). Teach-back: a plain page with a collapsed key-points callout per prompt. Extensions are checked in.
+- `_quarto.yml`, `index.qmd` — site config and home page. Theme: `cosmo` + `theme-light.scss` / `theme-dark.scss` (colors, fonts, navbar) + `styles.scss` (shared rules: talk dividers, badges, framed screenshots), with a light/dark toggle. `_site/` and `.quarto/` are gitignored.
 
 ## Conventions for the notes
 
@@ -63,7 +63,7 @@ Personal notes from **R+AI 2026**, the R Consortium's online conference on R and
 - `yt-frames` — frames at timestamps → `images/<slug>/`, view-check, embed.
 - `conf-notetaker` — transcripts → day-file sections (one subagent per session, then assemble), including screenshots.
 - `qmd-url-defuddle` / `defuddle-cli` — fetch URLs referenced in the notes into `knowledge/<day>/` and update `knowledge/index.md`. Rename defuddle's `language:` frontmatter key to `doc-language:` (it collides with Quarto's reserved key).
-- `quarto-flashcards` / `quarto-quiz` — slide markup reference for the study decks.
+- `quarto-flashcards` / `quarto-quizdown` — markup reference for the flashcard deck and the quizdown quiz.
 
 Typical pipeline for a session: `yt-subtitles` → `conf-notetaker` (uses `yt-frames`) → `qmd-url-defuddle` → refresh study materials → `quarto render`.
 

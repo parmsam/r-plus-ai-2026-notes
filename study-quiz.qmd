@@ -1,451 +1,585 @@
 ---
 title: "R+AI 2026 Quiz"
-format:
-  revealjs:
-    theme: default
-    quiz:
-      checkKey: 'c'
-      resetKey: 'q'
-      shuffleKey: 't'
-      allowNumberKeys: true
-      disableOnCheck: false
-      shuffleOptions: true
-      includeScore: true
-revealjs-plugins:
-  - quiz
+toc-depth: 3
+filters:
+  - quizdown
 ---
 
-## R+AI 2026 Quiz
-
-Select an option, then click **Check** (or press **c**). Use **1**–**4** to pick an option, **q** to reset a question, **t** to shuffle question order.
-
-::: footer
-Based on the [Day 1 notes](day1.qmd) and [Day 2 notes](day2.qmd).
-:::
+Multiple-choice questions for every talk, built with the [quarto-quizdown](https://github.com/parmsam/quarto-quizdown) extension. Each talk has its own short quiz: pick an answer, press **Check**, and step through with the arrows. Answer order is shuffled each time you load the page.
 
 ## Day 1
 
-## {.quiz-question}
+Questions below are based on the [Day 1 notes](day1.qmd).
 
-**Which task is a "gym" situation in Heiss's forklift framework?**
+### Friction Worth Keeping: Andrew Heiss
 
-- Updating dates in YAML metadata across course sites
-- [Working through a problem set to learn a new statistical method]{.correct}
-- Converting xaringan slides to Quarto revealjs
-- Debugging a CSS quirk you've fixed many times before
+[Notes](day1.qmd#day1-friction-worth-keeping)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**According to Robert & Elizabeth Bjork, conditions that produce the most errors during learning often…**
+# Which task is a "gym" situation in Heiss's forklift framework?
 
-- Should be removed to speed up learning
-- [Produce the most learning]{.correct}
-- Only build retrieval strength
-- Matter only for novices
+- [ ] Updating dates in YAML metadata across course sites
+- [x] Working through a problem set to learn a new statistical method
+- [ ] Converting xaringan slides to Quarto revealjs
+- [ ] Debugging a CSS quirk you've fixed many times before
 
-## {.quiz-question}
+# According to Robert & Elizabeth Bjork, conditions that produce the most errors during learning often…
 
-**What share of R+AI survey respondents reported no formal process for checking AI-assisted work?**
+- [ ] Should be removed to speed up learning
+- [x] Produce the most learning
+- [ ] Only build retrieval strength
+- [ ] Matter only for novices
 
-- 15%
-- 35%
-- [51%]{.correct}
-- 85%
+# What share of R+AI survey respondents reported no formal process for checking AI-assisted work?
 
-## {.quiz-question}
+- [ ] 15%
+- [ ] 35%
+- [x] 51%
+- [ ] 85%
+```
 
-**Per Pholo, when is a simple rule better than an LLM?**
+### From Statistical Models to Generative AI: Sahana Prasad & Sharanya Prasad
 
-- When the task is ambiguous and multi-step
-- [When the input has a fixed format or the same input must always give the same output]{.correct}
-- When the agent needs to pick its own tools
-- Never, because LLMs generalize better
+[Notes](day1.qmd#day1-statistical-thinking-still-matters)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**At Pholo's "Approve" autonomy level, what does the human do?**
+# According to the talk, what do an LLM's token probabilities represent?
 
-- Decides every step
-- Reviews only the reasoning
-- [Gives the go-ahead before the agent acts]{.correct}
-- Steps in only when a trigger fires
+- [ ] Confidence that a statement is factually true
+- [x] Relative likelihoods of the next token, not truth
+- [ ] The model's calibrated coverage across future cases
+- [ ] The share of training data that supports the answer
 
-## {.quiz-question}
+# System A scores 87% (80–94) and System B 90% (84–96) on the same 100 questions. What should you do?
 
-**Prasad: according to the talk, what do an LLM's token probabilities represent?**
+- [ ] Declare B better because its point estimate is higher
+- [ ] Declare no difference because the intervals overlap
+- [x] Analyze paired differences and report an interval for the difference
+- [ ] Rerun both systems until the intervals stop overlapping
 
-- Confidence that a statement is factually true
-- [Relative likelihoods of the next token, not truth]{.correct}
-- The model's calibrated coverage across future cases
-- The share of training data that supports the answer
+# What lesson does Mata v. Avianca illustrate?
 
-## {.quiz-question}
+- [ ] Conformal prediction hides weak subgroups in legal data
+- [ ] Historical data record past decisions, not neutral merit
+- [ ] Aggregate rates can reverse when you check subgroups
+- [x] The system that generated a claim shouldn't be its only witness
+```
 
-**Prasad: System A scores 87% (80–94) and System B 90% (84–96) on the same 100 questions. What should you do?**
+### To prompt or not to prompt? Why agentic AI is not the panacea.: Diana Pholo
 
-- Declare B better because its point estimate is higher
-- Declare no difference because the intervals overlap
-- [Analyze paired differences and report an interval for the difference]{.correct}
-- Rerun both systems until the intervals stop overlapping
+[Notes](day1.qmd#day1-to-prompt-or-not-to-prompt)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Prasad: what lesson does Mata v. Avianca illustrate?**
+# Per Pholo, when is a simple rule better than an LLM?
 
-- Conformal prediction hides weak subgroups in legal data
-- Historical data record past decisions, not neutral merit
-- Aggregate rates can reverse when you check subgroups
-- [The system that generated a claim shouldn't be its only witness]{.correct}
+- [ ] When the task is ambiguous and multi-step
+- [x] When the input has a fixed format or the same input must always give the same output
+- [ ] When the agent needs to pick its own tools
+- [ ] Never, because LLMs generalize better
 
-## {.quiz-question}
+# At Pholo's "Approve" autonomy level, what does the human do?
 
-**Barbier: how long was the working ellmer coding agent in his demo?**
+- [ ] Decides every step
+- [ ] Reviews only the reasoning
+- [x] Gives the go-ahead before the agent acts
+- [ ] Steps in only when a trigger fires
+```
 
-- About 12 lines of R
-- [47 lines of R]{.correct}
-- About 250 lines of R
-- About 1,000 lines of R
+### 50 lines of code to rebuild Claude Code in R: Joseph Barbier
 
-## {.quiz-question}
+[Notes](day1.qmd#day1-rebuild-claude-code-in-r)
 
-**Barbier: what happened when he swapped in a local Ollama model?**
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-- Tool calling stopped working entirely offline
-- It became faster but lost the system prompt
-- [It was slower and less capable, but tool calling still worked]{.correct}
-- It matched Claude exactly once structured data was enabled
+# How long was the working ellmer coding agent in his demo?
 
-## {.quiz-question}
+- [ ] About 12 lines of R
+- [x] 47 lines of R
+- [ ] About 250 lines of R
+- [ ] About 1,000 lines of R
 
-**Cabanski: what does a quotation found verbatim in the source PDF prove?**
+# What happened when he swapped in a local Ollama model?
 
-- That the model's interpretation is scientifically correct
-- That the article meets the inclusion criteria
-- [That the claim is traceable to source text, nothing more]{.correct}
-- That the human reviewer can skip that article
+- [ ] Tool calling stopped working entirely offline
+- [ ] It became faster but lost the system prompt
+- [x] It was slower and less capable, but tool calling still worked
+- [ ] It matched Claude exactly once structured data was enabled
+```
 
-## {.quiz-question}
+### From Prompts to Pipelines: Maciej Cabanski
 
-**Cabanski: why is the review built as a `targets` pipeline?**
+[Notes](day1.qmd#day1-from-prompts-to-pipelines)
 
-- It lets the LLM choose the order of review steps
-- [Changing one input reruns only the affected downstream work]{.correct}
-- It replaces YAML contracts with prompt strings
-- It removes the need for human adjudication
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-## {.quiz-question}
+# What does a quotation found verbatim in the source PDF prove?
 
-**Cabanski: what is the precedence policy for extracted values?**
+- [ ] That the model's interpretation is scientifically correct
+- [ ] That the article meets the inclusion criteria
+- [x] That the claim is traceable to source text, nothing more
+- [ ] That the human reviewer can skip that article
 
-- AI overrides human 1, which overrides human 2
-- [Human 2 overrides human 1, which overrides AI]{.correct}
-- The value with the longest quotation wins
-- The majority of three LLM runs wins
+# Why is the review built as a `targets` pipeline?
 
-## {.quiz-question}
+- [ ] It lets the LLM choose the order of review steps
+- [x] Changing one input reruns only the affected downstream work
+- [ ] It replaces YAML contracts with prompt strings
+- [ ] It removes the need for human adjudication
 
-**Hernandez: in corteza, what does the model pass between calls for large objects?**
+# What is the precedence policy for extracted values?
 
-- A full text dump of the object
-- A file path to a JSON export
-- [A named handle to an object in RAM]{.correct}
-- A compressed summary written by a subagent
+- [ ] AI overrides human 1, which overrides human 2
+- [x] Human 2 overrides human 1, which overrides AI
+- [ ] The value with the longest quotation wins
+- [ ] The majority of three LLM runs wins
+```
 
-## {.quiz-question}
+### Turtles All the Way Down: Troy Hernandez
 
-**Hernandez: across all 25 ARC-AGI-3 games, what showed the R session's value?**
+[Notes](day1.qmd#day1-recursive-language-models-in-r)
 
-- Context was never compacted in any game
-- [At least 3 in 4 R calls reused an earlier helper]{.correct}
-- Every game needed a fresh parser on each level
-- Bash and R harnesses scored identically
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-## {.quiz-question}
+# In corteza, what does the model pass between calls for large objects?
 
-**Geldmeier: why does the workflow run a "preflight" job before calling the model?**
+- [ ] A full text dump of the object
+- [ ] A file path to a JSON export
+- [x] A named handle to an object in RAM
+- [ ] A compressed summary written by a subagent
 
-- To record tutorial videos before docs change
-- To block PRs from external forks
-- [To avoid paying for an API call on a broken app]{.correct}
-- To let the model pick which tests to delete
+# Across all 25 ARC-AGI-3 games, what showed the R session's value?
 
-## {.quiz-question}
+- [ ] Context was never compacted in any game
+- [x] At least 3 in 4 R calls reused an earlier helper
+- [ ] Every game needed a fresh parser on each level
+- [ ] Bash and R harnesses scored identically
+```
 
-**Geldmeier: when are tutorial videos re-recorded?**
+### Self-Documenting Shiny Applications with GitHub Actions, ChatGPT, and Playwright MCP: Ashley Geldmeier
 
-- On every pull request, regardless of changes
-- Only when the developer requests it manually
-- Only when NEWS.md has a new entry
-- [When the workflow, a mapped source file, or the recording changes or is missing]{.correct}
+[Notes](day1.qmd#day1-self-documenting-shiny-apps)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Baron: which of these may his agents NOT do without escalating to him?**
+# Why does the workflow run a "preflight" job before calling the model?
 
-- Dedupe and archive the shared memory overnight
-- Triage his inbox and calendar
-- [Publish anything under his name]{.correct}
-- File links dropped into Slack
+- [ ] To record tutorial videos before docs change
+- [ ] To block PRs from external forks
+- [x] To avoid paying for an API call on a broken app
+- [ ] To let the model pick which tests to delete
 
-## {.quiz-question}
+# When are tutorial videos re-recorded?
 
-**El Badisy: what is the most important limitation of the compactness study?**
+- [ ] On every pull request, regardless of changes
+- [ ] Only when the developer requests it manually
+- [ ] Only when NEWS.md has a new entry
+- [x] When the workflow, a mapped source file, or the recording changes or is missing
+```
 
-- It used only simulated datasets
-- [No agent actually took part]{.correct}
-- funcml failed several of the 342 runs
-- Only one scenario was tested
+### Ten Agents, 8GB of RAM, and Ten Dollars a Month: Kerrigan Baron
 
-## {.quiz-question}
+[Notes](day1.qmd#day1-ten-agents-8gb-ten-dollars)
 
-**El Badisy: in the comparison scenarios, why did frameworks pick different learners?**
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-- funcml computed AUC differently from mlr3
-- tidymodels dropped rows with missing values
-- [Each framework drew its own folds and random streams]{.correct}
-- XGBoost was tuned only in funcml
+# Which of these may his agents NOT do without escalating to him?
 
-## {.quiz-question}
+- [ ] Dedupe and archive the shared memory overnight
+- [ ] Triage his inbox and calendar
+- [x] Publish anything under his name
+- [ ] File links dropped into Slack
+```
 
-**El Badisy: why were errors E1 and E2 the most interesting?**
+### Agentic Compactness: Imad El Badisy
 
-- They only appeared in funcml
-- They caused wrong answers that passed validation
-- They came from the shared scoring function
-- [The error pointed away from the real cause]{.correct}
+[Notes](day1.qmd#day1-agentic-compactness)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Vitali: what did he find when agents were left to explore an analysis on their own?**
+# What is the most important limitation of the compactness study?
 
-- They ran too many robustness checks
-- [They skipped EDA and picked poor distributions]{.correct}
-- They refused to fit models without approval
-- They copied each other's code exactly
+- [ ] It used only simulated datasets
+- [x] No agent actually took part
+- [ ] funcml failed several of the 342 runs
+- [ ] Only one scenario was tested
 
-## {.quiz-question}
+# In the comparison scenarios, why did frameworks pick different learners?
 
-**Vitali: what must every agent accept before a multi-agent plan goes ahead?**
+- [ ] funcml computed AUC differently from mlr3
+- [ ] tidymodels dropped rows with missing values
+- [x] Each framework drew its own folds and random streams
+- [ ] XGBoost was tuned only in funcml
 
-- A token budget set in the Shiny panel
-- [A consensus gate via `propose_plan()` / `confirm_agreement()`]{.correct}
-- A Reviewer Zero report on the plan
-- A fresh log file from a server restart
+# Why were errors E1 and E2 the most interesting?
 
-## {.quiz-question}
+- [ ] They only appeared in funcml
+- [ ] They caused wrong answers that passed validation
+- [ ] They came from the shared scoring function
+- [x] The error pointed away from the real cause
+```
 
-**Saenz & Kelkhoff: how did the room say it would trust an AI-drafted risk summary?**
+### Utilizing Reproducible Agents in RStudio: Nykko Vitali
 
-- Fully, if it came from a validated model
-- Not at all, under any conditions
-- [As a first draft with spot checks]{.correct}
-- Only after regulators approve the tool
+[Notes](day1.qmd#day1-reproducible-agents-in-rstudio)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Saenz & Kelkhoff: according to Kelkhoff, what do regulators expect first?**
+# What did he find when agents were left to explore an analysis on their own?
 
-- A single AI vendor certified for all agencies
-- [Industry to "put a stake in the ground" on best practice]{.correct}
-- Proof that AI code is never used in packages
-- Full code coverage for every package reviewed
+- [ ] They ran too many robustness checks
+- [x] They skipped EDA and picked poor distributions
+- [ ] They refused to fit models without approval
+- [ ] They copied each other's code exactly
+
+# What must every agent accept before a multi-agent plan goes ahead?
+
+- [ ] A token budget set in the Shiny panel
+- [x] A consensus gate via `propose_plan()` / `confirm_agreement()`
+- [ ] A Reviewer Zero report on the plan
+- [ ] A fresh log file from a server restart
+```
+
+### Where Does AI Fit in R Package Risk-Based Assessment? A Working Session Toward a Community Whitepaper: Ileana Saenz & Doug Kelkhoff
+
+[Notes](day1.qmd#day1-ai-in-r-package-risk-assessment)
+
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
+
+# How did the room say it would trust an AI-drafted risk summary?
+
+- [ ] Fully, if it came from a validated model
+- [ ] Not at all, under any conditions
+- [x] As a first draft with spot checks
+- [ ] Only after regulators approve the tool
+
+# According to Kelkhoff, what do regulators expect first?
+
+- [ ] A single AI vendor certified for all agencies
+- [x] Industry to "put a stake in the ground" on best practice
+- [ ] Proof that AI code is never used in packages
+- [ ] Full code coverage for every package reviewed
+```
 
 ## Day 2
 
-## {.quiz-question}
+Questions below are based on the [Day 2 notes](day2.qmd).
 
-**Chandrasekaran: an assistant reuses a stale West-region dataset for an East-region report. The arithmetic is right. What catches this?**
+### Enterprise AI Governance and Secure Grounding: Karthik Chandrasekaran
 
-- A unit test of the revenue calculation
-- [Checking the link between question, selected data, and result]{.correct}
-- A successful service response code
-- Asking the model to double-check its answer
+[Notes](day2.qmd#day2-enterprise-ai-governance)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Chandrasekaran: with 75% per-trial success over 3 independent attempts, pass^3 (all three succeed) is about…**
+# An assistant reuses a stale West-region dataset for an East-region report. The arithmetic is right. What catches this?
 
-- 98%
-- 75%
-- [42%]{.correct}
-- 25%
+- [ ] A unit test of the revenue calculation
+- [x] Checking the link between question, selected data, and result
+- [ ] A successful service response code
+- [ ] Asking the model to double-check its answer
 
-## {.quiz-question}
+# With 75% per-trial success over 3 independent attempts, pass^3 (all three succeed) is about…
 
-**Chandrasekaran: what is his advice on logging for observability?**
+- [ ] 98%
+- [ ] 75%
+- [x] 42%
+- [ ] 25%
 
-- Log every prompt and data frame for full replay
-- [Use allowlisted fields, redact, and limit retention]{.correct}
-- Turn off tracing in production to protect privacy
-- Log only failed requests to save storage
+# What is his advice on logging for observability?
 
-## {.quiz-question}
+- [ ] Log every prompt and data frame for full replay
+- [x] Use allowlisted fields, redact, and limit retention
+- [ ] Turn off tracing in production to protect privacy
+- [ ] Log only failed requests to save storage
+```
 
-**Patel & Nunes-Brewster: in the BRFSS example, why did 41.3% become 34.7% for ages 55–64?**
+### R-Native Private AI for Sensitive Data: Lovekumar Patel & Andey Nunes-Brewster
 
-- Missing BMI responses were dropped
-- [Survey weights were applied to estimate the population]{.correct}
-- The model was fine-tuned on newer data
-- A different age band definition was used
+[Notes](day2.qmd#day2-r-native-private-ai)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Patel & Nunes-Brewster: what does PolyKode's PHI guardrail do?**
+# In the BRFSS example, why did 41.3% become 34.7% for ages 55–64?
 
-- [Masks protected health info before it reaches any agent or model]{.correct}
-- Blocks every query mentioning a patient
-- Encrypts outputs after the model responds
-- Deletes logs containing health data nightly
+- [ ] Missing BMI responses were dropped
+- [x] Survey weights were applied to estimate the population
+- [ ] The model was fine-tuned on newer data
+- [ ] A different age band definition was used
 
-## {.quiz-question}
+# What does PolyKode's PHI guardrail do?
 
-**Patel & Nunes-Brewster: what is the order of their pilot path?**
+- [x] Masks protected health info before it reaches any agent or model
+- [ ] Blocks every query mentioning a patient
+- [ ] Encrypts outputs after the model responds
+- [ ] Deletes logs containing health data nightly
 
-- Build → deploy → monitor → scale
-- [Scope → evaluate → review → decide]{.correct}
-- Evaluate → scope → decide → review
-- Plan → translate → parity → publish
+# What is the order of their pilot path?
 
-## {.quiz-question}
+- [ ] Build → deploy → monitor → scale
+- [x] Scope → evaluate → review → decide
+- [ ] Evaluate → scope → decide → review
+- [ ] Plan → translate → parity → publish
+```
 
-**Duval: how did the pipeline handle labels like "CT/GC" and *Clostridium difficile*?**
+### Bridging Structured & Unstructured Regulatory Data in R: Manuel Duval
 
-- Sent every label straight to the LLM
-- Dropped them as unresolvable
-- [Applied deterministic domain rules before any LLM step]{.correct}
-- Looked them up manually in the PDFs
+[Notes](day2.qmd#day2-structured-unstructured-regulatory-data)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Thomas: in the Ketchbrook app, what is the real security enforcement for SQL?**
+# How did the pipeline handle labels like "CT/GC" and *Clostridium difficile*?
 
-- The system prompt requiring one read-only SELECT
-- [A database user with SELECT-only grants]{.correct}
-- The 12-tool-call ceiling per turn
-- The Shiny front end filtering bad queries
+- [ ] Sent every label straight to the LLM
+- [ ] Dropped them as unresolvable
+- [x] Applied deterministic domain rules before any LLM step
+- [ ] Looked them up manually in the PDFs
+```
 
-## {.quiz-question}
+### Two Languages, One Conversation: Michael Thomas
 
-**Thomas: why didn't `httr2::resp_stream_sse()` stream frames live?**
+[Notes](day2.qmd#day2-two-languages-one-conversation)
 
-- The Python API buffered output until done
-- [It reads up to 64 KB, so small frames arrived in one burst]{.correct}
-- SSE isn't supported by Shiny
-- The Docker container blocked open connections
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-## {.quiz-question}
+# In the Ketchbrook app, what is the real security enforcement for SQL?
 
-**Thomas: how are charts produced without hallucinated numbers?**
+- [ ] The system prompt requiring one read-only SELECT
+- [x] A database user with SELECT-only grants
+- [ ] The 12-tool-call ceiling per turn
+- [ ] The Shiny front end filtering bad queries
 
-- The model returns a PNG rendered in Python
-- The model writes ggplot2 code that R evaluates
-- [The API sends a data-free Vega-Lite spec; R binds the rows]{.correct}
-- Charts are chosen from a fixed menu in Shiny
+# Why didn't `httr2::resp_stream_sse()` stream frames live?
 
-## {.quiz-question}
+- [ ] The Python API buffered output until done
+- [x] It reads up to 64 KB, so small frames arrived in one burst
+- [ ] SSE isn't supported by Shiny
+- [ ] The Docker container blocked open connections
 
-**Fischer: what does `nv_while()` add to the logistic regression example?**
+# How are charts produced without hallucinated numbers?
 
-- It runs each step eagerly for easier debugging
-- [It puts the whole loop inside one compiled program]{.correct}
-- It switches the computation to forward-mode autodiff
-- It parallelizes the loop across R sessions
+- [ ] The model returns a PNG rendered in Python
+- [ ] The model writes ggplot2 code that R evaluates
+- [x] The API sends a data-free Vega-Lite spec; R binds the rows
+- [ ] Charts are chosen from a fixed menu in Shiny
+```
 
-## {.quiz-question}
+### anvl: Sebastian Fischer
 
-**Fischer: which workload is a poor fit for {anvl}?**
+[Notes](day2.qmd#day2-anvl-array-computing)
 
-- MCMC sampling chains
-- Large linear algebra on a GPU
-- [Data wrangling with strings]{.correct}
-- Iterative optimizers with gradients
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-## {.quiz-question}
+# What does `nv_while()` add to the logistic regression example?
 
-**Nantasenamat: why did he keep the highest pIC50 when deduplicating molecules?**
+- [ ] It runs each step eagerly for easier debugging
+- [x] It puts the whole loop inside one compiled program
+- [ ] It switches the computation to forward-mode autodiff
+- [ ] It parallelizes the loop across R sessions
 
-- ChEMBL only reports the highest value
-- [A mean can be pulled by outliers]{.correct}
-- It makes the model look more accurate
-- Lower values are always measurement errors
+# Which workload is a poor fit for {anvl}?
 
-## {.quiz-question}
+- [ ] MCMC sampling chains
+- [ ] Large linear algebra on a GPU
+- [x] Data wrangling with strings
+- [ ] Iterative optimizers with gradients
+```
 
-**Nantasenamat: what kind of model did he build in R?**
+### From Lab to Production: Chanin Nantasenamat
 
-- Gradient-boosted trees with xgboost
-- [A quantile random forest with ranger]{.correct}
-- A neural network with torch
-- Logistic regression with glm
+[Notes](day2.qmd#day2-r-drug-discovery-apps)
 
-## {.quiz-question}
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-**Dubel: in a trusted mini-agent workflow, what does the agent hand over?**
+# Why did he keep the highest pIC50 when deduplicating molecules?
 
-- Final validated results for sign-off
-- [A proposal of inputs that a person reviews]{.correct}
-- Fresh analysis code to run immediately
-- An approval decision recorded in the log
+- [ ] ChEMBL only reports the highest value
+- [x] A mean can be pulled by outliers
+- [ ] It makes the model look more accurate
+- [ ] Lower values are always measurement errors
 
-## {.quiz-question}
+# What kind of model did he build in R?
 
-**Dubel: in Mediforce, how does your existing R code join a workflow?**
+- [ ] Gradient-boosted trees with xgboost
+- [x] A quantile random forest with ranger
+- [ ] A neural network with torch
+- [ ] Logistic regression with glm
+```
 
-- Through a custom plugin you maintain
-- By rewriting it as an agent skill
-- [As a script step in its own container]{.correct}
-- By converting it to Python first
+### Keep your R workflow in the big AI picture: Marcin Dubel
 
-## {.quiz-question}
+[Notes](day2.qmd#day2-r-workflow-big-ai-picture)
 
-**Joshii: the same summary task moves from public pharmaverse test data to patient data. What changes?**
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-- Nothing, since the task is identical
-- [The consequence of error, so required control rises]{.correct}
-- Only the model choice
-- Only the dashboard design
+# In a trusted mini-agent workflow, what does the agent hand over?
 
-## {.quiz-question}
+- [ ] Final validated results for sign-off
+- [x] A proposal of inputs that a person reviews
+- [ ] Fresh analysis code to run immediately
+- [ ] An approval decision recorded in the log
 
-**Joshii: which is NOT one of his four questions before choosing a deployment?**
+# In Mediforce, how does your existing R code join a workflow?
 
-- Control
-- Trust
-- [Popularity]{.correct}
-- Economics
+- [ ] Through a custom plugin you maintain
+- [ ] By rewriting it as an agent skill
+- [x] As a script step in its own container
+- [ ] By converting it to Python first
+```
 
-## {.quiz-question}
+### From Experimentation to Trusted Production: Nammn Joshii
 
-**Joshii: according to his PolyKode lessons, what is "correct-but-different" output?**
+[Notes](day2.qmd#day2-experimentation-to-trusted-production)
 
-- A failure to hide from reviewers
-- [Evidence to record and judge]{.correct}
-- A sign the model needs retraining
-- Something to fix silently before audit
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
 
-## {.quiz-question}
+# The same summary task moves from public pharmaverse test data to patient data. What changes?
 
-**Çetinkaya-Rundel: in her regression example, what went wrong with "limit to cars with displacement below 200"?**
+- [ ] Nothing, since the task is identical
+- [x] The consequence of error, so required control rises
+- [ ] Only the model choice
+- [ ] Only the dashboard design
 
-- AI zoomed the axis instead of filtering
-- [AI filtered the data, refitting the line, instead of zooming]{.correct}
-- AI ignored the request entirely
-- AI used the wrong dataset
+# Which is NOT one of his four questions before choosing a deployment?
 
-## {.quiz-question}
+- [ ] Control
+- [ ] Trust
+- [x] Popularity
+- [ ] Economics
 
-**Çetinkaya-Rundel: what does her `AGENTS.md` tell the course assistant to do?**
+# According to his PolyKode lessons, what is "correct-but-different" output?
 
-- Write clean solutions into the student's Quarto file
-- Grade submissions and post scores
-- [Give hints and next steps, not answers before the student tries]{.correct}
-- Refuse all coding questions
+- [ ] A failure to hide from reviewers
+- [x] Evidence to record and judge
+- [ ] A sign the model needs retraining
+- [ ] Something to fix silently before audit
+```
 
-## {.quiz-question}
+### Beyond the Prompt: Mine Çetinkaya-Rundel
 
-**Çetinkaya-Rundel: why does she emphasize version control with AI agents?**
+[Notes](day2.qmd#day2-beyond-the-prompt)
 
-- [Git diffs reveal multi-location changes; chat diffs are ephemeral]{.correct}
-- Git prevents agents from editing files
-- GitHub automatically checks for AI-written code
-- Version control replaces the need for rubrics
+```quizdown
+---
+shuffle_questions: false
+shuffle_answers: true
+primary_color: '#2165b6'
+---
+
+# In her regression example, what went wrong with "limit to cars with displacement below 200"?
+
+- [ ] AI zoomed the axis instead of filtering
+- [x] AI filtered the data, refitting the line, instead of zooming
+- [ ] AI ignored the request entirely
+- [ ] AI used the wrong dataset
+
+# What does her `AGENTS.md` tell the course assistant to do?
+
+- [ ] Write clean solutions into the student's Quarto file
+- [ ] Grade submissions and post scores
+- [x] Give hints and next steps, not answers before the student tries
+- [ ] Refuse all coding questions
+
+# Why does she emphasize version control with AI agents?
+
+- [x] Git diffs reveal multi-location changes; chat diffs are ephemeral
+- [ ] Git prevents agents from editing files
+- [ ] GitHub automatically checks for AI-written code
+- [ ] Version control replaces the need for rubrics
+```
