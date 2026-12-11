@@ -4,19 +4,21 @@
 <div id="sidebar-player" role="complementary" aria-label="Recording for the current talk" hidden>
   <div class="sp-head">
     <div class="sp-label">Now reading</div>
-    <button type="button" class="sp-btn sp-wide" aria-pressed="false" title="Wider player">⇔</button>
     <button type="button" class="sp-btn sp-hide" title="Hide player">×</button>
   </div>
   <div class="sp-title"></div>
   <div class="sp-media ratio ratio-16x9"></div>
   <button type="button" class="sp-switch btn btn-sm btn-outline-secondary" hidden></button>
+  <div class="sp-resize" role="separator" aria-orientation="vertical" aria-label="Resize player" tabindex="0"
+       title="Drag to resize · double-click to reset"></div>
 </div>
 <button type="button" id="sidebar-player-show" class="btn btn-sm btn-secondary" title="Show player" hidden>▶ Player</button>
 <script>
 (function () {
   const box = document.getElementById("sidebar-player");
   const main = document.querySelector("main.content");
-  if (!box || !main) return;
+  const grid = document.getElementById("quarto-content");
+  if (!box || !main || !grid) return;
 
   // One entry per talk section that embeds a recording.
   const talks = [...main.querySelectorAll("section.level2[id]")].flatMap((sec) => {
@@ -34,13 +36,17 @@
   const titleEl = box.querySelector(".sp-title");
   const media = box.querySelector(".sp-media");
   const switchBtn = box.querySelector(".sp-switch");
+  const handle = box.querySelector(".sp-resize");
   const showBtn = document.getElementById("sidebar-player-show");
-  const wideBtn = box.querySelector(".sp-wide");
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; };
-  let wide = store("sp-wide") === "1";
+
+  const MIN_W = 220;      // narrowest player
+  const MAX_W = 960;      // widest player
+  const MIN_TEXT = 560;   // narrowest the notes column may get
+  let wanted = parseFloat(store("sp-width")) || 0;   // 0 = fit the gutter
   let closed = store("sp-closed") === "1";
-  let current = null;   // talk in view
-  let playing = null;   // talk whose iframe is loaded
+  let current = null;     // talk in view
+  let playing = null;     // talk whose iframe is loaded
 
   function showThumb(t) {
     playing = null;
@@ -86,7 +92,6 @@
   }
 
   switchBtn.addEventListener("click", () => current && play(current));
-  wideBtn.addEventListener("click", () => { wide = !wide; store("sp-wide", wide ? "1" : "0"); layout(); });
   box.querySelector(".sp-hide").addEventListener("click", () => {
     closed = true; store("sp-closed", "1");
     if (playing) showThumb(current);   // stop playback when hiding
@@ -104,25 +109,79 @@
     render();
   }
 
-  // Place the player in the left gutter; hide it when the gutter is too narrow.
-  // Wide mode grows past the gutter and floats over the notes.
+  // Place the player in the left gutter. A player wider than the gutter pads
+  // the page grid so the notes (and TOC) shift right rather than being covered.
   function layout() {
+    const anchor = current && current.sec;   // keep the section being read in place
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+
+    grid.style.paddingLeft = "";
     const gutter = main.getBoundingClientRect().left;
     const nav = document.querySelector("#quarto-header");
     const top = ((nav ? nav.getBoundingClientRect().height : 56) + 24) + "px";
-    const fits = gutter - 48 >= 220;
+    const fit = Math.min(340, gutter - 48);
+    const fits = fit >= MIN_W;
     box.hidden = !fits || closed;
     showBtn.hidden = !fits || !closed;
     showBtn.style.top = top;
-    box.classList.toggle("sp-is-wide", wide);
-    wideBtn.setAttribute("aria-pressed", wide);
-    wideBtn.title = wide ? "Narrower player" : "Wider player";
-    if (box.hidden) return;
-    const width = wide ? Math.min(720, window.innerWidth * 0.45) : Math.min(340, gutter - 48);
-    box.style.width = width + "px";
-    box.style.left = (wide ? 24 : Math.max(16, gutter - width - 32)) + "px";
-    box.style.top = top;
+    if (!box.hidden) {
+      const toc = document.getElementById("quarto-margin-sidebar");
+      const tocW = toc ? toc.getBoundingClientRect().width : 0;
+      const most = Math.max(fit, Math.min(MAX_W, window.innerWidth - tocW - MIN_TEXT - 96));
+      const width = Math.round(Math.min(most, Math.max(MIN_W, wanted || fit)));
+      box.style.width = width + "px";
+      box.style.top = top;
+      if (width > fit) {
+        // Grid margins are flexible, so padding doesn't move the notes
+        // one-for-one: measure and correct until they clear the player.
+        const target = 24 + width + 32;
+        let pad = 0;
+        for (let i = 0; i < 6; i++) {
+          const short = target - main.getBoundingClientRect().left;
+          if (short <= 1) break;
+          pad += short;
+          grid.style.paddingLeft = pad + "px";
+        }
+        box.style.left = "24px";
+      } else {
+        box.style.left = Math.max(16, gutter - width - 32) + "px";
+      }
+    }
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
   }
+
+  // Drag the right edge (or focus it and use arrow keys) to resize; double-click resets.
+  let raf = 0;
+  const relayout = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; layout(); }); };
+  handle.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    box.classList.add("sp-dragging");   // stop the iframe swallowing pointer events
+  });
+  handle.addEventListener("pointermove", (e) => {
+    if (!handle.hasPointerCapture(e.pointerId)) return;
+    wanted = e.clientX - box.getBoundingClientRect().left;
+    relayout();
+  });
+  const endDrag = (e) => {
+    if (!handle.hasPointerCapture(e.pointerId)) return;
+    handle.releasePointerCapture(e.pointerId);
+    box.classList.remove("sp-dragging");
+    wanted = box.getBoundingClientRect().width;
+    store("sp-width", wanted);
+  };
+  handle.addEventListener("pointerup", endDrag);
+  handle.addEventListener("pointercancel", endDrag);
+  handle.addEventListener("dblclick", () => { wanted = 0; store("sp-width", 0); layout(); });
+  handle.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" ? 40 : e.key === "ArrowLeft" ? -40 : 0;
+    if (!step) return;
+    e.preventDefault();
+    wanted = box.getBoundingClientRect().width + step;
+    layout();
+    wanted = box.getBoundingClientRect().width;
+    store("sp-width", wanted);
+  });
 
   // Timestamp links (youtu.be/<id>?t=N) play in the sidebar when it's visible.
   main.addEventListener("click", (e) => {
@@ -142,8 +201,8 @@
     ticking = true;
     requestAnimationFrame(() => { ticking = false; update(); });
   }, { passive: true });
-  window.addEventListener("resize", layout);
-  layout();
+  window.addEventListener("resize", relayout);
   update();
+  layout();
 })();
 </script>

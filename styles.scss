@@ -84,12 +84,19 @@ blockquote {
     border: 1px solid rgba(127, 140, 160, .35); background: transparent; color: inherit;
     border-radius: 4px; line-height: 1; padding: .2rem .4rem; font-size: .8rem; opacity: .75;
   }
-  .sp-btn:hover, .sp-btn[aria-pressed="true"] { opacity: 1; background: rgba(127, 140, 160, .15); }
-  // Wide mode overlaps the notes, so give it a solid card
-  &.sp-is-wide {
-    background: var(--bs-body-bg); padding: .75rem; border-radius: 10px;
-    border: 1px solid rgba(127, 140, 160, .35);
-    box-shadow: 0 10px 40px rgba(15, 30, 50, .25);
+  .sp-btn:hover { opacity: 1; background: rgba(127, 140, 160, .15); }
+  // Drag handle on the right edge
+  .sp-resize {
+    position: absolute; top: 0; bottom: 0; right: -14px; width: 12px;
+    cursor: ew-resize; touch-action: none; border-radius: 6px;
   }
+  .sp-resize::after {
+    content: ""; position: absolute; top: 50%; left: 4px; width: 4px; height: 44px;
+    transform: translateY(-50%); border-radius: 2px;
+    background: rgba(127, 140, 160, .45); transition: background .15s;
+  }
+  .sp-resize:hover::after, .sp-resize:focus-visible::after, &.sp-dragging .sp-resize::after { background: $primary; }
+  &.sp-dragging { user-select: none; }
+  &.sp-dragging iframe { pointer-events: none; }
 }
 #sidebar-player-show { position: fixed; left: 16px; z-index: 10; font-size: .78rem; }
