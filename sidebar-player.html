@@ -1,0 +1,123 @@
+<!-- Sticky left-gutter player: follows the talk section in view (day pages only). -->
+<aside id="sidebar-player" aria-label="Recording for the current talk" hidden>
+  <div class="sp-label">Now reading</div>
+  <div class="sp-title"></div>
+  <div class="sp-media ratio ratio-16x9"></div>
+  <button type="button" class="sp-switch btn btn-sm btn-outline-secondary" hidden></button>
+</aside>
+<script>
+(function () {
+  const box = document.getElementById("sidebar-player");
+  const main = document.querySelector("main.content");
+  if (!box || !main) return;
+
+  // One entry per talk section that embeds a recording.
+  const talks = [...main.querySelectorAll("section.level2[id]")].flatMap((sec) => {
+    const frame = sec.querySelector('iframe[src*="youtube-nocookie.com/embed/"]');
+    const h2 = sec.querySelector(":scope > h2");
+    if (!frame || !h2) return [];
+    const id = frame.src.split("/embed/")[1].split(/[?#]/)[0];
+    const text = [...h2.childNodes].filter((n) => !(n.classList && n.classList.contains("anchorjs-link")))
+      .map((n) => n.textContent).join("").trim();
+    const cut = text.lastIndexOf(" - ");
+    return [{ sec, id, title: cut > 0 ? text.slice(0, cut) : text, speaker: cut > 0 ? text.slice(cut + 3) : "" }];
+  });
+  if (!talks.length) return;
+
+  const titleEl = box.querySelector(".sp-title");
+  const media = box.querySelector(".sp-media");
+  const switchBtn = box.querySelector(".sp-switch");
+  let current = null;   // talk in view
+  let playing = null;   // talk whose iframe is loaded
+
+  function showThumb(t) {
+    playing = null;
+    media.innerHTML = "";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sp-thumb";
+    b.setAttribute("aria-label", "Play recording: " + t.title);
+    b.style.backgroundImage = `url(https://i.ytimg.com/vi/${t.id}/mqdefault.jpg)`;
+    b.innerHTML = '<span class="sp-play">▶</span>';
+    b.addEventListener("click", () => play(t));
+    media.appendChild(b);
+  }
+
+  function play(t, start) {
+    playing = t;
+    const s = start ? `&start=${start}` : "";
+    media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=1${s}" title="YouTube recording" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    render();
+  }
+
+  function render() {
+    const t = current;
+    const shown = playing || t;
+    titleEl.innerHTML = "";
+    const a = document.createElement("a");
+    a.href = "#" + shown.sec.id;
+    a.textContent = shown.title;
+    titleEl.appendChild(a);
+    if (shown.speaker) {
+      const s = document.createElement("div");
+      s.className = "sp-speaker";
+      s.textContent = shown.speaker;
+      titleEl.appendChild(s);
+    }
+    box.querySelector(".sp-label").textContent = playing ? "Now playing" : "Now reading";
+    if (playing && playing !== t) {
+      switchBtn.textContent = "▶ Switch to: " + t.title;
+      switchBtn.hidden = false;
+    } else {
+      switchBtn.hidden = true;
+    }
+  }
+
+  switchBtn.addEventListener("click", () => current && play(current));
+
+  function update() {
+    const line = window.innerHeight * 0.3;
+    let t = talks[0];
+    for (const x of talks) if (x.sec.getBoundingClientRect().top <= line) t = x;
+    if (t === current) return;
+    current = t;
+    if (!playing) showThumb(t);
+    render();
+  }
+
+  // Place the player in the left gutter; hide it when the gutter is too narrow.
+  function layout() {
+    const gutter = main.getBoundingClientRect().left;
+    const width = Math.min(340, gutter - 48);
+    const fits = width >= 220;
+    box.hidden = !fits;
+    if (!fits) return;
+    const nav = document.querySelector("#quarto-header");
+    box.style.width = width + "px";
+    box.style.left = Math.max(16, gutter - width - 32) + "px";
+    box.style.top = ((nav ? nav.getBoundingClientRect().height : 56) + 24) + "px";
+  }
+
+  // Timestamp links (youtu.be/<id>?t=N) play in the sidebar when it's visible.
+  main.addEventListener("click", (e) => {
+    if (box.hidden) return;
+    const a = e.target.closest('a[href^="https://youtu.be/"]');
+    if (!a) return;
+    const u = new URL(a.href);
+    const t = talks.find((x) => x.id === u.pathname.slice(1));
+    if (!t) return;
+    e.preventDefault();
+    play(t, parseInt(u.searchParams.get("t") || "0", 10));
+  });
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener("resize", layout);
+  layout();
+  update();
+})();
+</script>

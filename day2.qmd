@@ -1,5 +1,6 @@
 ---
 title: "Day 2: Wednesday, November 11, 2026"
+include-after-body: sidebar-player.html
 ---
 
 ::: {.callout-note}
