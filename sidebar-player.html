@@ -1,10 +1,17 @@
 <!-- Sticky left-gutter player: follows the talk section in view (day pages only). -->
-<aside id="sidebar-player" aria-label="Recording for the current talk" hidden>
-  <div class="sp-label">Now reading</div>
+<!-- A <div>, not <aside>: Quarto treats any <aside> as a margin element and
+     collapses the "On this page" TOC when one overlaps it. -->
+<div id="sidebar-player" role="complementary" aria-label="Recording for the current talk" hidden>
+  <div class="sp-head">
+    <div class="sp-label">Now reading</div>
+    <button type="button" class="sp-btn sp-wide" aria-pressed="false" title="Wider player">⇔</button>
+    <button type="button" class="sp-btn sp-hide" title="Hide player">×</button>
+  </div>
   <div class="sp-title"></div>
   <div class="sp-media ratio ratio-16x9"></div>
   <button type="button" class="sp-switch btn btn-sm btn-outline-secondary" hidden></button>
-</aside>
+</div>
+<button type="button" id="sidebar-player-show" class="btn btn-sm btn-secondary" title="Show player" hidden>▶ Player</button>
 <script>
 (function () {
   const box = document.getElementById("sidebar-player");
@@ -27,6 +34,11 @@
   const titleEl = box.querySelector(".sp-title");
   const media = box.querySelector(".sp-media");
   const switchBtn = box.querySelector(".sp-switch");
+  const showBtn = document.getElementById("sidebar-player-show");
+  const wideBtn = box.querySelector(".sp-wide");
+  const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; };
+  let wide = store("sp-wide") === "1";
+  let closed = store("sp-closed") === "1";
   let current = null;   // talk in view
   let playing = null;   // talk whose iframe is loaded
 
@@ -74,6 +86,13 @@
   }
 
   switchBtn.addEventListener("click", () => current && play(current));
+  wideBtn.addEventListener("click", () => { wide = !wide; store("sp-wide", wide ? "1" : "0"); layout(); });
+  box.querySelector(".sp-hide").addEventListener("click", () => {
+    closed = true; store("sp-closed", "1");
+    if (playing) showThumb(current);   // stop playback when hiding
+    render(); layout();
+  });
+  showBtn.addEventListener("click", () => { closed = false; store("sp-closed", "0"); layout(); });
 
   function update() {
     const line = window.innerHeight * 0.3;
@@ -86,16 +105,23 @@
   }
 
   // Place the player in the left gutter; hide it when the gutter is too narrow.
+  // Wide mode grows past the gutter and floats over the notes.
   function layout() {
     const gutter = main.getBoundingClientRect().left;
-    const width = Math.min(340, gutter - 48);
-    const fits = width >= 220;
-    box.hidden = !fits;
-    if (!fits) return;
     const nav = document.querySelector("#quarto-header");
+    const top = ((nav ? nav.getBoundingClientRect().height : 56) + 24) + "px";
+    const fits = gutter - 48 >= 220;
+    box.hidden = !fits || closed;
+    showBtn.hidden = !fits || !closed;
+    showBtn.style.top = top;
+    box.classList.toggle("sp-is-wide", wide);
+    wideBtn.setAttribute("aria-pressed", wide);
+    wideBtn.title = wide ? "Narrower player" : "Wider player";
+    if (box.hidden) return;
+    const width = wide ? Math.min(720, window.innerWidth * 0.45) : Math.min(340, gutter - 48);
     box.style.width = width + "px";
-    box.style.left = Math.max(16, gutter - width - 32) + "px";
-    box.style.top = ((nav ? nav.getBoundingClientRect().height : 56) + 24) + "px";
+    box.style.left = (wide ? 24 : Math.max(16, gutter - width - 32)) + "px";
+    box.style.top = top;
   }
 
   // Timestamp links (youtu.be/<id>?t=N) play in the sidebar when it's visible.
